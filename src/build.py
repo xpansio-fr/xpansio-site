@@ -1068,6 +1068,33 @@ PAGES = [
     ("mentions-legales.html", "legal", "Mentions légales · Xpansio", "Mentions légales du site Xpansio.", LEGAL),
 ]
 
+_TYPO_SPLIT = re.compile(r'(<[^>]+>)')
+def typo(html):
+    """Typographie française : espace insécable avant ? ! : ; » et après «, dans le texte visible seulement
+    (jamais dans les balises, les scripts ni les styles). Un signe ne se retrouve ainsi jamais seul en début de ligne."""
+    out, skip = [], False
+    for part in _TYPO_SPLIT.split(html):
+        if part.startswith('<'):
+            m = re.match(r'<\s*(/?)([a-zA-Z]+)', part)
+            if m and m.group(2).lower() in ('script', 'style'):
+                skip = not m.group(1)
+            out.append(part)
+        elif skip or not part:
+            out.append(part)
+        else:
+            part = re.sub(r' ([?!:;»])', '\u00a0\\1', part)
+            out.append(part.replace('« ', '«\u00a0'))
+    return ''.join(out)
+
+_JS_STR = re.compile(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'')
+def typo_js(js):
+    """Même règle typographique, appliquée seulement au texte des chaînes entre guillemets des scripts
+    (les questions et résultats des auto-diagnostics), jamais au code lui-même."""
+    def fix(m):
+        t = re.sub(r' ([?!:;»])', '\u00a0\\1', m.group(0))
+        return t.replace('« ', '«\u00a0')
+    return _JS_STR.sub(fix, js)
+
 if __name__ == "__main__":
     # Site public (publié par GitHub Pages depuis docs/) ; "--artifact" génère aussi un aperçu sans squelette pour Claude.
     outs = [("docs", True)] + ([("artifact", False)] if "--artifact" in sys.argv else [])
@@ -1075,8 +1102,10 @@ if __name__ == "__main__":
         d = os.path.join(ROOT, out)
         shutil.rmtree(d, ignore_errors=True)
         os.makedirs(os.path.join(d, "assets"))
-        for f in ["styles.css", "autodiag.css", "autodiag.js", "autodiag-channel.js"]:
+        for f in ["styles.css", "autodiag.css"]:
             shutil.copy(os.path.join(SRC, f), d)
+        for f in ["autodiag.js", "autodiag-channel.js"]:
+            open(os.path.join(d, f), "w").write(typo_js(open(os.path.join(SRC, f)).read()))
         open(os.path.join(d, "assets", "parcours-client.svg"), "w").write(parcours.svg())
         # Extrait (début du parcours) pour le haut de la page Customer
         open(os.path.join(d, "assets", "parcours-client-extrait.svg"), "w").write(re.sub(r'viewBox="[^"]+"', 'viewBox="-24 0 736 552"', parcours.svg(), count=1))
@@ -1084,7 +1113,7 @@ if __name__ == "__main__":
             shutil.copy(os.path.join(SRC, "assets", f), os.path.join(d, "assets", f))
         for fn, key, title, desc, body in PAGES:
             with open(os.path.join(d, fn), "w") as fh:
-                fh.write(page(key, title, desc, body, full_home or fn != "index.html", fn))
+                fh.write(typo(page(key, title, desc, body, full_home or fn != "index.html", fn)))
         for fn, to in REDIRECTS.items():
             open(os.path.join(d, fn), "w").write(redirect_page(to))
     d = os.path.join(ROOT, "docs")

@@ -10,25 +10,25 @@
   ];
   // Échelle unique : 0 = mauvais, 2 = insuffisant, 4 = bon, 5 = excellent. c = coefficient.
   var Q = [
-    {d:"sol", c:3, t:"Ce client utilise-t-il vraiment les solutions et services qu'il a achetés ?",
+    {d:"sol", c:3, t:"Ce client utilise-t-il vraiment les solutions et services qu'il a achetés ?",
      o:["Très peu ou pas du tout","Une minorité d'utilisateurs concernés l'utilisent","La plupart des utilisateurs potentiels l'utilisent","Intensivement, c'est critique pour lui"]},
-    {d:"sol", c:3, t:"Est-il satisfait des solutions et services en place ?",
+    {d:"sol", c:3, t:"Est-il satisfait des solutions et services en place ?",
      o:["Très insatisfait","Moyennement satisfait","Satisfait","Très satisfait"]},
-    {d:"sol", c:2, t:"Quelle part de ses besoins IT vous confie-t-il ?",
+    {d:"sol", c:2, t:"Quelle part de ses besoins IT vous confie-t-il ?",
      o:["Une seule brique, sans service","Une brique + maintenance ou support","Plusieurs briques ou domaines","Vous êtes son partenaire IT global"]},
-    {d:"irr", c:3, t:"Comment se passe la résolution de ses incidents techniques ?",
+    {d:"irr", c:3, t:"Comment se passe la résolution de ses incidents techniques ?",
      o:["Incidents qui traînent, sans visibilité","Lente, il doit relancer","Dans les délais","Rapide, il est informé à chaque étape"]},
-    {d:"irr", c:2, t:"Comment sont traitées ses demandes administratives (factures, contrat, commandes) ?",
+    {d:"irr", c:2, t:"Comment sont traitées ses demandes administratives (factures, contrat, commandes) ?",
      o:["En retard, nombreuses relances","Avec retard","Dans les délais","Rapidement, sans relance"]},
-    {d:"rel", c:2, t:"Quelle est votre relation avec le décideur ?",
+    {d:"rel", c:2, t:"Quelle est votre relation avec le décideur ?",
      o:["Tendue","Distante, peu de contacts","Bonne","Il vous soutient activement"]},
-    {d:"rel", c:1, t:"Avez-vous d'autres soutiens chez ce client (direction, DSI, achats, métiers) ?",
+    {d:"rel", c:1, t:"Avez-vous d'autres soutiens chez ce client (direction, DSI, achats, métiers) ?",
      o:["Aucun contact en dehors du décideur","D'autres contacts, mais neutres","Un soutien","Plusieurs soutiens à différents niveaux"]},
-    {d:"val", c:3, t:"Ses objectifs (ceux qui ont motivé l'achat) sont-ils atteints ?",
+    {d:"val", c:3, t:"Ses objectifs (ceux qui ont motivé l'achat) sont-ils atteints ?",
      o:["Non, il est déçu","Partiellement","Oui","Dépassés"], na:"Aucun objectif n'a été défini"},
-    {d:"val", c:2, t:"Quand avez-vous fait le point avec lui sur la valeur apportée (revue de compte) ?",
+    {d:"val", c:2, t:"Quand avez-vous fait le point avec lui sur la valeur apportée (revue de compte) ?",
      o:["Jamais","Il y a plus de 6 mois","Dans les 6 derniers mois","Ce trimestre, chiffres à l'appui"]},
-    {d:"eng", c:2, t:"Accepterait-il de vous recommander ?",
+    {d:"eng", c:2, t:"Accepterait-il de vous recommander ?",
      o:["Non","Il accepterait d'être cité","Témoignage écrit ou vidéo","Il interviendrait lors d'un événement"]}
   ];
   var SCORES=[0,2,4,5];
@@ -43,22 +43,22 @@
 
   var ADVICE={
     sol:"<b>Relancer l'adoption.</b> Organisez une session de prise en main avec les utilisateurs clés, partagez les bonnes pratiques et mesurez l'usage réel. Un client qui n'utilise pas ce qu'il paie ne renouvelle pas.",
-    irr:"<b>Traiter les causes des retards.</b> Analysez en interne, voire avec le client, les raisons des retards de réponse ou de résolution, puis agissez pour faciliter le traitement : circuit simplifié, interlocuteur identifié, suivi de l'avancement partagé avec le client. Si ce client est important et à potentiel, envisagez de lui dédier un Customer Success Manager.",
+    irr:"<b>Traiter les causes des retards.</b> Analysez en interne, voire avec le client, les raisons des retards de réponse ou de résolution, puis agissez pour faciliter le traitement : circuit simplifié, interlocuteur identifié, suivi de l'avancement partagé avec le client. Si ce client est important et à potentiel, envisagez de lui dédier un Customer Success Manager.",
     rel:"<b>Élargir et réchauffer la relation.</b> Planifiez un échange avec le décideur centré sur ses enjeux, pas sur vos offres, et identifiez un second soutien (direction, DSI, métiers) pour ne pas dépendre d'un seul interlocuteur.",
-    val:"<b>Rendre la valeur visible.</b> Préparez une revue de compte avec des indicateurs concrets : gains, disponibilité, incidents évités, projets livrés. Un client ne valorise que ce qu'on lui montre.",
-    eng:"<b>Renforcer l'implication du client.</b> Associez-le davantage : enquête de satisfaction, invitation à un événement, puis, une fois la relation consolidée, proposition de témoignage. Un client impliqué est un client attaché."
+    val:"<b>Rendre la valeur visible.</b> Préparez une revue de compte avec des indicateurs concrets : gains, disponibilité, incidents évités, projets livrés. Un client ne valorise que ce qu'on lui montre.",
+    eng:"<b>Renforcer l'implication du client.</b> Associez-le davantage : enquête de satisfaction, invitation à un événement, puis, une fois la relation consolidée, proposition de témoignage. Un client impliqué est un client attaché."
   };
   var ALERT_ADVICE={
-    a1:"<b>Contre-attaque commerciale immédiate.</b> Le client prépare un départ : rencontrez le décideur rapidement, écoutez ses motifs sans vous défendre, et présentez un plan concret avant la date de décision.",
+    a1:"<b>Contre-attaque commerciale immédiate.</b> Le client prépare un départ : rencontrez le décideur rapidement, écoutez ses motifs sans vous défendre, et présentez un plan concret avant la date de décision.",
     a2:"<b>Escalade de l'incident critique.</b> Mobilisez un responsable technique, donnez une date de résolution et appelez vous-même le client à chaque étape. La façon dont vous gérez une crise compte autant que la résolution.",
     a4:"<b>Reconstruire la relation avec le nouveau décideur.</b> Demandez un rendez-vous de présentation, rappelez la valeur apportée jusqu'ici avec des chiffres, et appuyez-vous sur vos autres soutiens dans l'entreprise.",
     a5:"<b>Comprendre les retards de paiement.</b> Ils signalent souvent une difficulté financière ou un désengagement. Abordez le sujet avec tact et vérifiez qu'ils ne cachent pas une insatisfaction."
   };
   var GOOD=[
-    "<b>Ancrer un rituel de suivi.</b> Planifiez une revue de compte chaque trimestre ou chaque semestre, avec quelques indicateurs simples : c'est ce qui permet de détecter tôt le moindre changement.",
-    "<b>Étendre le diagnostic à tout votre portefeuille.</b> Ce client va bien, mais les autres ? Évaluez vos 20 à 30 premiers comptes pour repérer ceux qui risquent de partir avant leur échéance."
+    "<b>Ancrer un rituel de suivi.</b> Planifiez une revue de compte chaque trimestre ou chaque semestre, avec quelques indicateurs simples : c'est ce qui permet de détecter tôt le moindre changement.",
+    "<b>Étendre le diagnostic à tout votre portefeuille.</b> Ce client va bien, mais les autres ? Évaluez vos 20 à 30 premiers comptes pour repérer ceux qui risquent de partir avant leur échéance."
   ];
-  var KEEP="<b>Consolider et développer.</b> Ce client est en bonne santé : c'est le moment d'en parler en revue de compte, d'identifier ses prochains projets et de lui proposer d'être client référent.";
+  var KEEP="<b>Consolider et développer.</b> Ce client est en bonne santé : c'est le moment d'en parler en revue de compte, d'identifier ses prochains projets et de lui proposer d'être client référent.";
 
   /* ---------- Construction du formulaire ---------- */
   var qBox=document.getElementById("questions");
@@ -73,7 +73,7 @@
         h+='<div class="opt"><input type="radio" name="q'+i+'" id="q'+i+'_'+k+'" value="'+SCORES[k]+'"><label for="q'+i+'_'+k+'">'+lab+'</label></div>';
       });
       h+='</div>';
-      if(q.na){ h+='<div class="na"><input type="radio" name="q'+i+'" id="q'+i+'_na" value="na"> <label for="q'+i+'_na">Non applicable : '+q.na+'</label></div>'; }
+      if(q.na){ h+='<div class="na"><input type="radio" name="q'+i+'" id="q'+i+'_na" value="na"> <label for="q'+i+'_na">Non applicable : '+q.na+'</label></div>'; }
       fs.innerHTML=h; sec.appendChild(fs);
     });
     qBox.appendChild(sec);
@@ -95,7 +95,7 @@
     document.getElementById("pbar").style.width=(n/Q.length*100)+"%";
     document.getElementById("ptext").textContent=n+" / "+Q.length+" questions";
     go.disabled=n<Q.length;
-    hint.textContent=n<Q.length?("Encore "+(Q.length-n)+" question"+(Q.length-n>1?"s":"")+" pour obtenir votre résultat."):"C'est prêt !";
+    hint.textContent=n<Q.length?("Encore "+(Q.length-n)+" question"+(Q.length-n>1?"s":"")+" pour obtenir votre résultat."):"C'est prêt !";
   }
   form.addEventListener("change",update);
 
@@ -131,7 +131,7 @@
     if(decideur>=2) band("rel","vert");
     else if(decideur===1 && soutiens<=1) band("rel","orange");
     else if(decideur===0 && soutiens<=1) band("rel","rouge");
-    // Engagement : refuse d'être cité = rouge ; accepte d'être cité = orange ; témoignage ou plus = vert.
+    // Engagement : refuse d'être cité = rouge ; accepte d'être cité = orange ; témoignage ou plus = vert.
     if(recommande!==null) band("eng", recommande===0 ? "rouge" : (recommande===1 ? "orange" : "vert"));
 
     DIMS.forEach(function(d){ if(dimScores[d.id]!==undefined){ gNum+=dimScores[d.id]*d.w; gDen+=d.w; } });
@@ -141,7 +141,7 @@
 
     var status,txt,col;
     if(alerts.length>0){ status="À risque"; col="var(--risk)";
-      txt="Au moins un signal d'alerte est présent : quel que soit le score, ce client doit être traité en priorité."; }
+      txt="Au moins un signal d'alerte est présent : quel que soit le score, ce client doit être traité en priorité."; }
     else if(score>=TH_OK){ status="Sain"; col="var(--ok)"; txt="La relation est solide. Restez attentif, et profitez-en pour développer le compte."; }
     else if(score>=TH_WARN){ status="À surveiller"; col="var(--warn)"; txt="Des fragilités apparaissent. Elles peuvent se transformer en risque si elles ne sont pas traitées."; }
     else { status="À risque"; col="var(--risk)"; txt="Plusieurs dimensions de la relation sont dégradées. Le renouvellement n'est pas acquis."; }
@@ -149,14 +149,14 @@
     var rougesCles=["sol","irr","rel"].filter(function(id){ return dimScores[id]!==undefined && Math.round(dimScores[id])<TH_WARN; });
     if(status!=="À risque" && rougesCles.length){
       status="À risque"; col="var(--risk)";
-      txt="Au moins une dimension clé (adoption, irritants ou relation) est dans le rouge : même si le reste va bien, le renouvellement n'est pas acquis.";
+      txt="Au moins une dimension clé (adoption, irritants ou relation) est dans le rouge : même si le reste va bien, le renouvellement n'est pas acquis.";
     }
 
     var prio="";
-    if(status==="À risque" && term===0) prio="Priorité : urgente, l'échéance approche.";
-    else if(status==="À risque" || (status==="À surveiller" && term===0)) prio="Priorité : à sécuriser rapidement.";
-    else if(status==="À surveiller") prio="Priorité : à surveiller dans les prochains mois.";
-    else prio="Priorité : consolider et développer.";
+    if(status==="À risque" && term===0) prio="Priorité : urgente, l'échéance approche.";
+    else if(status==="À risque" || (status==="À surveiller" && term===0)) prio="Priorité : à sécuriser rapidement.";
+    else if(status==="À surveiller") prio="Priorité : à surveiller dans les prochains mois.";
+    else prio="Priorité : consolider et développer.";
 
     document.getElementById("score").textContent=score;
     document.getElementById("gauge").style.background="conic-gradient("+col+" "+(score*3.6)+"deg, var(--line) 0)";
