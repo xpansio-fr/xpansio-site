@@ -347,7 +347,7 @@ REAL = [
     title="Comment rétablir la confiance d’un réseau de partenaires fragilisé ?",
     ctx="Après une période de changements, l’implication des partenaires devait être relancée.",
     ans="Créer et animer des clubs partenaires : un dialogue régulier, des experts, une implication dans la vie du réseau.",
-    defi="Un réseau ne peut pas reposer uniquement sur une relation commerciale descendante : les partenaires ont besoin de partager leurs enjeux, de faire entendre leurs attentes, d’accéder à des expertises utiles et de participer à l’évolution du réseau.",
+    defi="Dans la vie d’un réseau, les fragilités sont multiples : une crise (Covid, pénurie de puces électroniques), un changement d’interlocuteur, l’arrivée d’une nouvelle concurrence, une tension sur les prix. Si rien n’est fait, les partenaires finissent par s’intéresser à d’autres constructeurs. Tout l’enjeu est de repérer ces signaux au plus tôt et d’y répondre avant que la confiance ne s’érode.",
     reponse="Créer et animer des clubs partenaires, clubs technologiques d’expertise et clubs de dirigeants plus stratégiques, pour instaurer un dialogue régulier, faire émerger des réflexions communes et renforcer l’implication des partenaires. Une charte a été élaborée avec eux, l’accès au management de haut niveau facilité, et l’accompagnement renforcé en parallèle.",
     done=["Définition des objectifs et du positionnement des clubs",
           "Sélection des thématiques et des participants",
@@ -369,7 +369,7 @@ REAL = [
     ctx="Un constructeur IT dont l’offre est vendue et maintenue par un réseau de partenaires.",
     ans="Concevoir un programme de certification qui fait progresser le réseau et valorise les meilleurs partenaires auprès de leurs clients.",
     # Rubriques propres à cette fiche (texte fourni par Agnès, repris tel quel)
-    cols=[("Le contexte", "<p>Pour le client final, la qualité du service rendu par le partenaire, c’est la qualité de la marque. Or le constructeur n’avait pas de vision objective et comparable de la qualité de service de ses partenaires.</p>"),
+    cols=[("Le contexte", "<p>La qualité de service est un enjeu partagé. Pour le constructeur, elle engage son image de marque auprès des clients finaux. Pour les partenaires, elle garantit leur rentabilité et devient un levier de valorisation. Or le constructeur n’avait pas de vision objective et comparable de la qualité de service de ses partenaires.</p>"),
           ("L’enjeu", "<p>Mesurer cette qualité de façon juste et partagée, repérer les bonnes pratiques, aider chaque partenaire à progresser, et adapter l’accompagnement du constructeur au niveau de chacun.</p>"),
           ("L’approche", "<ul><li>Conception d’une grille d’audit sur 7 domaines : support client, compétences et certifications, outils et supervision, déploiement et logistique, coopération, connaissance de la base installée, RSE.</li>"
                           "<li>Conception de la méthode de notation : score par domaine et score global, comparés à la moyenne du réseau.</li>"
@@ -715,7 +715,7 @@ HOME = f'''
   <div class="wrap">
     {head("La fondatrice", "Une expérience de toute la chaîne de valeur IT")}
     <div class="about">
-      <div class="portrait"><img src="assets/agnes.jpg" alt="Portrait d’Agnès Chabrier" width="800" height="800"></div>
+      <div class="portrait scene"><img src="assets/terrain-scene.jpg?v={ver("assets/terrain-scene.jpg")}" alt="Agnès Chabrier sur scène" width="505" height="644"></div>
       <div class="sign"><b>Agnès Chabrier</b><span>Fondatrice d’Xpansio</span></div>
       <div class="bio">
         <p>Plus de 30 ans d’expérience dans l’écosystème IT et bureautique, auprès de distributeurs et de constructeurs internationaux.</p>
@@ -735,10 +735,10 @@ HOME = f'''
 # Bandeau « En action » (page Channel) : deux photos d'atelier interne à ajouter quand les personnes visibles
 # auront donné leur accord (bandeau à 3 photos comme sur la page Customer, en retirant la classe « solo »).
 CHANNEL = f'''
-{tinted(page_hero([("index.html","Accueil"),(None,"Channel Performance")], "Channel Performance",
-  ["Faire de votre réseau de distribution indirecte un avantage concurrentiel durable.",
+{tinted(page_hero([("index.html","Accueil"),(None,"Channel Performance")], "Faire de votre réseau un avantage concurrentiel durable.",
+  ["Xpansio vous aide à développer la performance et l’engagement de vos partenaires, à partir d’une stratégie et d’une proposition de valeur adaptées.",
    "Pour les constructeurs, éditeurs, distributeurs IT et réseaux de revendeurs B2B."],
-  f'<span class="pill ch"><span class="ico ch">{I_NET}</span>Expertise 01</span>', cta_btn="Prendre rendez-vous", cta2=("Faire l’auto-diagnostic partenaire", "auto-diagnostic-channel.html"), tiles=HERO_SHOT_CH), "ch")}
+  f'<span class="pill ch"><span class="ico ch">{I_NET}</span>Expertise 01 · Channel Performance</span>', cta_btn="Prendre rendez-vous", h1cls=" h1-long", cta2=("Faire l’auto-diagnostic partenaire", "auto-diagnostic-channel.html"), tiles=HERO_SHOT_CH), "ch")}
 <section class="band alt">
   <div class="wrap">
     {head("Vos enjeux", "Le marché change plus vite que les réseaux.", cls="ch")}
