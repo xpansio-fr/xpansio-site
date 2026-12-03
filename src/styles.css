@@ -790,6 +790,19 @@ a.pcard:focus-visible{outline:2px solid var(--channel);outline-offset:3px}
 .wk.ch .wk-d{background:var(--channel-soft);color:var(--channel-text)}.wk.cl .wk-d{background:var(--client-soft);color:var(--client-text)}
 .wk-s{display:grid;gap:6px}
 .wk-s p{font-size:.9rem;color:var(--ink-2);line-height:1.65}
+/* Version courte : résumé visible, détail au clic */
+.wk-r{font-size:.98rem;color:var(--ink);line-height:1.6}
+.wk-x{margin-top:auto;border-top:1px solid var(--line);padding-top:14px}
+.wk-x summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.86rem;color:var(--channel-text)}
+.wk.cl .wk-x summary{color:var(--client-text)}
+.wk-x summary::-webkit-details-marker{display:none}
+.wk-x summary::after{content:"+";font-weight:400;font-size:1.15rem;line-height:1}
+.wk-x[open] summary::after{content:"–"}
+.wks.short:has(.wk-x[open]){align-items:start}
+.wk-x p{margin-top:10px;font-size:.88rem;color:var(--ink-2);line-height:1.65}
+.wk-x p b{color:var(--ink);font-weight:600}
+.wk-dom{display:grid;justify-items:center;gap:14px;margin:0 auto clamp(32px,4vw,48px)}
+.wk-dom .target{padding:9px 16px;font-size:.84rem}
 
 /* Pied de page : phrase d'identité */
 footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on-ink-muted)}

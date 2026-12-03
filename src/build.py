@@ -439,15 +439,17 @@ OG_IMG.update({r["slug"]: r["og_image"] for r in REAL if "og_image" in r})
 R0, R1, R5, R6, R2, R3, R4 = (r["slug"] for r in REAL)
 PARENT_CH = {R1, R5, R6}   # réalisations qui sont des éléments du programme partenaires (R0)
 
-def rcard(r):
-    """Aperçu court d'une réalisation (accueil, page Réalisations, pages d'expertise)."""
+def rcard(r, short=False):
+    """Aperçu court d'une réalisation (accueil, page Réalisations, pages d'expertise).
+    short=True : sans la phrase « réponse », le détail reste sur la page de la réalisation."""
     c = r["cls"]
     return (f'<a class="pcard rcard {c}" href="{r["slug"]}"><span class="tag {c}">{EXP[c][0]}</span>'
-            f'<span class="who">{KIND[r["kind"]]}</span><h3>{r["title"]}</h3><p>{r["ctx"]}</p><p class="ans">{r["ans"]}</p>'
-            f'<span class="link {c}">Découvrir la réalisation {ARR}</span></a>')
+            f'<span class="who">{KIND[r["kind"]]}</span><h3>{r["title"]}</h3><p>{r["ctx"]}</p>'
+            + ('' if short else f'<p class="ans">{r["ans"]}</p>')
+            + f'<span class="link {c}">Découvrir la réalisation {ARR}</span></a>')
 
-def rgrid(rs):
-    return f'<div class="pgrid{ {1: " n1", 2: " n2", 4: " n2", 5: " n2", 6: " n2"}.get(len(rs), "")}">' + ''.join(rcard(r) for r in rs) + '</div>'
+def rgrid(rs, short=False):
+    return f'<div class="pgrid{ {1: " n1", 2: " n2", 4: " n2", 5: " n2", 6: " n2"}.get(len(rs), "")}">' + ''.join(rcard(r, short) for r in rs) + '</div>'
 
 KINDS_NOTE = ('<p class="note"><b>Mission Xpansio</b> : intervention de conseil réalisée par Xpansio. '
               '<b>Expérience antérieure</b> : démarche conduite par Agnès Chabrier dans ses fonctions précédentes, avant la création d’Xpansio.</p>')
@@ -468,27 +470,55 @@ BOUCLE_NPS = (head("La démarche", "Une boucle d’amélioration continue", cls=
   + '<div class="boucle-gap"></div>')
 
 # « Comment je travaille » : offres par expertise (textes validés par Agnès)
-def offres(cls, intro, items):
-    cards = ''.join(
-        f'<article class="wk {cls}"><span class="wk-d">{d}</span><h3>{t}</h3>'
-        f'<div class="wk-s"><span class="label {cls}">Ce que je fais</span><p>{faire}</p></div>'
-        f'<div class="wk-s"><span class="label {cls}">Livrables</span><p>{livr}</p></div></article>'
-        for t, faire, livr, d in items)
+def offres(cls, intro, items, before="", after=""):
+    """Cartes de missions. Élément à 4 champs (titre, ce que je fais, livrables, durée) : tout est affiché.
+    Élément à 5 champs (titre, résumé, ce que je fais, livrables, durée) : version courte,
+    résumé et livrables visibles, « Ce que je fais » derrière « Voir le détail »."""
+    def card(it):
+        if len(it) == 5:
+            t, resume, faire, livr, d = it
+            return (f'<article class="wk {cls}"><span class="wk-d">{d}</span><h3>{t}</h3><p class="wk-r">{resume}</p>'
+                    f'<div class="wk-s"><span class="label {cls}">Livrables</span><p>{livr}</p></div>'
+                    f'<details class="wk-x"><summary>Voir le détail</summary>'
+                    + ''.join(f'<p>{x}</p>' for x in (faire if isinstance(faire, list) else [faire]))
+                    + '</details></article>')
+        t, faire, livr, d = it
+        return (f'<article class="wk {cls}"><span class="wk-d">{d}</span><h3>{t}</h3>'
+                f'<div class="wk-s"><span class="label {cls}">Ce que je fais</span><p>{faire}</p></div>'
+                f'<div class="wk-s"><span class="label {cls}">Livrables</span><p>{livr}</p></div></article>')
+    cards = ''.join(card(it) for it in items)
     return (f'<section class="band alt" id="comment-je-travaille"><div class="wrap">'
             + head("Comment je travaille", "Des missions claires, avec des livrables concrets.", intro, cls=cls)
-            + f'<div class="wks n{len(items)}">{cards}</div></div></section>')
+            + before + f'<div class="wks n{len(items)}{" short" if len(items[0]) == 5 else ""}">{cards}</div>' + after + '</div></section>')
+
+# Page Channel, version allégée : les 4 domaines d'intervention deviennent une ligne de pastilles,
+# l'exemple de livrable et le lien vers la refonte passent sous les missions.
+DOMAINES_CH = ('<div class="wk-dom"><span class="label ch">Domaines d’intervention</span>'
+  + targets(["Stratégie et pilotage du réseau", "Proposition de valeur et programme partenaires",
+             "Parcours et engagement des partenaires", "Compétences et performance commerciale"], "c-ch") + '</div>')
+LIVRABLE_CH = f'''<figure class="shot">
+      <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="assets/parcours-partenaire.webp" width="1600" height="900" alt="Exemple de livrable de diagnostic réseau : courbe d’expérience des partenaires sur 12 étapes, carte de chaleur par partenaire et principaux enseignements. Données fictives." loading="lazy" decoding="async"></a>
+      <figcaption>Exemple de livrable : la cartographie du parcours partenaire, consolidée à l’échelle du réseau (données fictives). <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener">Agrandir</a></figcaption>
+    </figure>
+    <p class="autodiag-line">Votre programme partenaires doit évoluer ? <a class="link ch" href="programme-partenaires.html">Voir la démarche de refonte {ARR}</a></p>'''
 
 OFFRES_CH = offres("ch", "Chaque mission peut être menée seule. Le parcours partenaires et l’audit de performance sont souvent la première étape d’une refonte du programme.", [
   ("Parcours partenaires",
+   "Comprendre ce que vivent vos partenaires, étape par étape, et repérer ce qui les freine.",
    "Atelier avec la direction commerciale sur les étapes du cycle partenaire et les points de contact. Entretiens approfondis avec une dizaine de partenaires et vos commerciaux, et enquête de satisfaction auprès du réseau.",
    "Cartographie du parcours avec irritants et moments réussis, analyse et préconisations.", "3 à 4 semaines"),
   ("Audit de performance du réseau",
-   "Analyse des chiffres réels de l’ensemble de vos partenaires : chiffre d’affaires, marge et volumes, formation des équipes, engagement (participation aux événements, utilisation des budgets coop et des outils). Six axes, avec des indicateurs adaptés à votre entreprise : business, compétences, engagement, adoption et transformation, poids, concurrence. Maturité du réseau et couverture territoriale. L’auto-diagnostic partenaire en donne une illustration simplifiée.",
-   "Score de performance par axe, points de progrès, analyse complète.", "4 semaines"),
+   "Une analyse globale de la performance de votre réseau, complétée par le score de vos 10 à 20 principaux partenaires.",
+   ["<b>Le réseau dans son ensemble</b> : chiffre d’affaires, marge et volumes, part de marché, couverture territoriale.",
+    "<b>Vos 10 à 20 principaux partenaires, selon la taille du réseau</b> : un score par partenaire avec le Partner Performance Index (PPI), sur six axes adaptés à votre entreprise : business, compétences, engagement, adoption et transformation, poids, concurrence.",
+    "<b>Ce que l’on en déduit pour le réseau</b> : niveau d’engagement, de transformation et d’adoption des technologies, satisfaction des clients et satisfaction du réseau. L’auto-diagnostic partenaire en donne une illustration simplifiée.",
+    "<b>En option</b> : analyse de partenaires supplémentaires et plans d’action personnalisés."],
+   "Analyse globale du réseau, score de chaque partenaire principal, niveaux d’engagement, de transformation, d’adoption et de satisfaction (clients et réseau).", "4 semaines"),
   ("Programme partenaires",
+   "Faire évoluer votre programme, ou en construire un nouveau, autour d’une proposition de valeur claire.",
    "Atelier avec la direction (enjeux, objectifs, stratégie). Analyse des ventes, du programme et du contrat actuels, des outils et de la formation. Entretiens avec vos équipes et vos partenaires, en intégrant le parcours partenaires s’il n’a pas encore été réalisé. Puis adaptation du programme existant, ou nouvelle proposition de valeur et nouveau programme : niveaux, devoirs et bénéfices, accréditations et certifications.",
    "Raison d’être et proposition de valeur, programme complet, éléments de communication, guides et outils.", "Environ 6 mois selon la taille du réseau"),
-])
+], before=DOMAINES_CH, after=LIVRABLE_CH)
 
 OFFRES_CL = offres("cl", "Chaque mission peut être menée seule. L’enquête mesure la satisfaction de l’ensemble de vos clients ; le parcours client en explique les causes, avec certains d’entre eux. La segmentation repère ensuite les clients à risque et ceux à potentiel : elle aide à prioriser les chantiers d’amélioration et à choisir les clients pour lesquels mettre en place une démarche de Customer Success.", [
   ("Enquête de satisfaction client",
@@ -690,29 +720,13 @@ CHANNEL = f'''
              ("De la technologie à la valeur métier","Cloud, cybersécurité, IA : la valeur dépend de la capacité des partenaires à démontrer des bénéfices concrets à leurs clients.")])}
   </div>
 </section>
-<section class="band">
-  <div class="wrap">
-    {head("Domaines d’intervention", "Quatre domaines, selon la maturité de votre réseau.", cls="ch")}
-    {cards([
-      (I_MAP,"Stratégie et pilotage du réseau","Diagnostiquer le réseau, fixer le cap, la gouvernance et les indicateurs de performance."),
-      (I_LAYERS,"Proposition de valeur et programme partenaires","Clarifier ce que vous apportez à vos partenaires, distinct de la valeur de vos offres pour le client final, puis le traduire en dispositifs."),
-      (I_PATH,"Parcours et engagement des partenaires","Recruter, intégrer, accompagner, rassembler et reconnaître vos partenaires dans la durée."),
-      (I_CAP,"Compétences et performance commerciale","Développer les compétences et la vente par la valeur, avec des plans d’action adaptés."),
-    ],"ch",4)}
-    <figure class="shot">
-      <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="assets/parcours-partenaire.webp" width="1600" height="900" alt="Exemple de livrable de diagnostic réseau : courbe d’expérience des partenaires sur 12 étapes, carte de chaleur par partenaire et principaux enseignements. Données fictives." loading="lazy" decoding="async"></a>
-      <figcaption>Exemple de livrable : la cartographie du parcours partenaire, consolidée à l’échelle du réseau (données fictives). <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener">Agrandir</a></figcaption>
-    </figure>
-    <p class="autodiag-line">Votre programme partenaires doit évoluer ? <a class="link ch" href="programme-partenaires.html">Voir la démarche de refonte {ARR}</a></p>
-  </div>
-</section>
 {OFFRES_CH}
 <section class="band" id="ppi">
   <div class="wrap">
     {head("Piloter le réseau", "Mesurer la performance du réseau, accompagner chaque partenaire.", "Deux niveaux de pilotage complémentaires, qui ne se remplacent pas.", cls="ch")}
     <div class="vs">
       <div class="vs-col ch"><span class="label ch">Performance globale du réseau</span><p>Chiffre d’affaires, parts de marché, couverture, croissance : où en est le réseau, et où va-t-il ?</p></div>
-      <div class="vs-col"><span class="label">Relation avec chaque partenaire</span><p>Le Partner Performance Index (PPI) structure le dialogue avec chaque partenaire : compétences, qualité de service, engagement, pratiques commerciales, capacité de transformation de ses activités. Un outil de progrès, pas un classement.</p></div>
+      <div class="vs-col"><span class="label">Relation avec chaque partenaire</span><p>Le Partner Performance Index (PPI) structure le dialogue avec chaque partenaire, sur six axes : business, compétences, engagement, adoption et transformation, poids, concurrence. Un outil de progrès, pas un classement.</p></div>
     </div>
     <p class="note">Critères et pondérations sont définis avec vous, selon votre réseau et vos objectifs.</p>
   </div>
@@ -720,7 +734,7 @@ CHANNEL = f'''
 <section class="band alt">
   <div class="wrap">
     {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Ces missions ont été conduites pour un constructeur dont le réseau compte plus d’une centaine de partenaires.", cls="ch")}
-    {rgrid([R[R0], R[R5], R[R1], R[R6]])}
+    {rgrid([R[R0], R[R5], R[R1], R[R6]], short=True)}
     <p class="autodiag-line">Ce partenaire est-il vraiment un partenaire performant pour votre réseau ? <a class="link ch" href="auto-diagnostic-channel.html">Faire l’auto-diagnostic {ARR}</a></p>
   </div>
 </section>
@@ -951,7 +965,7 @@ FAQ_PROG = [
   ('Comment impliquer les partenaires dans la refonte ?',
    'En partant de leur vécu : entretiens approfondis avec une dizaine de partenaires, enquête de satisfaction auprès du réseau, ateliers avec vos équipes, puis pilotes co-construits avec des partenaires sur le terrain. Un programme compris et partagé est un programme appliqué.'),
   ('Comment mesurer l’efficacité d’un programme partenaires ?',
-   'Sur deux niveaux : la performance globale du réseau (chiffre d’affaires, parts de marché, couverture, croissance), sa capacité à répondre à vos objectifs, et la relation avec chaque partenaire, structurée par le Partner Performance Index (compétences, qualité de service, engagement, pratiques commerciales, capacité de transformation).'),
+   'Sur deux niveaux : la performance globale du réseau (chiffre d’affaires, parts de marché, couverture, croissance), sa capacité à répondre à vos objectifs, et la relation avec chaque partenaire, structurée par le Partner Performance Index (six axes : business, compétences, engagement, adoption et transformation, poids, concurrence).'),
   ('Pour quelles entreprises ?',
    'Les constructeurs, éditeurs et distributeurs IT et bureautique qui vendent par un réseau de revendeurs, d’intégrateurs ou d’ESN. Mon terrain principal est la France. Pour un programme qui s’étend à l’international, je peux travailler en anglais avec vos équipes et vos partenaires anglophones. Les entretiens approfondis avec les partenaires se font en français ou en anglais.'),
 ]
