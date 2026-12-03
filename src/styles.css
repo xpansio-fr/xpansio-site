@@ -814,3 +814,22 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .faq summary::after{content:"+";position:absolute;right:0;top:50%;transform:translateY(-50%);font-size:1.3rem;font-weight:400;color:var(--channel)}
 .faq details[open] summary::after{content:"–"}
 .faq details p{padding:0 0 20px;font-size:.92rem;line-height:1.7;color:var(--ink-2)}
+
+/* Haut des pages d'expertise : fond teinté à la couleur du métier, livrable en vitrine sous le titre */
+.page-hero.tint-ch{background:var(--channel-soft)}
+.page-hero.tint-cl{background:var(--client-soft)}
+.page-hero.tint-ch .pill,.page-hero.tint-cl .pill{background:#fff}
+.page-hero.has-shot .wrap{padding-bottom:0}
+.hero-shot{position:relative;z-index:1;max-width:1000px;margin:clamp(28px,4vw,44px) auto 0;padding:0 24px clamp(44px,5vw,64px);display:grid;gap:14px}
+.hero-shot .frame{display:block;border-radius:var(--radius);overflow:hidden;background:#fff;border:1px solid rgba(11,16,23,.06);box-shadow:0 30px 70px -36px rgba(11,16,23,.45);cursor:zoom-in;transition:transform .3s cubic-bezier(.2,.7,.2,1),box-shadow .3s}
+.hero-shot .frame:hover{transform:translateY(-3px);box-shadow:0 36px 80px -36px rgba(11,16,23,.5)}
+.hero-shot img{display:block;width:100%;height:auto}
+.hero-shot.cl .frame{padding:clamp(10px,1.6vw,18px);cursor:pointer}
+.hero-shot-cap{text-align:center;font-size:.84rem;color:var(--ink-2);line-height:1.6}
+.hero-shot-cap a{font-weight:600;color:var(--channel-text)}
+.hero-shot.cl .hero-shot-cap a{color:var(--client-text)}
+@media (max-width:760px){
+  .hero-shot{padding-inline:20px}
+  .hero-shot.cl .frame{height:230px}
+  .hero-shot.cl img{width:300%;max-width:none}
+}

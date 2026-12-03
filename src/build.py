@@ -9,7 +9,7 @@ import parcours
 def parcours_block(legend=None):
     """Visuel du parcours client (SVG aux couleurs du site), défilable horizontalement sur mobile.
     legend : légende courte à la place de parcours.LEGEND (page Customer allégée)."""
-    return f'''<figure class="parcours">
+    return f'''<figure class="parcours" id="parcours-client">
       <h3 class="subhead">Le parcours vécu par vos clients</h3>
       <p class="parcours-sub">Exemple illustratif : revendeur ou intégrateur IT, de la découverte au renouvellement.</p>
       <p class="swipe">Utilisez les flèches ou faites glisser le schéma pour voir tout le parcours, ou <a href="assets/parcours-client.svg" target="_blank" rel="noopener">ouvrez-le en grand</a>.</p>
@@ -497,11 +497,18 @@ def offres(cls, intro, items, before="", after=""):
 DOMAINES_CH = ('<div class="wk-dom"><span class="label ch">Domaines d’intervention</span>'
   + targets(["Stratégie et pilotage du réseau", "Proposition de valeur et programme partenaires",
              "Parcours et engagement des partenaires", "Compétences et performance commerciale"], "c-ch") + '</div>')
-LIVRABLE_CH = f'''<figure class="shot">
-      <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener" title="Ouvrir l’image en grand"><img src="assets/parcours-partenaire.webp" width="1600" height="900" alt="Exemple de livrable de diagnostic réseau : courbe d’expérience des partenaires sur 12 étapes, carte de chaleur par partenaire et principaux enseignements. Données fictives." loading="lazy" decoding="async"></a>
-      <figcaption>Exemple de livrable : la cartographie du parcours partenaire, consolidée à l’échelle du réseau (données fictives). <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener">Agrandir</a></figcaption>
-    </figure>
-    <p class="autodiag-line">Votre programme partenaires doit évoluer ? <a class="link ch" href="programme-partenaires.html">Voir la démarche de refonte {ARR}</a></p>'''
+# Haut des pages d'expertise : fond teinté à la couleur du métier et livrable en vitrine sous le titre.
+HERO_SHOT_CH = ('<div class="hero-shot ch"><a class="frame" href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener" title="Ouvrir l’image en grand">'
+  '<img src="assets/parcours-partenaire.webp" width="1600" height="900" alt="Exemple de livrable de diagnostic réseau : courbe d’expérience des partenaires sur 12 étapes, carte de chaleur par partenaire et principaux enseignements. Données fictives." decoding="async"></a>'
+  '<p class="hero-shot-cap">Exemple de livrable : la cartographie du parcours partenaire, consolidée à l’échelle du réseau (données fictives). <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener">Agrandir</a></p></div>')
+HERO_SHOT_CL = ('<div class="hero-shot cl"><a class="frame" href="#parcours-client" title="Voir le parcours complet">'
+  '<img src="assets/parcours-client.svg" width="2386" height="872" alt="Extrait d’un parcours client B2B : étapes vécues par le client, courbe de ressenti, points de contact et équipes impliquées. Exemple illustratif." decoding="async"></a>'
+  '<p class="hero-shot-cap">Exemple illustratif : le parcours vécu par les clients d’un revendeur IT, de la découverte au renouvellement. <a href="#parcours-client">Voir le parcours en détail</a></p></div>')
+def tinted(html, cls):
+    """Haut de page compact, teinté (ch ou cl), avec le livrable en vitrine."""
+    return html.replace('class="page-hero has-stack"', f'class="page-hero compact has-stack has-shot tint-{cls}"', 1)
+
+LIVRABLE_CH = f'''<p class="autodiag-line">Votre programme partenaires doit évoluer ? <a class="link ch" href="programme-partenaires.html">Voir la démarche de refonte {ARR}</a></p>'''
 
 OFFRES_CH = offres("ch", "Chaque mission peut être menée seule. Le parcours partenaires et l’audit de performance sont souvent la première étape d’une refonte du programme.", [
   ("Parcours partenaires",
@@ -720,10 +727,10 @@ HOME = f'''
 
 # ---------- EXPERTISES ----------
 CHANNEL = f'''
-{page_hero([("index.html","Accueil"),(None,"Channel Performance")], "Channel Performance",
+{tinted(page_hero([("index.html","Accueil"),(None,"Channel Performance")], "Channel Performance",
   ["Faire de votre réseau de distribution indirecte un avantage concurrentiel durable.",
    "Pour les constructeurs, éditeurs, distributeurs IT et réseaux de revendeurs B2B."],
-  f'<span class="pill ch"><span class="ico ch">{I_NET}</span>Expertise 01</span>', cta_btn="Prendre rendez-vous", cta2=("Faire l’auto-diagnostic partenaire", "auto-diagnostic-channel.html")).replace('class="page-hero"', 'class="page-hero compact"', 1)}
+  f'<span class="pill ch"><span class="ico ch">{I_NET}</span>Expertise 01</span>', cta_btn="Prendre rendez-vous", cta2=("Faire l’auto-diagnostic partenaire", "auto-diagnostic-channel.html"), tiles=HERO_SHOT_CH), "ch")}
 <section class="band alt">
   <div class="wrap">
     {head("Vos enjeux", "Le marché change plus vite que les réseaux.", cls="ch")}
@@ -754,10 +761,10 @@ CHANNEL = f'''
 '''
 
 CLIENT = f'''
-{page_hero([("index.html","Accueil"),(None,"Customer Performance")], "Votre capital client est votre premier actif. Encore faut-il en prendre toute la mesure.",
+{tinted(page_hero([("index.html","Accueil"),(None,"Customer Performance")], "Votre capital client est votre premier actif. Encore faut-il en prendre toute la mesure.",
   ["Xpansio vous aide à mieux écouter vos clients, à renforcer leur fidélité et à développer la valeur de votre portefeuille.",
    "Pour les revendeurs, intégrateurs, ESN et entreprises B2B disposant d’une base clients récurrente."],
-  f'<span class="pill cl"><span class="ico cl">{I_USER}</span>Expertise 02 · Customer Performance</span>', cta_btn="Prendre rendez-vous", h1cls=" h1-long", cta2=("Faire l’auto-diagnostic client", "auto-diagnostic.html")).replace('class="page-hero"', 'class="page-hero compact"', 1)}
+  f'<span class="pill cl"><span class="ico cl">{I_USER}</span>Expertise 02 · Customer Performance</span>', cta_btn="Prendre rendez-vous", h1cls=" h1-long", cta2=("Faire l’auto-diagnostic client", "auto-diagnostic.html"), tiles=HERO_SHOT_CL), "cl")}
 <section class="band alt">
   <div class="wrap">
     {head("Vos enjeux", "Écouter, fidéliser, développer : trois enjeux liés.", cls="cl")}
