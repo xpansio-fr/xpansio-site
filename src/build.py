@@ -443,11 +443,37 @@ OG_IMG.update({r["slug"]: r["og_image"] for r in REAL if "og_image" in r})
 R0, R1, R5, R6, R2, R3, R4 = (r["slug"] for r in REAL)
 PARENT_CH = {R1, R5, R6}   # réalisations qui sont des éléments du programme partenaires (R0)
 
+HOME_CASES = [
+    ("dialogue", R5, "ch", "Channel Performance", "Vos partenaires sont-ils vraiment engagés ?",
+     "Impliquez, accompagnez et valorisez vos partenaires pour construire une relation durable et développer leur engagement."),
+    ("salle", R1, "ch", "Channel Performance", "Quelle valeur apportez-vous à vos partenaires ?",
+     "Définissez une proposition de valeur réseau différenciante et traduisez-la en un programme partenaires cohérent."),
+    ("analyse", R6, "ch", "Channel Performance", "La qualité de service de vos partenaires est-elle à la hauteur de votre marque ?",
+     "Mesurez la qualité de service de votre réseau, aidez chaque partenaire à progresser et valorisez les meilleurs."),
+    ("carnet", R3, "cl", "Customer Performance", "Vos clients sont-ils vraiment satisfaits ?",
+     "Écoutez vos clients, impliquez-les dans l’amélioration de leur parcours et transformez leurs irritants en actions concrètes."),
+    ("dossier", R2, "cl", "Customer Performance", "Connaissez-vous vraiment la valeur de vos clients ?",
+     "Identifiez les risques, les potentiels et les priorités pour fidéliser et développer durablement votre capital client."),
+    ("casque", R4, "cl", "Customer Performance", "Vos clients achètent-ils tout ce qu’ils pourraient vous acheter ?",
+     "Dépassez une relation centrée sur les équipements pour mieux connaître les besoins et développer la valeur de vos comptes."),
+]
+
+# Vignette de chaque réalisation : la photo et la question de sa carte en page d'accueil
+# (le programme partenaires n'a pas de carte d'accueil : extrait de son livrable et question tirée de son titre).
+CASE_VIS = {h: (PHOTOS[k], t) for (k, h, c, tag, t, a) in HOME_CASES}
+CASE_VIS[R0] = ("vignette-programme.jpg", "Vos partenaires savent-ils pourquoi travailler avec vous ?")
+CASE_VIS[R6] = (CASE_VIS[R6][0], "Vos clients sont-ils bien servis par vos partenaires ?")  # le titre de la carte reprend déjà la question de l'accueil
+
+def rvis(r):
+    img, q = CASE_VIS[r["slug"]]
+    return (f'<span class="rvis" aria-hidden="true"><img src="assets/{img}?v={ver("assets/" + img)}" alt="" loading="lazy" decoding="async">'
+            f'<span class="rvis-q">{q}</span></span>')
+
 def rcard(r, short=False):
     """Aperçu court d'une réalisation (accueil, page Réalisations, pages d'expertise).
     short=True : sans la phrase « réponse », le détail reste sur la page de la réalisation."""
     c = r["cls"]
-    return (f'<a class="pcard rcard {c}" href="{r["slug"]}"><span class="tag {c}">{EXP[c][0]}</span>'
+    return (f'<a class="pcard rcard {c}" href="{r["slug"]}">{rvis(r)}<span class="tag {c}">{EXP[c][0]}</span>'
             f'<span class="who">{KIND[r["kind"]]}</span><h3>{r["title"]}</h3><p>{r["ctx"]}</p>'
             + ('' if short else f'<p class="ans">{r["ans"]}</p>')
             + f'<span class="link {c}">Découvrir la réalisation {ARR}</span></a>')
@@ -651,20 +677,6 @@ REALISATIONS_PAGE = f'''
 '''
 
 # Accueil : six cartes « enjeux » (3 Channel, 3 Customer), chacune mène à la réalisation qui y répond. Titre au repos, réponse courte au survol (toujours visible sur mobile).
-HOME_CASES = [
-    ("dialogue", R5, "ch", "Channel Performance", "Vos partenaires sont-ils vraiment engagés ?",
-     "Impliquez, accompagnez et valorisez vos partenaires pour construire une relation durable et développer leur engagement."),
-    ("salle", R1, "ch", "Channel Performance", "Quelle valeur apportez-vous à vos partenaires ?",
-     "Définissez une proposition de valeur réseau différenciante et traduisez-la en un programme partenaires cohérent."),
-    ("analyse", R6, "ch", "Channel Performance", "La qualité de service de vos partenaires est-elle à la hauteur de votre marque ?",
-     "Mesurez la qualité de service de votre réseau, aidez chaque partenaire à progresser et valorisez les meilleurs."),
-    ("carnet", R3, "cl", "Customer Performance", "Vos clients sont-ils vraiment satisfaits ?",
-     "Écoutez vos clients, impliquez-les dans l’amélioration de leur parcours et transformez leurs irritants en actions concrètes."),
-    ("dossier", R2, "cl", "Customer Performance", "Connaissez-vous vraiment la valeur de vos clients ?",
-     "Identifiez les risques, les potentiels et les priorités pour fidéliser et développer durablement votre capital client."),
-    ("casque", R4, "cl", "Customer Performance", "Vos clients achètent-ils tout ce qu’ils pourraient vous acheter ?",
-     "Dépassez une relation centrée sur les équipements pour mieux connaître les besoins et développer la valeur de vos comptes."),
-]
 def home_collage():
     cards = ''.join(
         f'<a class="ph p{i+1} {c}" href="{h}" style="--i:{i}"><img src="assets/{PHOTOS[k]}" alt="" decoding="async">'

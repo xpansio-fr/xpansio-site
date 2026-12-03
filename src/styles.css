@@ -865,3 +865,14 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 /* Accueil, « La fondatrice » : photo en couleur au format portrait (remplace le rond noir et blanc) */
 .portrait.scene{width:min(300px,78vw);height:auto;aspect-ratio:505/644;border-radius:var(--radius);box-shadow:0 30px 60px -34px rgba(11,16,23,.5)}
 .portrait.scene img{filter:none;object-position:50% 20%}
+
+/* Cartes de réalisations : vignette reprise de la carte d'accueil (photo et question), légèrement inclinée */
+.rcard{position:relative}
+.rvis{position:absolute;z-index:2;top:-76px;right:-14px;width:172px;height:106px;border-radius:12px;overflow:hidden;border:4px solid #fff;background:#E9E6DF;box-shadow:0 14px 28px -14px rgba(11,16,23,.55);transform:rotate(3deg)}
+.pgrid .rcard:nth-child(even) .rvis{transform:rotate(-2deg)}
+.rvis img{width:100%;height:100%;object-fit:cover;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
+.rvis::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,23,.78),rgba(11,16,23,.38))}
+.rvis-q{position:absolute;z-index:1;left:10px;right:9px;top:9px;color:#fff;font-weight:600;font-size:.76rem;line-height:1.28;text-align:left;text-shadow:0 1px 5px rgba(0,0,0,.35)}
+.rcard:hover .rvis img{transform:scale(1.08)}
+.pgrid:has(.rvis){row-gap:96px;padding-top:76px}
+@media (max-width:520px){.rvis{right:-6px}}
