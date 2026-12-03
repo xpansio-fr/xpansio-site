@@ -370,7 +370,7 @@ REAL = [
     ans="Concevoir un programme de certification qui fait progresser le réseau et valorise les meilleurs partenaires auprès de leurs clients.",
     # Rubriques propres à cette fiche (texte fourni par Agnès, repris tel quel)
     cols=[("Le contexte", "<p>La qualité de service est un enjeu partagé. Pour le constructeur, elle engage son image de marque auprès des clients finaux. Pour les partenaires, elle garantit leur rentabilité et devient un levier de valorisation. Or le constructeur n’avait pas de vision objective et comparable de la qualité de service de ses partenaires.</p>"),
-          ("L’enjeu", "<p>Mesurer cette qualité de façon juste et partagée, repérer les bonnes pratiques, aider chaque partenaire à progresser, et adapter l’accompagnement du constructeur au niveau de chacun.</p>"),
+          ("L’enjeu", "<p>Mesurer cette qualité de façon juste et partagée, repérer les bonnes pratiques, aider chaque partenaire à progresser et adapter l’accompagnement du constructeur au niveau de chacun. Enfin, valoriser la qualité de service de chaque partenaire, pour qu’il puisse la faire valoir auprès de ses clients.</p>"),
           ("L’approche", "<ul><li>Conception d’une grille d’audit sur 7 domaines : support client, compétences et certifications, outils et supervision, déploiement et logistique, coopération, connaissance de la base installée, RSE.</li>"
                           "<li>Conception de la méthode de notation : score par domaine et score global, comparés à la moyenne du réseau.</li>"
                           "<li>Conception d’un programme de certification à 3 niveaux, que le partenaire peut utiliser dans sa communication.</li>"
