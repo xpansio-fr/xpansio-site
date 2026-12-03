@@ -414,6 +414,9 @@ REAL = [
           "Ateliers associant clients et équipes internes",
           "Priorisation des chantiers d’amélioration",
           "Plans d’action, suivi et communication sur les progrès"],
+    figure=("assets/terrain-mur-parcours.jpg", 1600, 1056,
+            "Mur d’un atelier parcours client : étapes du parcours, post-it de ressentis, pastilles de satisfaction et irritants.",
+            "Atelier parcours client : ressentis, satisfaction et irritants, étape par étape."),
     result="Mesurer ne suffit pas : c’est la boucle entre écoute, action et retour vers les clients qui fait progresser l’expérience vécue.",
     xp="Expérience professionnelle antérieure de la fondatrice, en tant que responsable Expérience Client, avant la création d’Xpansio."),
   dict(slug="realisation-customer-success.html", cls="cl", kind="a",
@@ -786,7 +789,17 @@ CLIENT = f'''
     </div>
   </div>
 </section>
-<section class="band alt">
+<section class="band alt" id="en-atelier">
+  <div class="wrap">
+    {head("En atelier", "Des ateliers concrets, avec les équipes et les clients.", cls="cl")}
+    <div class="terrain">
+      <figure class="t-main"><img src="assets/terrain-animation.jpg" width="470" height="580" alt="Agnès Chabrier anime une séance avec un panel de clients." loading="lazy" decoding="async"><figcaption>Animation d’un panel de clients</figcaption></figure>
+      <figure><img src="assets/terrain-atelier.jpg" width="1000" height="782" alt="Participants d’un atelier parcours client, vus de dos, devant le mur du parcours couvert de post-it." loading="lazy" decoding="async"><figcaption>Atelier parcours client, étape par étape</figcaption></figure>
+      <figure><img src="assets/terrain-post-it.jpg" width="1200" height="900" alt="Pastilles de satisfaction et post-it d’irritants sous les étapes du parcours client." loading="lazy" decoding="async"><figcaption>Satisfaction et irritants, au fil du parcours</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band">
   <div class="wrap">
     {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Conduites chez un constructeur, au contact de son réseau de revendeurs, ces démarches s’adaptent à la taille d’un revendeur, d’un intégrateur ou d’une ESN.", cls="cl")}
     {rgrid([R[R2], R[R3], R[R4]], short=True)}
