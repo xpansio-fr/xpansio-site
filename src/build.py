@@ -6,8 +6,9 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icons import *
 import parcours
 
-def parcours_block():
-    """Visuel du parcours client (SVG aux couleurs du site), défilable horizontalement sur mobile."""
+def parcours_block(legend=None):
+    """Visuel du parcours client (SVG aux couleurs du site), défilable horizontalement sur mobile.
+    legend : légende courte à la place de parcours.LEGEND (page Customer allégée)."""
     return f'''<figure class="parcours">
       <h3 class="subhead">Le parcours vécu par vos clients</h3>
       <p class="parcours-sub">Exemple illustratif : revendeur ou intégrateur IT, de la découverte au renouvellement.</p>
@@ -17,7 +18,7 @@ def parcours_block():
         <div class="parcours-scroll" tabindex="0" role="region" aria-label="Parcours client, défilable horizontalement">{parcours.svg()}</div>
         <button class="pc-nav pc-next" type="button" aria-label="Voir la suite du parcours"><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M6 3l5 5-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
       </div>
-      <figcaption>{parcours.LEGEND}</figcaption>
+      <figcaption>{legend or parcours.LEGEND}</figcaption>
     </figure>'''
 
 
@@ -520,23 +521,34 @@ OFFRES_CH = offres("ch", "Chaque mission peut être menée seule. Le parcours pa
    "Raison d’être et proposition de valeur, programme complet, éléments de communication, guides et outils.", "Environ 6 mois selon la taille du réseau"),
 ], before=DOMAINES_CH, after=LIVRABLE_CH)
 
-OFFRES_CL = offres("cl", "Chaque mission peut être menée seule. L’enquête mesure la satisfaction de l’ensemble de vos clients ; le parcours client en explique les causes, avec certains d’entre eux. La segmentation repère ensuite les clients à risque et ceux à potentiel : elle aide à prioriser les chantiers d’amélioration et à choisir les clients pour lesquels mettre en place une démarche de Customer Success.", [
+# Page Customer, version allégée : mêmes principes que la page Channel ; la coordination des chantiers
+# devient une option de la mission Parcours client ; le schéma du parcours passe sous les missions.
+DOMAINES_CL = ('<div class="wk-dom"><span class="label cl">Domaines d’intervention</span>'
+  + targets(["Écoute et satisfaction client", "Parcours et expérience client",
+             "Fidélisation et Customer Success", "Connaissance et développement du capital client"], "c-cl") + '</div>')
+LEGEND_CL = ("<b>Lecture :</b> en rouge et orange, les irritants à traiter ; en vert, les moments réussis ; "
+             "en corail, le rôle Customer Success, souvent absent chez les revendeurs. <i>Exemple illustratif, à adapter à chaque entreprise.</i>")
+
+OFFRES_CL = offres("cl", "Chaque mission peut être menée seule. En général, l’enquête vient d’abord ; si elle révèle des problèmes, le parcours client les analyse en détail.", [
   ("Enquête de satisfaction client",
-   "Questionnaire envoyé à l’ensemble de vos clients, construit avec vos équipes à partir de vos points de contact. Paramétrage, envoi et relances, analyse des réponses.",
+   "Une mesure globale et digitale : la satisfaction de l’ensemble de vos clients, à chaque point de contact.",
+   "Questionnaire en ligne envoyé à l’ensemble de vos clients, construit avec vos équipes à partir de vos points de contact. Paramétrage, envoi et relances, analyse des réponses.",
    "Niveau de satisfaction par point de contact et par type de client, irritants les plus cités, 3 à 5 actions rapides, restitution à la direction.", "3 à 4 semaines"),
   ("Parcours client",
-   "Atelier avec la direction sur le cycle client et les points de contact. Ateliers associant des clients représentatifs et vos équipes (régionaux ou nationaux), pour comprendre, étape par étape, d’où viennent les irritants. Si une enquête a été réalisée, ses résultats servent de point de départ.",
-   "Cartographie du parcours avec irritants et moments réussis, préconisations, document d’analyse complet.", "4 à 6 semaines"),
+   "Une analyse qualitative et détaillée : avec vos équipes puis un panel de clients, comprendre les irritants, leur poids et leur impact.",
+   ["Ateliers avec vos équipes pour identifier le parcours et ses points de contact, puis évaluation par un panel de clients représentatifs : quels irritants, quel poids pour vos clients, quel impact.",
+    "Souvent après l’enquête de satisfaction, lorsque ses résultats révèlent des problèmes : ils servent alors de point de départ.",
+    "<b>En option, coordination des chantiers d’amélioration</b> : pilotage, avec vos équipes, des chantiers issus du parcours (priorités, plans d’action, suivi et communication des progrès aux clients). Plan de chantiers, tableau de suivi et points d’étape ; durée selon le nombre de chantiers."],
+   "Cartographie du parcours avec irritants et moments réussis, poids et impact des irritants, préconisations et chantiers d’amélioration, document d’analyse complet.", "4 à 6 semaines"),
   ("Segmentation du portefeuille clients",
-   "Étude de vos clients selon plusieurs dimensions (satisfaction, fidélité, risque, potentiel, contribution), avec la méthode du Customer Capital Index.",
+   "Repérer vos clients à risque et à potentiel, avec le Customer Capital Index (CCI).",
+   "Étude de vos clients selon plusieurs dimensions (contribution économique, potentiel de développement, risque, fidélité, influence), avec la méthode du Customer Capital Index.",
    "Vos clients à risque et à potentiel, le chiffre d’affaires en jeu, l’impact des irritants du parcours client, priorités et recommandations par groupe.", "3 à 4 semaines"),
   ("Mise en place du Customer Success",
+   "Accompagner de façon proactive vos clients à potentiel, pour sécuriser les renouvellements et développer les comptes.",
    "Souvent après la segmentation, qui identifie les clients à potentiel. Atelier avec la direction générale et commerciale sur les objectifs. Choix des clients concernés et des ressources de Customer Success Managers (internes ou externes). Méthode de suivi et indicateurs adaptés à vos outils ; plan de commissionnement des CSM avec la direction des ressources humaines ; équipes trio ventes, support et administration ; outils de plan de compte, health score et revues d’affaires.",
    "Démarche Customer Success complète : clients concernés, rôles, processus, indicateurs, outils, plan de commissionnement. Pilote accompagné.", "6 mois de préparation, puis 6 mois de pilote avant extension"),
-  ("Coordination des chantiers d’amélioration",
-   "Pilotage des chantiers issus du parcours client, avec vos équipes : priorités, plans d’action, suivi et communication des progrès aux clients.",
-   "Plan de chantiers, tableau de suivi, points d’étape.", "Selon le nombre de chantiers"),
-])
+], before=DOMAINES_CL, after=parcours_block(LEGEND_CL))
 
 def vs_block(r):
     """Encadré facultatif : deux colonnes comparées (ex. valeur pour le partenaire / pour le client final)."""
@@ -754,24 +766,12 @@ CLIENT = f'''
              ("Un potentiel client sous-exploité","La croissance ne repose pas que sur l’acquisition : votre base installée recèle des opportunités de développement.")])}
   </div>
 </section>
-<section class="band">
-  <div class="wrap">
-    {head("Domaines d’intervention", "Quatre domaines, de l’écoute à la valeur.", cls="cl")}
-    {cards([
-      (I_CHAT,"Écoute et satisfaction client","Structurer l’écoute, mesurer la satisfaction et comprendre les attentes."),
-      (I_PATH,"Parcours et expérience client","Analyser les moments clés, traiter les irritants, construire des plans d’amélioration."),
-      (I_SHIELD,"Fidélisation et Customer Success","Accompagner les clients de façon proactive, sécuriser les renouvellements, anticiper les départs."),
-      (I_GROW,"Connaissance et développement du capital client","Analyser le portefeuille, identifier les potentiels et orienter les actions de développement."),
-    ],"cl",4)}
-    {parcours_block()}
-  </div>
-</section>
 {OFFRES_CL}
 <section class="band" id="cci">
   <div class="wrap">
     {head("Analyse du portefeuille", "Customer Capital Index (CCI)", "Un modèle d’analyse qui croise plusieurs dimensions de la relation client, pour éclairer les priorités et les plans d’action.", cls="cl")}
-    <div class="dims n5"><div class="dim">Satisfaction</div><div class="dim">Fidélité</div><div class="dim">Risque</div><div class="dim">Potentiel de développement</div><div class="dim">Contribution économique</div></div>
-    <p class="note">Ces dimensions sont des exemples, pas une méthodologie universelle : les critères sont adaptés à vos enjeux, à vos données et à votre modèle économique.</p>
+    <div class="dims n5"><div class="dim">Contribution économique</div><div class="dim">Potentiel de développement</div><div class="dim">Risque</div><div class="dim">Fidélité</div><div class="dim">Influence</div></div>
+    <p class="note">La satisfaction est prise en compte dans le risque et la fidélité. Critères définis avec vous, selon vos enjeux, vos données et votre modèle économique.</p>
     <div class="ask cl">
       <p class="q-t">Êtes-vous certain que vos clients vont renouveler ? Faites le test en 2 minutes</p>
       <p>10 questions sur l’un de vos clients : un score de solidité, vos signaux d’alerte et 3 pistes d’action.</p>
@@ -781,8 +781,8 @@ CLIENT = f'''
 </section>
 <section class="band alt">
   <div class="wrap">
-    {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Ces démarches ont été conduites chez un constructeur, auprès de ses clients directs et au contact de son réseau de revendeurs. Elles sont conçues pour être adaptées à la taille et aux moyens d’un revendeur, d’un intégrateur ou d’une ESN.", cls="cl")}
-    {rgrid([R[R2], R[R3], R[R4]])}
+    {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Conduites chez un constructeur, au contact de son réseau de revendeurs, ces démarches s’adaptent à la taille d’un revendeur, d’un intégrateur ou d’une ESN.", cls="cl")}
+    {rgrid([R[R2], R[R3], R[R4]], short=True)}
   </div>
 </section>
 {cta()}
