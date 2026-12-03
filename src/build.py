@@ -326,7 +326,7 @@ REAL = [
     ctx="Un constructeur sur un marché mature, des offres premium mais de plus en plus difficiles à différencier et une forte pression sur les prix.",
     ans="Définir une proposition de valeur réseau différenciante, donner aux équipes les moyens de la défendre et aligner les dispositifs.",
     defi="Aux yeux des partenaires, les offres semblent de plus en plus comparables, et les discussions commerciales se concentrent sur le prix. Comment construire une proposition de valeur différenciante, crédible et défendable, puis faire en sorte qu’elle guide réellement la relation avec les partenaires ?",
-    reponse="La mission s’est concentrée sur la proposition de valeur destinée aux partenaires : les écouter, ainsi que les équipes internes, définir une proposition spécifique au réseau, donner aux commerciaux les preuves pour la défendre, puis en faire le principe directeur des dispositifs de la relation partenaires.",
+    reponse="Il manquait une proposition de valeur pour les partenaires, distincte de celle destinée aux clients finaux. La mission l’a formalisée : elle sert de socle au programme partenaires et donne aux équipes de vente un argumentaire clair pour défendre la marque, plutôt que le prix.",
     vs=("Deux propositions de valeur, deux publics à convaincre",
         "Dans la distribution indirecte, la valeur d’une offre pour le client final ne suffit pas à convaincre un partenaire de développer la marque. Les deux propositions se travaillent distinctement, tout en restant cohérentes.",
         "Pour le partenaire", "Pourquoi investir dans cette relation plutôt qu’une autre ? Elle motive son engagement : rentabilité, développement, accompagnement, compétences.",
