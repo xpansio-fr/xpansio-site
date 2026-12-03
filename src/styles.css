@@ -846,3 +846,5 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
   .terrain{grid-template-columns:minmax(0,1fr)}
   .terrain .t-main{grid-row:auto;aspect-ratio:4/5}
 }
+.terrain.solo{grid-template-columns:minmax(0,1fr);max-width:440px}
+.terrain.solo .t-main{grid-row:auto;aspect-ratio:505/644}

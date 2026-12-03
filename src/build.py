@@ -729,6 +729,8 @@ HOME = f'''
 '''
 
 # ---------- EXPERTISES ----------
+# Bandeau « En action » (page Channel) : deux photos d'atelier interne à ajouter quand les personnes visibles
+# auront donné leur accord (bandeau à 3 photos comme sur la page Customer, en retirant la classe « solo »).
 CHANNEL = f'''
 {tinted(page_hero([("index.html","Accueil"),(None,"Channel Performance")], "Channel Performance",
   ["Faire de votre réseau de distribution indirecte un avantage concurrentiel durable.",
@@ -753,7 +755,15 @@ CHANNEL = f'''
     <p class="note">Critères et pondérations sont définis avec vous, selon votre réseau et vos objectifs.</p>
   </div>
 </section>
-<section class="band alt">
+<section class="band alt" id="en-action">
+  <div class="wrap">
+    {head("En action", "Animer le réseau, mobiliser les équipes.", cls="ch")}
+    <div class="terrain solo">
+      <figure class="t-main"><img src="assets/terrain-scene.jpg" width="505" height="644" alt="Agnès Chabrier sur scène, lors d’un concours commercial destiné aux canaux de vente." loading="lazy" decoding="async"><figcaption>Animation des canaux de vente, lors d’un concours commercial</figcaption></figure>
+    </div>
+  </div>
+</section>
+<section class="band">
   <div class="wrap">
     {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Ces missions ont été conduites pour un constructeur dont le réseau compte plus d’une centaine de partenaires.", cls="ch")}
     {rgrid([R[R0], R[R5], R[R1], R[R6]], short=True)}
