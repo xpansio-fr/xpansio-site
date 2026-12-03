@@ -407,7 +407,7 @@ REAL = [
     title="Et si mesurer le NPS ne suffisait plus à fidéliser les clients ?",
     ctx="Des mesures de satisfaction existent, mais elles n’expliquent pas l’insatisfaction et ne déclenchent pas d’améliorations.",
     ans="Passer de la mesure à une démarche structurée d’amélioration de l’expérience client.",
-    defi="Les causes profondes de l’insatisfaction restent mal identifiées, et l’écoute ne se traduit pas en améliorations concrètes. Comment transformer l’écoute client en actions qui améliorent réellement l’expérience ?",
+    defi="Les enquêtes NPS font émerger le ressenti des clients, mais pas forcément les causes profondes de leur insatisfaction. L’écoute ne se traduit donc pas en améliorations concrètes. Comment transformer l’écoute client en actions qui améliorent réellement l’expérience ?",
     reponse="Passer d’une logique de mesure à une démarche structurée d’amélioration : comprendre les irritants, les traiter avec les clients et les équipes, puis rendre les progrès visibles.",
     done=["Analyse des enquêtes et des retours clients",
           "Identification des irritants et des moments critiques du parcours",
