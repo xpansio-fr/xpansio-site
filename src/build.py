@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Génère le site Xpansio v3 : dist/ (site à héberger) et artifact/ (accueil sans squelette)."""
-import json, os, shutil, sys
+import json, os, re, shutil, sys
 import hashlib
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from icons import *
@@ -504,9 +504,12 @@ DOMAINES_CH = ('<div class="wk-dom"><span class="label ch">Domaines d’interven
 HERO_SHOT_CH = ('<div class="hero-shot ch"><a class="frame" href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener" title="Ouvrir l’image en grand">'
   '<img src="assets/parcours-partenaire.webp" width="1600" height="900" alt="Exemple de livrable de diagnostic réseau : courbe d’expérience des partenaires sur 12 étapes, carte de chaleur par partenaire et principaux enseignements. Données fictives." decoding="async"></a>'
   '<p class="hero-shot-cap">Exemple de livrable : la cartographie du parcours partenaire, consolidée à l’échelle du réseau (données fictives). <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener">Agrandir</a></p></div>')
-HERO_SHOT_CL = ('<div class="hero-shot cl"><a class="frame" href="#parcours-client" title="Voir le parcours complet">'
-  '<img src="assets/parcours-client.svg" width="2386" height="872" alt="Extrait d’un parcours client B2B : étapes vécues par le client, courbe de ressenti, points de contact et équipes impliquées. Exemple illustratif." decoding="async"></a>'
-  '<p class="hero-shot-cap">Exemple illustratif : le parcours vécu par les clients d’un revendeur IT, de la découverte au renouvellement. <a href="#parcours-client">Voir le parcours en détail</a></p></div>')
+HERO_SHOT_CL = ('<div class="hero-shot duo cl">'
+  '<figure><a class="frame" href="#parcours-client" title="Voir le parcours en détail">'
+  '<img src="assets/parcours-client-extrait.svg" width="736" height="552" alt="Extrait d’un parcours client B2B : premières étapes vécues par le client, courbe de ressenti et points de contact. Exemple illustratif." decoding="async"></a>'
+  '<figcaption class="hero-shot-cap">Le parcours vécu par vos clients (exemple illustratif). <a href="#parcours-client">Voir en détail</a></figcaption></figure>'
+  '<figure><span class="frame photo"><img src="assets/terrain-post-it.jpg" width="1200" height="900" alt="Pastilles de satisfaction et post-it d’irritants sous les étapes du parcours client, en atelier." decoding="async"></span>'
+  '<figcaption class="hero-shot-cap">En atelier : satisfaction et irritants, étape par étape.</figcaption></figure></div>')
 def tinted(html, cls):
     """Haut de page compact, teinté (ch ou cl), avec le livrable en vitrine."""
     return html.replace('class="page-hero has-stack"', f'class="page-hero compact has-stack has-shot tint-{cls}"', 1)
@@ -799,17 +802,7 @@ CLIENT = f'''
     </div>
   </div>
 </section>
-<section class="band alt" id="en-atelier">
-  <div class="wrap">
-    {head("En atelier", "Des ateliers concrets, avec les équipes et les clients.", cls="cl")}
-    <div class="terrain">
-      <figure class="t-main"><img src="assets/terrain-animation.jpg" width="470" height="580" alt="Agnès Chabrier anime une séance avec un panel de clients." loading="lazy" decoding="async"><figcaption>Animation d’un panel de clients</figcaption></figure>
-      <figure><img src="assets/terrain-atelier.jpg" width="1000" height="782" alt="Participants d’un atelier parcours client, vus de dos, devant le mur du parcours couvert de post-it." loading="lazy" decoding="async"><figcaption>Atelier parcours client, étape par étape</figcaption></figure>
-      <figure><img src="assets/terrain-post-it.jpg" width="1200" height="900" alt="Pastilles de satisfaction et post-it d’irritants sous les étapes du parcours client." loading="lazy" decoding="async"><figcaption>Satisfaction et irritants, au fil du parcours</figcaption></figure>
-    </div>
-  </div>
-</section>
-<section class="band">
+<section class="band alt">
   <div class="wrap">
     {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Conduites chez un constructeur, au contact de son réseau de revendeurs, ces démarches s’adaptent à la taille d’un revendeur, d’un intégrateur ou d’une ESN.", cls="cl")}
     {rgrid([R[R2], R[R3], R[R4]], short=True)}
@@ -1085,6 +1078,8 @@ if __name__ == "__main__":
         for f in ["styles.css", "autodiag.css", "autodiag.js", "autodiag-channel.js"]:
             shutil.copy(os.path.join(SRC, f), d)
         open(os.path.join(d, "assets", "parcours-client.svg"), "w").write(parcours.svg())
+        # Extrait (début du parcours) pour le haut de la page Customer
+        open(os.path.join(d, "assets", "parcours-client-extrait.svg"), "w").write(re.sub(r'viewBox="[^"]+"', 'viewBox="-24 0 736 552"', parcours.svg(), count=1))
         for f in os.listdir(os.path.join(SRC, "assets")):
             shutil.copy(os.path.join(SRC, "assets", f), os.path.join(d, "assets", f))
         for fn, key, title, desc, body in PAGES:

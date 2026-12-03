@@ -848,3 +848,16 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 }
 .terrain.solo{grid-template-columns:minmax(0,1fr);max-width:440px}
 .terrain.solo .t-main{grid-row:auto;aspect-ratio:505/644}
+
+/* Haut de la page Customer : deux visuels côte à côte (extrait du parcours, photo d'atelier) */
+.hero-shot.duo{grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.4vw,28px);align-items:start}
+.hero-shot.duo figure{margin:0;display:grid;gap:12px}
+.hero-shot.duo .frame{aspect-ratio:4/3;height:auto;padding:0}
+.hero-shot.duo .frame img{width:100%;max-width:100%;height:100%;object-fit:cover}
+.hero-shot.duo .frame.photo{cursor:default}
+.hero-shot.duo .frame.photo:hover{transform:none;box-shadow:0 30px 70px -36px rgba(11,16,23,.45)}
+@media (max-width:760px){
+  .hero-shot.duo{grid-template-columns:minmax(0,1fr)}
+  .hero-shot.duo .frame{aspect-ratio:16/10}
+}
+.hero-shot.duo figure:first-child img{object-position:50% 0}
