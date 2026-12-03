@@ -414,7 +414,7 @@ REAL = [
           "Ateliers associant clients et équipes internes",
           "Priorisation des chantiers d’amélioration",
           "Plans d’action, suivi et communication sur les progrès"],
-    figure=("assets/terrain-mur-parcours.jpg", 1600, 1056,
+    figure=(f"assets/terrain-mur-parcours.jpg?v={ver('assets/terrain-mur-parcours.jpg')}", 1600, 1056,
             "Mur d’un atelier parcours client : étapes du parcours, post-it de ressentis, pastilles de satisfaction et irritants.",
             "Atelier parcours client : ressentis, satisfaction et irritants, étape par étape."),
     result="Mesurer ne suffit pas : c’est la boucle entre écoute, action et retour vers les clients qui fait progresser l’expérience vécue.",
@@ -508,7 +508,7 @@ HERO_SHOT_CL = ('<div class="hero-shot duo cl">'
   '<figure><a class="frame" href="#parcours-client" title="Voir le parcours en détail">'
   '<img src="assets/parcours-client-extrait.svg" width="736" height="552" alt="Extrait d’un parcours client B2B : premières étapes vécues par le client, courbe de ressenti et points de contact. Exemple illustratif." decoding="async"></a>'
   '<figcaption class="hero-shot-cap">Le parcours vécu par vos clients (exemple illustratif). <a href="#parcours-client">Voir en détail</a></figcaption></figure>'
-  '<figure><span class="frame photo"><img src="assets/terrain-post-it.jpg" width="1200" height="900" alt="Pastilles de satisfaction et post-it d’irritants sous les étapes du parcours client, en atelier." decoding="async"></span>'
+  f'<figure><span class="frame photo"><img src="assets/terrain-post-it.jpg?v={ver("assets/terrain-post-it.jpg")}" width="1200" height="900" alt="Pastilles de satisfaction et post-it d’irritants sous les étapes du parcours client, en atelier." decoding="async"></span>'
   '<figcaption class="hero-shot-cap">En atelier : satisfaction et irritants, étape par étape.</figcaption></figure></div>')
 def tinted(html, cls):
     """Haut de page compact, teinté (ch ou cl), avec le livrable en vitrine."""
@@ -762,7 +762,7 @@ CHANNEL = f'''
   <div class="wrap">
     {head("En action", "Animer le réseau, mobiliser les équipes.", cls="ch")}
     <div class="terrain solo">
-      <figure class="t-main"><img src="assets/terrain-scene.jpg" width="505" height="644" alt="Agnès Chabrier sur scène, lors d’un concours commercial destiné aux canaux de vente." loading="lazy" decoding="async"><figcaption>Animation des canaux de vente, lors d’un concours commercial</figcaption></figure>
+      <figure class="t-main"><img src="assets/terrain-scene.jpg?v={ver("assets/terrain-scene.jpg")}" width="505" height="644" alt="Agnès Chabrier sur scène, lors d’un concours commercial destiné aux canaux de vente." loading="lazy" decoding="async"><figcaption>Animation des canaux de vente, lors d’un concours commercial</figcaption></figure>
     </div>
   </div>
 </section>
