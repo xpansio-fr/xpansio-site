@@ -876,3 +876,10 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .rcard:hover .rvis img{transform:scale(1.08)}
 .pgrid:has(.rvis){row-gap:96px;padding-top:76px}
 @media (max-width:520px){.rvis{right:-6px}}
+/* Citation client (page de réalisation) */
+.cquote{max-width:800px;margin:0 auto clamp(56px,7vw,80px);padding:clamp(28px,4vw,44px) clamp(22px,4.5vw,56px);background:#fff;border-radius:22px;border-top:3px solid var(--line-strong);box-shadow:0 24px 48px -32px rgba(11,16,23,.35);text-align:center;display:grid;gap:14px;justify-items:center}
+.cquote.ch{border-top-color:var(--channel);background:var(--channel-soft)}
+.cquote blockquote{margin:0}
+.cquote blockquote p{font-size:clamp(1.04rem,1.55vw,1.22rem);line-height:1.7;font-weight:500;color:var(--ink)}
+.cquote figcaption{font-size:.9rem;color:var(--muted);max-width:520px}
+.cquote figcaption::before{content:"— "}

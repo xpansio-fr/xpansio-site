@@ -320,7 +320,10 @@ REAL = [
                "les premiers effets sont visibles sur les revenus récurrents liés aux contrats de service, au cœur de la rentabilité durable du réseau."],
     rlabel="L’enseignement",
     result="Un programme partenaires n’est pas une grille de remises : il traduit une stratégie de réseau. Quand chaque élément, des niveaux aux certifications, des communautés aux rencontres, sert la même proposition de valeur, le programme prend du sens pour les partenaires.",
-    xp="Mission de conseil Xpansio auprès d’un constructeur. Le client n’est pas nommé, par confidentialité."),
+    xp="Mission de conseil Xpansio auprès d’un constructeur. Le client n’est pas nommé, par confidentialité.",
+    # Citation reçue du client (déc. 2026). Nom de l'entreprise non autorisé par le marketing : signature anonyme.
+    quote=("Notre Programme Partenaires ne répondait plus pleinement à nos objectifs. Avec Agnès, nous avons repensé notre stratégie de réseau pour en faire un véritable levier de croissance, aussi bien pour nos partenaires que pour nous. En mettant l’accent sur la rentabilité des services de nos partenaires, nous avons réussi, dans l’ensemble, à promouvoir une vision à plus long terme, fondée sur la fiabilité de nos équipements et la récurrence des revenus qu’ils génèrent.",
+           "Directeur des ventes indirectes d’un constructeur international d’équipements et de solutions IT")),
   dict(slug="realisation-valeur-marque.html", cls="ch", kind="x",
     title="Comment redonner de la valeur à une marque lorsque les discussions se concentrent sur le prix ?",
     ctx="Un constructeur sur un marché mature, des offres premium mais de plus en plus difficiles à différencier et une forte pression sur les prix.",
@@ -596,6 +599,13 @@ def vs_block(r):
     return f'''{head(r.get("vs_label", "Le principe"), t, lead, cls=c)}
     <div class="vs" style="margin:0 auto clamp(56px,7vw,80px)"><div class="vs-col {c}"><span class="label {c}">{a}</span><p>{pa}</p></div><div class="vs-col"><span class="label">{b}</span><p>{pb}</p></div></div>'''
 
+def quote_block(r):
+    """Citation du client, mise en avant en ouverture des résultats."""
+    if "quote" not in r: return ""
+    text, by = r["quote"]; c = r["cls"]
+    return (f'<figure class="cquote {c}"><span class="label {c}">La parole du client</span>'
+            f'<blockquote><p>« {text} »</p></blockquote><figcaption>{by}</figcaption></figure>')
+
 def real_page(r):
     c = r["cls"]; exp, href = EXP[c]; ico = I_NET if c == "ch" else I_USER
     if "cols" in r:
@@ -633,6 +643,7 @@ def real_page(r):
 </section>
 <section class="band">
   <div class="wrap">
+    {quote_block(r)}
     {vs_block(r)}
     {BOUCLE_NPS if r.get("boucle") else ""}
     {res}
