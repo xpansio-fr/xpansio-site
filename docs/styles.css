@@ -908,3 +908,6 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .drop-tools a svg{width:16px;height:16px;flex:none}
 .drop-tools a.ch{color:var(--channel-text)}.drop-tools a.ch:hover{background:var(--channel-soft);border-color:var(--channel-soft)}
 .drop-tools a.cl{color:var(--client-text)}.drop-tools a.cl:hover{background:var(--client-soft);border-color:var(--client-soft)}
+/* Cartes numérotées (étapes qui s'enchaînent) */
+.card .ico.num{font:600 1.1rem/1 var(--font);color:var(--channel-text)}
+.card.cl .ico.num{color:var(--client-text)}

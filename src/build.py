@@ -259,13 +259,14 @@ def offers(items, cls):
         out.append(f'<div class="offer {cls}"><span class="ico {cls}">{ico}</span>{n}<h3>{t}</h3>{hk}<p>{p}</p><ul>{tg}</ul></div>')
     return '<div class="offers">' + ''.join(out) + '</div>'
 
-def cards(items, cls, n=None):
-    """Cartes sobres : (icône ou None, titre, texte[, mots-clés en ligne])."""
+def cards(items, cls, n=None, numbered=False):
+    """Cartes sobres : (icône ou None, titre, texte[, mots-clés en ligne]). numbered : un numéro à la place de l'icône (étapes qui s'enchaînent)."""
     out = []
-    for it in items:
+    for i, it in enumerate(items, 1):
         ico, t, p = it[:3]
         kw = f'<span class="kw {cls}">{it[3]}</span>' if len(it) > 3 else ''
-        ic = f'<span class="ico {cls}">{ico}</span>' if ico else ''
+        ic = (f'<span class="ico {cls} num">{i}</span>' if numbered
+              else f'<span class="ico {cls}">{ico}</span>' if ico else '')
         out.append(f'<div class="card {cls}">{ic}<h3>{t}</h3>{kw}<p>{p}</p></div>')
     return f'<div class="cards{" n"+str(n) if n else ""}">' + ''.join(out) + '</div>'
 
@@ -1058,13 +1059,13 @@ PROG = f"""
 </section>
 <section class="band">
   <div class="wrap">
-    {head("Vos nouveaux enjeux", "Un programme partenaires traduit une stratégie de réseau.", "Pas une grille de remises : chaque élément sert la même proposition de valeur.", cls="ch")}
+    {head("Vos nouveaux enjeux", "Un programme partenaires traduit une stratégie de réseau.", "Il part des priorités que vous partagez avec vos partenaires, puis oriente chaque élément du programme dans ce sens.", cls="ch")}
     {cards([
-      (I_LAYERS,"Services et revenus récurrents","Valoriser les partenaires qui développent les contrats de service, au cœur de la rentabilité durable du réseau."),
-      (I_CAP,"Cloud, cybersécurité, IA","Aider les partenaires à démontrer une valeur métier à leurs clients, au-delà de la technologie."),
-      (I_MAP,"Des critères au-delà du chiffre d’affaires","Services, plan de développement, certifications, qualité de service, engagements RSE."),
-      (I_PATH,"L’engagement plutôt que les remises","Rencontres, clubs, pilotes co-construits : des partenaires qui progressent avec vous."),
-    ],"ch",4)}
+      (None,"Des priorités partagées","Partir de vos priorités (services, revenus récurrents…) et trouver en quoi elles comptent aussi pour vos partenaires. C’est sur ce terrain commun que le programme les valorise et les accompagne, et c’est ce qui le rend durable."),
+      (None,"De la technologie à la valeur client","Cloud, cybersécurité, IA : donner aux partenaires les arguments, la formation et les outils pour transformer la technologie en bénéfice concret et en argument métier pour le client final."),
+      (None,"Des critères qui suivent ces priorités","Mesurer et récompenser plus que le chiffre d’affaires : plan de développement, certifications, qualité de service, engagements RSE."),
+      (None,"L’engagement avant les remises","Le plus important : rencontres, clubs, pilotes co-construits. Des partenaires qui adhèrent et progressent avec vous."),
+    ],"ch",4,numbered=True)}
   </div>
 </section>
 <section class="band alt">
