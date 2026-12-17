@@ -117,13 +117,15 @@ section[id]{scroll-margin-top:60px}
 .below{display:flex;justify-content:center;margin-top:clamp(40px,5vw,56px)}
 
 /* ---------- Hero ---------- */
-.hero{position:relative;overflow:hidden;text-align:center;background:var(--surface)}
+.hero{position:relative;overflow:hidden;text-align:center;background:radial-gradient(46% 60% at 6% 22%,rgba(47,69,245,.13),transparent 72%),radial-gradient(46% 60% at 94% 26%,rgba(242,85,44,.12),transparent 72%),var(--surface)}
 .hero .wrap{position:relative;padding-block:clamp(64px,8vw,96px) 0;display:grid;gap:28px;justify-items:center}
 .hero h1{max-width:24ch;font-size:clamp(1.85rem,3.1vw,2.6rem);line-height:1.06;letter-spacing:-.032em;font-weight:600}
 .hero h1>span+span{margin-top:.08em}
 @media (min-width:1000px){.hero h1{max-width:none}.hero h1>span{white-space:nowrap}}
 .hero h1 span{display:block}
-.hero h1 em{font-style:normal;color:#8A8780}
+.hero h1 em{font-style:normal;color:var(--a,#8A8780)}
+.hero h1>span:nth-child(1) em{--a:var(--channel);--b:#9AA6FF}
+.hero h1>span:nth-child(2) em{--a:var(--client);--b:#FFB29C}
 /* Entrée du haut de l'accueil : le texte monte ligne par ligne */
 .hero .wrap>*{animation:riseIn .8s cubic-bezier(.2,.7,.2,1) both}
 .hero .wrap>.label{animation-delay:.05s}
@@ -131,7 +133,7 @@ section[id]{scroll-margin-top:60px}
 .hero h1>span{animation:riseIn .9s cubic-bezier(.2,.7,.2,1) both}
 .hero h1>span:nth-child(1){animation-delay:.12s}.hero h1>span:nth-child(2){animation-delay:.24s}
 .hero .wrap>.lead{animation-delay:.36s}.hero .wrap>.ctas{animation-delay:.46s}
-.hero h1 em{background:linear-gradient(90deg,#8A8780 0%,#8A8780 40%,#C9C4BA 50%,#8A8780 60%,#8A8780 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 2.4s 1s ease-in-out both}
+.hero h1 em{background:linear-gradient(90deg,var(--a) 0%,var(--a) 40%,var(--b) 50%,var(--a) 60%,var(--a) 100%);background-size:250% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:sheen 2.4s 1s ease-in-out both}
 @keyframes riseIn{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
 @keyframes sheen{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){.hero .wrap>*,.hero h1>span,.hero h1 em{animation:none}}
@@ -883,3 +885,26 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .cquote blockquote p{font-size:clamp(1.04rem,1.55vw,1.22rem);line-height:1.7;font-weight:500;color:var(--ink)}
 .cquote figcaption{font-size:.9rem;color:var(--muted);max-width:520px}
 .cquote figcaption::before{content:"— "}
+/* Boutons aux couleurs des expertises */
+.btn-ch{background:var(--channel);color:#fff}
+.btn-ch:hover{background:var(--channel-text)}
+.btn-cl{background:#CF4018;color:#fff}
+.btn-cl:hover{background:var(--client-text)}
+.hero-tools{font-size:.9rem;color:var(--muted);margin-top:-12px}
+.hero-tools a{color:var(--ink);font-weight:600;text-underline-offset:3px;white-space:nowrap}
+.hero .wrap>.hero-tools{animation-delay:.52s}
+@media (max-width:520px){.hero .ctas{flex-direction:column;align-items:stretch;width:100%;max-width:320px}}
+/* Accueil : bloc auto-diagnostics */
+.tools-band{background:#fff}
+.tools-duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;max-width:1040px;margin-inline:auto}
+.tools-duo .ask{margin:0;max-width:none;align-content:start}
+@media (max-width:860px){.tools-duo{grid-template-columns:1fr;max-width:560px}}
+/* Les deux encadrés alignés ligne à ligne : intitulé, question, texte, bouton */
+@media (min-width:861px){.tools-duo{grid-template-rows:repeat(4,auto);row-gap:0}.tools-duo .ask{grid-row:span 4;grid-template-rows:subgrid;row-gap:14px}.tools-duo .ask>*{align-self:start}}
+/* Menu : accès direct aux auto-diagnostics */
+.drop-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media (max-width:520px){.drop-tools{grid-template-columns:1fr}}
+.drop-tools a{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:14px;border:1px solid var(--line);text-decoration:none;font-weight:600;font-size:.9rem;transition:background .2s,border-color .2s}
+.drop-tools a svg{width:16px;height:16px;flex:none}
+.drop-tools a.ch{color:var(--channel-text)}.drop-tools a.ch:hover{background:var(--channel-soft);border-color:var(--channel-soft)}
+.drop-tools a.cl{color:var(--client-text)}.drop-tools a.cl:hover{background:var(--client-soft);border-color:var(--client-soft)}

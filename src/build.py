@@ -52,6 +52,11 @@ def header(cur):
           <a class="ch" href="experience-channel.html"><span class="ico ch">{I_NET}</span><strong>Channel Performance</strong><span class="d">Parcours partenaires, programmes partenaires, stratégie de réseau, gestion de clubs de partenaires.</span></a>
           <a class="cl" href="experience-client.html"><span class="ico cl">{I_USER}</span><strong>Customer Performance</strong><span class="d">Parcours client, satisfaction, segmentation, rétention.</span></a>
         </div>
+        <span class="label">Auto-diagnostics · 2 minutes</span>
+        <div class="drop-tools">
+          <a class="ch" href="auto-diagnostic-channel.html">Auto-diagnostic partenaire{ARR}</a>
+          <a class="cl" href="auto-diagnostic.html">Auto-diagnostic client{ARR}</a>
+        </div>
       </div>
     </div>
   </nav>
@@ -309,7 +314,7 @@ REAL = [
     briques=["Une <b>proposition de valeur réseau</b>, socle de tout le programme. <a class=\"link ch\" href=\"realisation-valeur-marque.html\">Voir la réalisation</a>",
              "Un <b>nom et une vidéo</b> qui expriment le sens du programme : se rencontrer, s’engager et progresser ensemble.",
              "Une <b>certification qualité de service</b> qui valorise les meilleurs partenaires. <a class=\"link ch\" href=\"realisation-certification-qualite-service.html\">Voir la réalisation</a>",
-             "Un <b>score RSE des partenaires</b>, construit avec la responsable RSE : charte, brochure, et visite d’usine pour montrer l’exigence de qualité des produits d’origine.",
+             "Un <b>score RSE des partenaires</b>, construit avec la responsable RSE : charte, brochure, et visite d’usine pour montrer l’exigence de qualité des produits du constructeur.",
              "Des <b>clubs de dirigeants et des communautés</b> pour dialoguer avec la direction et entre partenaires. <a class=\"link ch\" href=\"realisation-clubs-partenaires.html\">Voir la réalisation</a>",
              "Une <b>tournée nationale de rencontres</b> en région, construite sur les réussites des partenaires eux-mêmes.",
              "Des <b>pilotes co-construits</b> avec des partenaires sur le terrain, autour des solutions et des services.",
@@ -405,7 +410,7 @@ REAL = [
           "Proposition de modalités d’accompagnement différenciées",
           "Identification des conditions nécessaires à la mise en œuvre"],
     result="La démarche et la segmentation ont été conçues. Les clients les plus importants ont été identifiés dans les outils pour une prise en charge dédiée.",
-    xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international de solutions bureautiques et IT, avant la création d’Xpansio."),
+    xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international d’équipements et de solutions IT, avant la création d’Xpansio."),
   dict(slug="realisation-au-dela-du-nps.html", cls="cl", kind="a", boucle=True,
     title="Et si mesurer le NPS ne suffisait plus à fidéliser les clients ?",
     ctx="Des mesures de satisfaction existent, mais elles n’expliquent pas l’insatisfaction et ne déclenchent pas d’améliorations.",
@@ -424,9 +429,9 @@ REAL = [
     xp="Expérience professionnelle antérieure de la fondatrice, en tant que responsable Expérience Client, avant la création d’Xpansio."),
   dict(slug="realisation-customer-success.html", cls="cl", kind="a",
     title="Comment élargir la relation client au-delà du métier historique grâce au Customer Success ?",
-    ctx="Une base installée importante dans l’impression, une offre IT à développer, mais une relation centrée sur les équipements.",
+    ctx="Une large base installée, une offre IT à développer, mais une relation centrée sur les équipements.",
     ans="Concevoir et expérimenter une approche Customer Success pour développer la valeur des comptes existants.",
-    defi="L’entreprise propose aussi des services IT, mais la relation avec ses clients reste centrée sur l’impression : leurs besoins IT sont mal connus et les opportunités échappent aux équipes. Comment élargir la relation au-delà du métier historique ?",
+    defi="L’entreprise propose aussi des services IT, mais la relation avec ses clients reste centrée sur son métier historique : leurs besoins IT sont mal connus et les opportunités échappent aux équipes. Comment élargir la relation au-delà du métier historique ?",
     vs_label="Et pour vous ?",
     vs=("La même question chez un revendeur ou une ESN",
         "Dès que la relation repose sur un métier historique, la démarche est la même : choisir les comptes à potentiel, définir le rôle du Customer Success, organiser le lien avec les commerciaux et les techniciens.",
@@ -439,7 +444,7 @@ REAL = [
           "Définition des processus de suivi des clients",
           "Expérimentation du dispositif et analyse des enseignements"],
     result="Il s’agissait d’un pilote. Son déploiement n’a pas été généralisé pour des raisons d’organisation, mais des équipes dédiées ont été maintenues, dans le même esprit, pour développer les services IT. L’enseignement : le Customer Success demande des rôles clairs, une coordination entre équipes et un engagement de l’organisation dans la durée.",
-    xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international de solutions bureautiques et IT, avant la création d’Xpansio."),
+    xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international d’équipements et de solutions IT, avant la création d’Xpansio."),
 ]
 R = {r["slug"]: r for r in REAL}
 OG_IMG.update({r["slug"]: r["og_image"] for r in REAL if "og_image" in r})
@@ -487,10 +492,20 @@ def rgrid(rs, short=False):
 KINDS_NOTE = ('<p class="note"><b>Mission Xpansio</b> : intervention de conseil réalisée par Xpansio. '
               '<b>Expérience antérieure</b> : démarche conduite par Agnès Chabrier dans ses fonctions précédentes, avant la création d’Xpansio.</p>')
 
-# Fiches qui renvoient vers l'auto-diagnostic, et la ligne ajoutée en fin de fiche
-AUTODIAG_FICHES = {"realisation-au-dela-du-nps.html", "realisation-crise-clients-prioritaires.html", "realisation-customer-success.html"}
+# Encadré « auto-diagnostic » (accueil, page Réalisations, bas de chaque réalisation)
+TOOLS = {
+  "ch": ("Auto-diagnostic partenaire", "Ce partenaire est-il vraiment un partenaire performant pour votre réseau ?",
+         "10 questions, 2 minutes : un score, vos signaux d’alerte et 3 pistes d’action.", "auto-diagnostic-channel.html"),
+  "cl": ("Auto-diagnostic client", "Êtes-vous certain que vos clients vont renouveler ?",
+         "10 questions, 2 minutes : un score de solidité, vos signaux d’alerte et 3 pistes d’action.", "auto-diagnostic.html"),
+}
+def tool_box(c, prefix="Outil · "):
+    lab, q, p, href = TOOLS[c]
+    return (f'<div class="ask {c} tool"><span class="label {c}">{prefix}{lab}</span><p class="q-t">{q}</p><p>{p}</p>'
+            f'<div class="ctas"><a class="btn btn-{c}" href="{href}">Faire l’auto-diagnostic {ARR}</a></div></div>')
+
+# Ligne ajoutée en fin de fiche pour les démarches qui font partie du programme partenaires
 PARENT_LINE = f'<p class="autodiag-line">Cette démarche est l’un des éléments de la refonte d’un programme partenaires. <a class="link ch" href="realisation-programme-partenaires.html">Voir la démarche d’ensemble {ARR}</a></p>'
-AUTODIAG_LINE = f'<p class="autodiag-line">Et vos clients, êtes-vous certain qu’ils vont renouveler ? <a class="link cl" href="auto-diagnostic.html">Faire l’auto-diagnostic {ARR}</a></p>'
 
 # Fiche NPS : la boucle d'amélioration continue (étapes de « Ce qui a été réalisé »)
 BOUCLE_NPS = (head("La démarche", "Une boucle d’amélioration continue", cls="cl")
@@ -650,8 +665,8 @@ def real_page(r):
     <div class="xp {c}"><span class="label {c}">{r.get("rlabel", "Résultats et enseignements")}</span><p>{r["result"]}</p>
       <p class="from"><b>L’expérience mobilisée :</b> {r["xp"]}</p></div>
     <div class="below"><a class="link {c}" href="{href}">Voir l’expertise {exp} {ARR}</a></div>
-    {AUTODIAG_LINE if r["slug"] in AUTODIAG_FICHES else ""}
     {PARENT_LINE if r["slug"] in PARENT_CH else ""}
+    {tool_box(c, "Et chez vous ? · ")}
   </div>
 </section>
 {cta()}
@@ -665,10 +680,7 @@ REALISATIONS_PAGE = f'''
       <p class="lead">Développer la performance et l’engagement de vos partenaires, à partir d’une stratégie et d’une proposition de valeur adaptées.</p>
       <a class="link ch" href="experience-channel.html">Découvrir l’expertise Channel {ARR}</a></div>
     {rgrid([r for r in REAL if r["cls"]=="ch"])}
-    <div class="ask ch tool"><span class="label ch">Outil · Auto-diagnostic partenaire</span>
-      <p class="q-t">Ce partenaire est-il vraiment un partenaire performant pour votre réseau ?</p>
-      <p>10 questions, 2 minutes : un score, vos signaux d’alerte et 3 pistes d’action.</p>
-      <div class="ctas"><a class="btn btn-primary" href="auto-diagnostic-channel.html">Faire l’auto-diagnostic {ARR}</a></div></div>
+    {tool_box("ch")}
   </div>
 </section>
 <section class="band rsec">
@@ -677,10 +689,7 @@ REALISATIONS_PAGE = f'''
       <p class="lead">Améliorer la satisfaction et la fidélisation de vos clients, tout en développant la valeur de votre portefeuille.</p>
       <a class="link cl" href="experience-client.html">Découvrir l’expertise Customer {ARR}</a></div>
     {rgrid([r for r in REAL if r["cls"]=="cl"])}
-    <div class="ask cl tool"><span class="label cl">Outil · Auto-diagnostic client</span>
-      <p class="q-t">Êtes-vous certain que vos clients vont renouveler ?</p>
-      <p>10 questions, 2 minutes : un score de solidité, vos signaux d’alerte et 3 pistes d’action.</p>
-      <div class="ctas"><a class="btn btn-primary" href="auto-diagnostic.html">Faire l’auto-diagnostic {ARR}</a></div></div>
+    {tool_box("cl")}
     {KINDS_NOTE}
   </div>
 </section>
@@ -704,7 +713,8 @@ HOME = f'''
     <span class="label">Conseil en performance Channel &amp; Customer · B2B Tech</span>
     <h1 class="h1"><span>Accélérer la performance <em>de vos partenaires.</em></span><span>Révéler la valeur <em>de vos clients.</em></span></h1>
     <p class="lead">Xpansio accompagne les constructeurs, éditeurs, distributeurs et revendeurs IT sur deux leviers de croissance : leurs réseaux de partenaires et leur portefeuille clients.</p>
-    <div class="ctas"><a class="btn btn-primary" href="#expertises">Découvrir les expertises {ARR}</a><a class="btn btn-ghost" href="contact.html">Échanger sur vos enjeux</a></div>
+    <div class="ctas"><a class="btn btn-ch" href="experience-channel.html">Channel Performance {ARR}</a><a class="btn btn-cl" href="experience-client.html">Customer Performance {ARR}</a></div>
+    <p class="hero-tools">Ou testez la démarche en 2 minutes : <a href="#auto-diagnostics">les auto-diagnostics</a></p>
   </div>
   {HOME_COLLAGE}
 </section>
@@ -730,7 +740,13 @@ HOME = f'''
         <span class="link">Découvrir l’expertise Customer {ARR}</span>
       </a>
     </div>
-    <div class="duo-sub"><p>Ce partenaire est-il vraiment un partenaire performant pour votre réseau ? <a class="link ch" href="auto-diagnostic-channel.html">Faire l’auto-diagnostic {ARR}</a></p><p>Êtes-vous certain que vos clients vont renouveler ? <a class="link cl" href="auto-diagnostic.html">Faire l’auto-diagnostic {ARR}</a></p></div>
+  </div>
+</section>
+
+<section class="band tools-band" id="auto-diagnostics">
+  <div class="wrap">
+    {head("Auto-diagnostics", "Testez la démarche en 2 minutes.", "Dix questions, un score, vos signaux d’alerte et trois pistes d’action. Sans inscription.")}
+    <div class="tools-duo">{tool_box("ch", "")}{tool_box("cl", "")}</div>
   </div>
 </section>
 
