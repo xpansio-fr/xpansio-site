@@ -1294,11 +1294,24 @@ FAQ_CF = [
    'Chaque partenaire reçoit ses résultats et son plan d’action. Selon ce que vous convenez avec vos partenaires, vous recevez une vue consolidée de l’expérience de vos clients finaux, à suivre dans vos revues d’affaires.'),
 ]
 CF = f"""
-{page_hero([("index.html","Accueil"),("experience-client.html","Customer Performance"),(None,"Clients finaux, chez vos partenaires")], "Vos clients finaux renouvellent-ils chez vos partenaires ?",
-  ["Une grande partie de vos renouvellements, de vos abonnements et de vos ventes additionnelles passe par vos grands intégrateurs. Xpansio les aide à écouter, fidéliser et développer vos clients communs, dans le cadre de votre programme partenaires.",
-   "Pour les équipes channel et channel marketing des constructeurs et éditeurs IT, et pour leurs grands intégrateurs."],
-  f'<span class="pill cl"><span class="ico cl">{I_USER}</span>Constructeurs et éditeurs · Customer Performance</span>', cta_btn="Échanger sur votre programme", h1cls=" h1-long", cta2=("Faire l’auto-diagnostic client", "auto-diagnostic.html")).replace('class="page-hero"', 'class="page-hero compact"', 1)}
-<section class="band alt">
+<section class="page-hero case-hero tint-cl cf-hero"><div class="wrap">
+  <div class="case-hero-txt">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span>/</span><a href="experience-client.html">Customer Performance</a><span>/</span><span>Clients finaux, chez vos partenaires</span></nav>
+    <span class="pill cl"><span class="ico cl">{I_USER}</span>Constructeurs et éditeurs · Customer Performance</span>
+    <h1 class="h1 h1-long">Vos clients finaux renouvellent-ils chez vos partenaires ?</h1>
+    <p class="lead">Une grande partie de vos renouvellements, de vos abonnements et de vos ventes additionnelles passe par vos grands intégrateurs. Xpansio les aide à écouter, fidéliser et développer vos clients communs, dans le cadre de votre programme partenaires.</p>
+    <p class="cf-for">Pour les équipes channel et channel marketing des constructeurs et éditeurs IT, et pour leurs grands intégrateurs.</p>
+    <div class="ctas"><a class="btn btn-primary" href="contact.html">Échanger sur votre programme {ARR}</a><a class="btn btn-ghost" href="auto-diagnostic.html">Faire l’auto-diagnostic client</a></div>
+  </div>
+  <div class="cf-chain" role="img" aria-label="Schéma : le constructeur ou l’éditeur finance et pilote ; Xpansio accompagne le grand intégrateur ; le grand intégrateur fidélise et développe les clients finaux.">
+    <div class="cf-node ch"><span class="label ch">Constructeur ou éditeur</span><b>Programme partenaires, fonds marketing</b></div>
+    <div class="cf-arrow"><span>finance et pilote</span></div>
+    <div class="cf-node cl"><span class="label cl">Grand intégrateur</span><b>Écouter, fidéliser, développer</b><span class="cf-x">avec l’accompagnement d’Xpansio</span></div>
+    <div class="cf-arrow"><span>fidélise et développe</span></div>
+    <div class="cf-node ink"><span class="label">Clients finaux</span><b>Satisfaction, renouvellements, ventes additionnelles</b></div>
+  </div>
+</div></section>
+<section class="band alt cfp">
   <div class="wrap">
     {head("Le constat", "Vos revenus récurrents se jouent chez vos partenaires.", cls="cl")}
     {issues([("C’est le partenaire qui tient la relation","Renouvellements, abonnements, extensions : le client final les décide avec son intégrateur, pas avec vous."),
@@ -1306,7 +1319,7 @@ CF = f"""
              ("Des fonds marketing qui financent le court terme","Un événement, une formation, une campagne : les actions cofinancées portent le plus souvent sur le court terme. Le succès de la relation client, et les renouvellements, restent à financer.")])}
   </div>
 </section>
-<section class="band">
+<section class="band cfp">
   <div class="wrap">
     {head("Deux bénéficiaires", "Un même objectif : des clients finaux qui restent et se développent.", cls="cl")}
     <div class="duo2">
@@ -1321,7 +1334,7 @@ CF = f"""
     </div>
   </div>
 </section>
-<section class="band alt">
+<section class="band alt cfp">
   <div class="wrap">
     {head("Les missions", "Proposées à vos partenaires, une par une ou ensemble.", cls="cl")}
     {cards([
@@ -1333,7 +1346,7 @@ CF = f"""
     <p class="autodiag-line">Contenu et livrables de chaque mission : <a class="link cl" href="experience-client.html#comment-je-travaille">Comment je travaille {ARR}</a></p>
   </div>
 </section>
-<section class="band">
+<section class="band cfp">
   <div class="wrap">
     {head("La mise en place", "Trois étapes, dans votre programme partenaires.", cls="cl")}
     {cards([
@@ -1343,13 +1356,13 @@ CF = f"""
     ],"cl",3,numbered=True)}
   </div>
 </section>
-<section class="band alt">
+<section class="band alt cfp">
   <div class="wrap">
     {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Conduites chez un constructeur, au contact de son réseau de revendeurs.", cls="cl")}
     <div class="rtiles">{''.join(rtile(R[x]) for x in (R6, R3, R4))}</div>
   </div>
 </section>
-<section class="band" id="questions">
+<section class="band cfp" id="questions">
   <div class="wrap">
     {head("Questions fréquentes", "Vos questions.", cls="cl")}
     {faq(FAQ_CF, "cl")}
