@@ -1008,6 +1008,7 @@ CLIENT = f'''
     {issues([("Une expérience client insuffisamment maîtrisée","Les enquêtes ne disent pas toujours ce que vivent réellement les clients, ni quels irritants persistent."),
              ("Une fidélité que l’on mesure trop tard","Un client satisfait en apparence n’est pas forcément un client qui renouvelle. Les signaux de fragilité se repèrent bien avant l’échéance."),
              ("Un potentiel client sous-exploité","La croissance ne repose pas que sur l’acquisition : vos clients existants, sous contrat ou sous abonnement, recèlent des opportunités de développement.")])}
+    <p class="bridge-hint"><span class="label cl">Constructeurs et éditeurs</span><span>Ces démarches peuvent être proposées à vos grands partenaires, dans votre programme et avec vos fonds marketing, pour fidéliser vos clients finaux.</span><a class="link cl" href="clients-finaux-partenaires.html">Voir l’approche {ARR}</a></p>
   </div>
 </section>
 {OFFRES_CL}
@@ -1277,11 +1278,91 @@ PROG = f"""
 {cta()}
 """
 
+# ---------- CLIENTS FINAUX, CHEZ LES PARTENAIRES ----------
+# Page pour les constructeurs et éditeurs (équipes channel et channel marketing) et leurs grands intégrateurs :
+# les démarches Customer Performance proposées aux partenaires, dans le programme, financées par les fonds marketing.
+CF_SLUG = "clients-finaux-partenaires.html"
+FAQ_CF = [
+  ('Qui finance ?',
+   'Selon votre programme : vos fonds marketing (MDF, coop), un budget du partenaire, ou les deux. Les missions peuvent s’inscrire dans les activités éligibles de votre programme ; on vérifie ensemble les règles qui s’appliquent.'),
+  ('Pour quels partenaires ?',
+   'Des partenaires d’une taille suffisante pour tenir un plan d’action dans la durée : grands intégrateurs, ESN, fournisseurs de services managés. Un plan d’action qui n’est pas suivi déçoit davantage qu’une absence de démarche.'),
+  ('Pourquoi passer par le constructeur ou l’éditeur ?',
+   'Parce que vos partenaires manquent souvent de temps et de ressources pour fidéliser. Une démarche proposée et suivie par vous a plus de chances d’aboutir, surtout si elle est incluse d’office pour vos partenaires stratégiques plutôt que proposée à la demande.'),
+  ('Que deviennent les résultats ?',
+   'Chaque partenaire reçoit ses résultats et son plan d’action. Selon ce que vous convenez avec vos partenaires, vous recevez une vue consolidée de l’expérience de vos clients finaux, à suivre dans vos revues d’affaires.'),
+]
+CF = f"""
+{page_hero([("index.html","Accueil"),("experience-client.html","Customer Performance"),(None,"Clients finaux, chez vos partenaires")], "Vos clients finaux renouvellent-ils chez vos partenaires ?",
+  ["Une grande partie de vos renouvellements, de vos abonnements et de vos ventes additionnelles passe par vos grands intégrateurs. Xpansio les aide à écouter, fidéliser et développer vos clients communs, dans le cadre de votre programme partenaires.",
+   "Pour les équipes channel et channel marketing des constructeurs et éditeurs IT, et pour leurs grands intégrateurs."],
+  f'<span class="pill cl"><span class="ico cl">{I_USER}</span>Constructeurs et éditeurs · Customer Performance</span>', cta_btn="Échanger sur votre programme", h1cls=" h1-long", cta2=("Faire l’auto-diagnostic client", "auto-diagnostic.html")).replace('class="page-hero"', 'class="page-hero compact"', 1)}
+<section class="band alt">
+  <div class="wrap">
+    {head("Le constat", "Vos revenus récurrents se jouent chez vos partenaires.", cls="cl")}
+    {issues([("C’est le partenaire qui tient la relation","Renouvellements, abonnements, extensions : le client final les décide avec son intégrateur, pas avec vous."),
+             ("Une satisfaction mesurée à la hâte","Une enquête ponctuelle rassure, mais n’explique ni les départs ni les irritants."),
+             ("Des fonds marketing qui financent le court terme","Un événement, une formation, une campagne : les actions cofinancées portent le plus souvent sur le court terme. Le succès de la relation client, et les renouvellements, restent à financer.")])}
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {head("Deux bénéficiaires", "Un même objectif : des clients finaux qui restent et se développent.", cls="cl")}
+    <div class="duo2">
+      <div class="ch"><span class="label ch">Pour vous, constructeur ou éditeur</span><ul>
+        <li>Des renouvellements et des ventes additionnelles mieux sécurisés sur vos offres</li>
+        <li>Une vision consolidée de l’expérience de vos clients finaux</li>
+        <li>Des fonds marketing investis dans la durée : le succès de la relation et les renouvellements</li></ul></div>
+      <div class="cl"><span class="label cl">Pour vos grands intégrateurs</span><ul>
+        <li>Leurs irritants et leurs moments réussis identifiés</li>
+        <li>Leurs clients à risque et à potentiel repérés</li>
+        <li>Un plan d’action limité et accompagné, qu’ils peuvent tenir</li></ul></div>
+    </div>
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    {head("Les missions", "Proposées à vos partenaires, une par une ou ensemble.", cls="cl")}
+    {cards([
+      (None,"Enquête de satisfaction des clients finaux","La satisfaction de leurs clients, à chaque point de contact, avec 3 à 5 actions rapides.","3 à 4 semaines"),
+      (None,"Parcours client","Avec leurs équipes et un panel de clients : les irritants, leur poids et leur impact.","4 à 6 semaines"),
+      (None,"Segmentation du portefeuille","Leurs clients à risque et à potentiel, et les priorités d’accompagnement.","3 à 4 semaines"),
+      (None,"Customer Success","Un accompagnement proactif des clients à potentiel, pour sécuriser les renouvellements.","Pilote accompagné"),
+    ],"cl",4)}
+    <p class="autodiag-line">Contenu et livrables de chaque mission : <a class="link cl" href="experience-client.html#comment-je-travaille">Comment je travaille {ARR}</a></p>
+  </div>
+</section>
+<section class="band">
+  <div class="wrap">
+    {head("La mise en place", "Trois étapes, dans votre programme partenaires.", cls="cl")}
+    {cards([
+      (None,"Choisir les partenaires","Avec vos équipes channel : 5 à 10 partenaires stratégiques, d’une taille suffisante pour tenir un plan d’action."),
+      (None,"Proposer la mission dans le programme","Incluse d’office pour ces partenaires, ou financée par vos fonds marketing selon les règles de votre programme."),
+      (None,"Restituer et suivre","Chaque partenaire reçoit ses résultats et son plan d’action ; selon ce qui est convenu, vous recevez une vue consolidée, suivie dans vos revues d’affaires."),
+    ],"cl",3,numbered=True)}
+  </div>
+</section>
+<section class="band alt">
+  <div class="wrap">
+    {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Conduites chez un constructeur, au contact de son réseau de revendeurs.", cls="cl")}
+    <div class="rtiles">{''.join(rtile(R[x]) for x in (R6, R3, R4))}</div>
+  </div>
+</section>
+<section class="band" id="questions">
+  <div class="wrap">
+    {head("Questions fréquentes", "Vos questions.", cls="cl")}
+    {faq(FAQ_CF, "cl")}
+  </div>
+</section>
+{cta()}
+"""
+
 PAGES = [
     ("index.html", "home", "Xpansio · Conseil en performance Channel et Customer, B2B IT", "Xpansio, conseil en performance Channel & Customer pour les constructeurs, éditeurs, distributeurs et revendeurs IT : réseaux de partenaires et valeur du portefeuille clients.", HOME),
     ("experience-channel.html", "channel", "Channel Performance : réseaux et programmes partenaires · Xpansio", "Stratégie de réseau, proposition de valeur et programmes partenaires, parcours et engagement des partenaires : l’expertise Channel Performance d’Xpansio.", CHANNEL),
     ("experience-client.html", "client", "Customer Performance : satisfaction, fidélisation, Customer Success · Xpansio", "Écoute et satisfaction, expérience client, fidélisation et Customer Success, développement du capital client : l’expertise Customer Performance d’Xpansio.", CLIENT),
     ("programme-partenaires.html", "channel", "Refonte de programme partenaires : conseil channel pour constructeurs, éditeurs et distributeurs IT · Xpansio", "Faire évoluer votre programme partenaires : signaux, nouveaux enjeux, démarche en cinq étapes, réalisation et questions fréquentes. Xpansio, conseil indépendant en performance Channel.", PROG),
+    (CF_SLUG, "client", "Fidéliser vos clients finaux chez vos partenaires : Customer Performance pour constructeurs et éditeurs IT · Xpansio", "Aider vos grands intégrateurs à écouter, fidéliser et développer vos clients communs, dans le cadre de votre programme partenaires et de vos fonds marketing.", CF),
     ("realisations.html", "realisations", "Réalisations · Xpansio", "Des situations réelles en Channel et Customer Performance : contexte, démarche, réalisations et enseignements.", REALISATIONS_PAGE),
 ] + [(r["slug"], "realisations", r["title"] + " · Xpansio", r["ctx"], real_page(r)) for r in REAL] + [
     ("auto-diagnostic.html", "autodiag", "Auto-diagnostic : êtes-vous certain que ce client va renouveler ? · Xpansio", "10 questions, 2 minutes : évaluez la solidité de la relation avec l’un de vos clients clés et repérez les signaux de risque avant l’échéance du contrat.", AUTODIAG),
