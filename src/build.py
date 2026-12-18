@@ -324,6 +324,8 @@ REAL = [
     resultats=["les avenants annuels, qui fixent à chaque partenaire ses objectifs et les règles du jeu du programme, ont été bien acceptés ;",
                "les rencontres en région ont suscité une vraie adhésion, grâce à des contenus utiles, participatifs et issus du terrain, prolongés par des communautés de partenaires (dirigeants, services…) ;",
                "les premiers effets sont visibles sur les revenus récurrents liés aux contrats de service, au cœur de la rentabilité durable du réseau."],
+    res_html=('<h3 class="res-sub">Ce qu’en dit un partenaire</h3>'
+              '<blockquote class="pquote ch"><p>« Ce trophée nous donne encore plus envie d’aller chercher le suivant. »</p><span class="by">— Partenaire Gold récompensé lors des trophées du réseau, Rhône-Alpes</span></blockquote>'),
     rlabel="L’enseignement",
     result="Un programme partenaires ne se limite pas à classer les partenaires par niveaux pour mieux récompenser les plus gros. Son ambition est plus large : répondre aux enjeux métier, d’image, de compétences et de développement d’activité, tout en construisant un réseau harmonieux, où les partenaires se complètent et couvrent le marché. C’est quand chaque élément, des niveaux aux certifications, des communautés aux rencontres, sert cette ambition que le programme prend tout son sens pour les partenaires.",
     xp="Mission de conseil Xpansio auprès d’un constructeur. Le client n’est pas nommé, par confidentialité.",
@@ -364,14 +366,13 @@ REAL = [
           "Recueil des attentes et des contributions des partenaires",
           "Enquête de satisfaction après chaque réunion, exploitée pour préparer les rencontres suivantes"],
     res_html=('<div class="res-lead"><div class="case-kpis"><div class="kpi"><div class="v">100&nbsp;%</div><div class="l">des participants très satisfaits</div></div></div>'
-              '<p>Lors de la dernière réunion du club des dirigeants, qui réunit les 15 partenaires les plus moteurs et les plus influents du réseau, après une période de changements : <b>100&nbsp;%</b> des participants se sont déclarés très satisfaits dans l’enquête menée à l’issue de la réunion.</p></div>'
+              '<p>À la dernière réunion du club des dirigeants, qui réunit les 15 partenaires les plus moteurs et influents du réseau, <b>100&nbsp;%</b> des participants se sont déclarés très satisfaits.</p></div>'
               '<p>Les participants soulignent en particulier l’utilité stratégique des échanges, l’accès à des experts et le dialogue direct avec le constructeur.</p>'
               '<h3 class="res-sub">Ce que disent les partenaires du dispositif mis en place</h3>'
               '<blockquote class="pquote ch"><p>« Ces moments-là sont bien plus qu’une réunion. C’est un rappel qu’avoir rejoint la dynamique de ce fournisseur, c’était le bon choix. »</p><span class="by">— Dirigeant d’un partenaire Silver du réseau, Occitanie</span></blockquote>'
-              '<blockquote class="pquote ch"><p>« Merci aux équipes de notre fournisseur pour leur accueil, leur disponibilité et la qualité des échanges. »</p><span class="by">— Partenaire Silver, Île-de-France</span></blockquote>'
-              '<blockquote class="pquote ch"><p>« Ce trophée nous donne encore plus envie d’aller chercher le suivant. »</p><span class="by">— Partenaire Gold récompensé lors des trophées du réseau, Rhône-Alpes</span></blockquote>'),
+              '<blockquote class="pquote ch"><p>« Merci aux équipes de notre fournisseur pour leur accueil, leur disponibilité et la qualité des échanges. »</p><span class="by">— Partenaire Silver, Île-de-France</span></blockquote>'),
     rlabel="L’enseignement",
-    result="Un club partenaires n’est pas un simple événement relationnel, mais un dispositif de dialogue, d’écoute et de coconstruction qui aide le constructeur à mieux comprendre son réseau, et les partenaires à contribuer à son évolution.",
+    result="Bien animé, un club partenaires devient un outil de pilotage : il aide le constructeur à comprendre son réseau, et les partenaires à peser sur son évolution.",
     xp="Mission de conseil Xpansio. Le client n’est pas nommé, par confidentialité."),
   dict(slug="realisation-certification-qualite-service.html", cls="ch", kind="x",
     title="La qualité de service de vos partenaires est-elle à la hauteur de votre marque ?",
@@ -410,7 +411,7 @@ REAL = [
           "Conception d’une segmentation des clients prioritaires",
           "Proposition de modalités d’accompagnement différenciées",
           "Identification des conditions nécessaires à la mise en œuvre"],
-    result="La démarche et la segmentation ont été conçues. Les clients les plus importants ont été identifiés dans les outils pour une prise en charge dédiée.",
+    result="Validée par la direction, la segmentation a ensuite été intégrée aux outils : les clients prioritaires y sont identifiés pour une prise en charge dédiée. L’enseignement : en période de crise, on ne peut prioriser que si l’on sait déjà ce que vaut chaque client.",
     xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international d’équipements et de solutions IT, avant la création d’Xpansio."),
   dict(slug="realisation-au-dela-du-nps.html", cls="cl", kind="a", boucle=True, rlabel="L’enseignement",
     title="Et si mesurer le NPS ne suffisait plus à fidéliser les clients ?",
