@@ -1008,3 +1008,21 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 
 .cquote-row .xp{text-align:left;justify-items:start}
 .cq-photo img[src*=".webp"]{object-position:left top}
+/* Réalisation : livrables et exemple de rapport dans le creux sous le contexte et l'enjeu */
+.case-cols.has-deliv>.case-col:nth-child(3){grid-row:span 2}
+.case-deliv{grid-column:span 2;border-top:3px solid var(--channel);padding-top:22px;display:grid;gap:14px;align-content:start;text-align:left}
+.case-deliv.cl{border-top-color:var(--client)}
+.case-deliv-in{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:22px;align-items:center;background:#fff;border:1px solid var(--line);padding:18px}
+.case-deliv figure{margin:0;display:grid;gap:8px}
+.case-deliv figure a{display:block;cursor:zoom-in;border:1px solid var(--line);background:#fff;transition:transform .25s}
+.case-deliv figure a:hover{transform:translateY(-2px)}
+.case-deliv img{display:block;width:100%;height:auto}
+.case-deliv figcaption{font-size:.8rem;color:var(--muted)}
+.case-deliv figcaption a{color:var(--channel-text);font-weight:600;border:0;box-shadow:none;background:none;display:inline;cursor:pointer}
+.case-deliv ul{display:grid;gap:8px;list-style:none;padding:0}
+.case-deliv li{position:relative;padding-left:16px;font-size:.84rem;color:var(--ink-2);line-height:1.5}
+.case-deliv li::before{content:"";position:absolute;left:0;top:.55em;width:6px;height:6px;background:var(--channel)}
+.case-deliv.cl li::before{background:var(--client)}
+@media (max-width:960px){.case-cols.has-deliv>.case-col:nth-child(3){grid-row:auto}.case-deliv{grid-column:1/-1}}
+@media (max-width:600px){.case-deliv-in{grid-template-columns:1fr}}
+

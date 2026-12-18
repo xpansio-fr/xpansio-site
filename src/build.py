@@ -394,8 +394,10 @@ REAL = [
     figure=("assets/audit-qualite-services.webp", 1600, 860,
             "Exemple de synthèse d’audit qualité de services d’un partenaire : score par domaine comparé au réseau, radar de maturité et certification. Données fictives.",
             "Exemple de livrable, données fictives."),
-    resultats=["75 partenaires audités par les équipes techniques du constructeur dès la première année, à partir de la grille et de la méthode conçues pendant la mission.",
-               "Une certification reçue comme une vraie reconnaissance par les partenaires :<blockquote class=\"pquote ch\"><p>« Nous sommes fiers de concrétiser notre partenariat avec notre fournisseur par la remise de notre certificat officiel. Cette distinction vient récompenser la constance de notre engagement mutuel. »</p><span class=\"by\">— Dirigeant d’un intégrateur IT, partenaire Silver, Île-de-France</span></blockquote>",
+    deliv_in_cols=True,   # livrables + exemple de rapport dans le creux, sous le contexte et l'enjeu
+    res_kpi=("75", "partenaires audités la première année",
+             "75 partenaires audités par les équipes techniques du constructeur dès la première année, à partir de la grille et de la méthode conçues pendant la mission."),
+    resultats=[               "Une certification reçue comme une vraie reconnaissance par les partenaires :<blockquote class=\"pquote ch\"><p>« Nous sommes fiers de concrétiser notre partenariat avec notre fournisseur par la remise de notre certificat officiel. Cette distinction vient récompenser la constance de notre engagement mutuel. »</p><span class=\"by\">— Dirigeant d’un intégrateur IT, partenaire Silver, Île-de-France</span></blockquote>",
                "Des axes de progrès clairs et partagés, notamment sur la supervision à distance et la connaissance de la base installée : des leviers directs de satisfaction pour les clients finaux."],
     rlabel="Ce qu’il faut retenir",
     result="Un audit n’est utile que s’il fait progresser. Comparer chaque partenaire au réseau, reconnaître les meilleurs et construire un plan d’action avec chacun transforme un contrôle en levier d’engagement. Et la qualité de service des partenaires devient un argument commercial, pour eux comme pour la marque.",
@@ -664,13 +666,23 @@ def real_page(r):
                 f'<div class="case-col {c}"><span class="label {c}">La réponse apportée</span><p>{r["reponse"]}</p></div>'
                 f'<div class="case-col {c}"><span class="label {c}">Ce qui a été réalisé</span><ul>{done}</ul></div>')
     extra = ""
-    if "livrables" in r:
+    if r.get("deliv_in_cols"):
+        src, w, h, alt, cap = r["figure"]; full = src.split("?")[0]
+        cols += (f'<div class="case-deliv {c}"><span class="label {c}">Les livrables</span><div class="case-deliv-in">'
+                 f'<figure><a href="{full}" target="_blank" rel="noopener" title="Agrandir l’image"><img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></a>'
+                 f'<figcaption>{cap} <a href="{full}" target="_blank" rel="noopener">Agrandir</a></figcaption></figure>'
+                 '<ul>' + ''.join(f'<li>{x}</li>' for x in r["livrables"]) + '</ul></div></div>')
+    elif "livrables" in r:
         extra += f'<div class="deliv-box"><span class="label {c}">Les livrables</span><ul>' + ''.join(f'<li>{x}</li>' for x in r["livrables"]) + '</ul></div>'
     if "briques" in r:
         extra += f'<div class="deliv-box"><span class="label {c}">Les éléments du programme</span><ul>' + ''.join(f'<li>{x}</li>' for x in r["briques"]) + '</ul></div>'
     res = ""
     if any(k in r for k in ("resultats", "res_html")):
-        res = (f'<div class="results"><span class="label {c}">Les résultats</span>'
+        kpi = ""
+        if "res_kpi" in r:
+            v, l, txt = r["res_kpi"]
+            kpi = f'<div class="res-lead"><div class="case-kpis"><div class="kpi"><div class="v">{v}</div><div class="l">{l}</div></div></div><p>{txt}</p></div>'
+        res = (f'<div class="results"><span class="label {c}">Les résultats</span>' + kpi
                + (f'<p>{r["res_intro"]}</p>' if "res_intro" in r else "")
                + ('<ul>' + ''.join(f'<li>{x}</li>' for x in r["resultats"]) + '</ul>' if "resultats" in r else "")
                + r.get("res_html", "") + '</div>')
@@ -678,7 +690,7 @@ def real_page(r):
 {case_hero(r, exp, ico)}
 <section class="band alt">
   <div class="wrap">
-    <div class="case-cols">
+    <div class="case-cols{" has-deliv" if r.get("deliv_in_cols") else ""}">
       {cols}
     </div>
     {extra}
@@ -691,7 +703,7 @@ def real_page(r):
     {vs_block(r)}
     {BOUCLE_NPS if r.get("boucle") else ""}
     {res}
-    {side_figure(r, f'''<div class="xp {c}"><span class="label {c}">{r.get("rlabel", "Résultats et enseignements")}</span><p>{r["result"]}</p>
+    {(lambda b: b if r.get("deliv_in_cols") else side_figure(r, b))(f'''<div class="xp {c}"><span class="label {c}">{r.get("rlabel", "Résultats et enseignements")}</span><p>{r["result"]}</p>
       <p class="from"><b>L’expérience mobilisée :</b> {r["xp"]}</p></div>''')}
     <div class="below"><a class="link {c}" href="{href}">Voir l’expertise {exp} {ARR}</a></div>
     {PARENT_LINE if r["slug"] in PARENT_CH else ""}
