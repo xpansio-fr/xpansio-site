@@ -632,21 +632,40 @@ def quote_block(r):
     return (f'<div class="cquote-row"><figure class="cq-photo"><img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">'
             f'<figcaption>{cap}</figcaption></figure>{q}</div>')
 
+def case_hero(r, exp, ico):
+    """Haut de page d'une réalisation : teinté, texte à gauche, visuel de la carte d'accueil (photo + question) à droite."""
+    c = r["cls"]; img, q = CASE_VIS[r["slug"]]
+    return f'''<section class="page-hero case-hero tint-{c}"><div class="wrap">
+  <div class="case-hero-txt">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span>/</span><a href="realisations.html">Réalisations</a><span>/</span><span>{exp}</span></nav>
+    <span class="pill {c}"><span class="ico {c}">{ico}</span>{KIND[r["kind"]]} · {exp}</span>
+    <h1 class="h1 h1-long">{r["title"]}</h1>
+    <p class="lead">{r["ctx"]}</p>
+  </div>
+  <figure class="case-hero-vis" aria-hidden="true"><img src="assets/{img}?v={ver("assets/" + img)}" alt="" decoding="async"><figcaption>{q}</figcaption></figure>
+</div></section>'''
+
+def side_figure(r, block):
+    """Image de la réalisation en petite vignette à gauche du bloc donné (plus de grande image au milieu)."""
+    if "figure" not in r: return block
+    src, w, h, alt, cap = r["figure"]
+    full = src.split("?")[0]
+    return (f'<div class="cquote-row"><figure class="cq-photo"><a href="{full}" target="_blank" rel="noopener" title="Agrandir l’image">'
+            f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></a>'
+            f'<figcaption>{cap}</figcaption></figure>{block}</div>')
+
 def real_page(r):
     c = r["cls"]; exp, href = EXP[c]; ico = I_NET if c == "ch" else I_USER
     if "cols" in r:
-        cols = ''.join(f'<div class="case-col"><span class="label {c}">{t}</span>{h}</div>' for t, h in r["cols"])
+        cols = ''.join(f'<div class="case-col {c}"><span class="label {c}">{t}</span>{h}</div>' for t, h in r["cols"])
     else:
         done = ''.join(f'<li>{x}</li>' for x in r["done"])
-        cols = (f'<div class="case-col"><span class="label {c}">Le défi</span><p>{r["defi"]}</p></div>'
-                f'<div class="case-col"><span class="label {c}">La réponse apportée</span><p>{r["reponse"]}</p></div>'
-                f'<div class="case-col"><span class="label {c}">Ce qui a été réalisé</span><ul>{done}</ul></div>')
+        cols = (f'<div class="case-col {c}"><span class="label {c}">Le défi</span><p>{r["defi"]}</p></div>'
+                f'<div class="case-col {c}"><span class="label {c}">La réponse apportée</span><p>{r["reponse"]}</p></div>'
+                f'<div class="case-col {c}"><span class="label {c}">Ce qui a été réalisé</span><ul>{done}</ul></div>')
     extra = ""
     if "livrables" in r:
         extra += f'<div class="deliv-box"><span class="label {c}">Les livrables</span><ul>' + ''.join(f'<li>{x}</li>' for x in r["livrables"]) + '</ul></div>'
-    if "figure" in r:
-        src, w, h, alt, cap = r["figure"]
-        extra += f'<figure class="shot"><img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"><figcaption>{cap}</figcaption></figure>'
     if "briques" in r:
         extra += f'<div class="deliv-box"><span class="label {c}">Les éléments du programme</span><ul>' + ''.join(f'<li>{x}</li>' for x in r["briques"]) + '</ul></div>'
     res = ""
@@ -656,8 +675,7 @@ def real_page(r):
                + ('<ul>' + ''.join(f'<li>{x}</li>' for x in r["resultats"]) + '</ul>' if "resultats" in r else "")
                + r.get("res_html", "") + '</div>')
     return f'''
-{page_hero([("index.html","Accueil"),("realisations.html","Réalisations"),(None, exp)], r["title"], r["ctx"],
-  f'<span class="pill {c}"><span class="ico {c}">{ico}</span>{KIND[r["kind"]]} · {exp}</span>', h1cls=" h1-long")}
+{case_hero(r, exp, ico)}
 <section class="band alt">
   <div class="wrap">
     <div class="case-cols">
@@ -673,8 +691,8 @@ def real_page(r):
     {vs_block(r)}
     {BOUCLE_NPS if r.get("boucle") else ""}
     {res}
-    <div class="xp {c}"><span class="label {c}">{r.get("rlabel", "Résultats et enseignements")}</span><p>{r["result"]}</p>
-      <p class="from"><b>L’expérience mobilisée :</b> {r["xp"]}</p></div>
+    {side_figure(r, f'''<div class="xp {c}"><span class="label {c}">{r.get("rlabel", "Résultats et enseignements")}</span><p>{r["result"]}</p>
+      <p class="from"><b>L’expérience mobilisée :</b> {r["xp"]}</p></div>''')}
     <div class="below"><a class="link {c}" href="{href}">Voir l’expertise {exp} {ARR}</a></div>
     {PARENT_LINE if r["slug"] in PARENT_CH else ""}
     {tool_box(c, "Et chez vous ? · ")}
