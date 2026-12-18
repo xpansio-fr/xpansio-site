@@ -343,7 +343,7 @@ REAL = [
         "Pour le partenaire", "Pourquoi investir dans cette relation plutôt qu’une autre ? Elle motive son engagement : rentabilité, développement, accompagnement, compétences.",
         "Pour le client final", "Pourquoi choisir cette solution plutôt qu’une autre ? Elle permet au partenaire de convaincre ses clients : besoins métiers, performance, coût, service."),
     done=["Consultation des partenaires, des équipes internes et des responsables du réseau : attentes, critères de choix, conditions de création de valeur",
-          "Définition d’une proposition de valeur réseau pertinente, différenciante, crédible et cohérente avec le positionnement du constructeur",
+          "Définition d’une proposition de valeur réseau différenciante, cohérente avec le positionnement du constructeur",
           "Analyses, données chiffrées et argumentaires pour permettre aux équipes commerciales de défendre la valeur plutôt que le prix",
           "Alignement des dispositifs : accompagnement, formation et compétences, outils d’aide à la vente, reconnaissance et valorisation",
           "Alignement des orientations du réseau, des objectifs et outils contractuels, et des initiatives de dialogue avec les partenaires"],
@@ -679,7 +679,7 @@ def real_page(r):
 '''
 
 REALISATIONS_PAGE = f'''
-{page_hero([("index.html","Accueil"),(None,"Réalisations")], "Réalisations", "Des enjeux concrets. Des réponses adaptées. Des expériences de terrain.").replace('class="page-hero"', 'class="page-hero compact"', 1)}
+{page_hero([("index.html","Accueil"),(None,"Réalisations")], "Réalisations", "Sept réalisations, côté réseau et côté clients.").replace('class="page-hero"', 'class="page-hero compact"', 1)}
 <section class="band alt tight rsec">
   <div class="wrap">
     <div class="rsec-head"><span class="label ch">Channel Performance</span><h2 class="h2">Réseaux de partenaires</h2>
@@ -692,7 +692,7 @@ REALISATIONS_PAGE = f'''
 <section class="band rsec">
   <div class="wrap">
     <div class="rsec-head"><span class="label cl">Customer Performance</span><h2 class="h2">Portefeuille clients</h2>
-      <p class="lead">Améliorer la satisfaction et la fidélisation de vos clients, tout en développant la valeur de votre portefeuille.</p>
+      <p class="lead">Écouter vos clients, réduire l’attrition et développer les comptes existants.</p>
       <a class="link cl" href="experience-client.html">Découvrir l’expertise Customer {ARR}</a></div>
     {rgrid([r for r in REAL if r["cls"]=="cl"])}
     {tool_box("cl")}
@@ -741,7 +741,7 @@ HOME = f'''
         <span class="ico cl">{I_USER}</span>
         <span class="label cl">02 — Customer Performance</span>
         <h3>Développez la valeur de votre portefeuille clients.</h3>
-        <p>Améliorer la satisfaction et la fidélisation de vos clients, tout en développant la valeur de votre portefeuille.</p>
+        <p>Écouter vos clients, réduire l’attrition et développer les comptes existants.</p>
         <p class="for">Pour les <b>revendeurs</b>, <b>intégrateurs</b>, <b>ESN</b> et <b>entreprises B2B</b>.</p>
         <span class="link">Découvrir l’expertise Customer {ARR}</span>
       </a>
@@ -765,8 +765,8 @@ HOME = f'''
       <div class="bio">
         <p>Plus de 30 ans d’expérience dans l’écosystème IT et bureautique, auprès de distributeurs et de constructeurs internationaux.</p>
         <p>Des responsabilités en marketing, stratégie Channel, développement de programmes partenaires et expérience client, complétées aujourd’hui par des missions de conseil indépendantes.</p>
-        <p>Cette double connaissance des enjeux des fournisseurs et de leurs partenaires permet de concevoir des stratégies adaptées aux réalités du terrain et de les traduire en actions concrètes.</p>
-        <p class="conviction"><b>Ma conviction :</b> une stratégie ne crée de valeur que lorsqu’elle est comprise, partagée et mise en œuvre.</p>
+        <p>Avoir été des deux côtés, constructeur et partenaires, permet de concevoir des programmes que le terrain s’approprie.</p>
+        <p class="conviction"><b>Ma conviction :</b> un réseau ne suit durablement un constructeur que s’il y trouve aussi son intérêt.</p>
       </div>
       <div class="ctas"><a class="link" href="realisations.html">Découvrir mes réalisations {ARR}</a><a class="link" href="https://www.linkedin.com/in/agnes-chabrier-7186971/" target="_blank" rel="noopener">LinkedIn {ARR}</a></div>
     </div>
@@ -796,7 +796,7 @@ CHANNEL = f'''
 {OFFRES_CH}
 <section class="band" id="ppi">
   <div class="wrap">
-    {head("Piloter le réseau", "Mesurer la performance du réseau, accompagner chaque partenaire.", "Deux niveaux de pilotage complémentaires, qui ne se remplacent pas.", cls="ch")}
+    {head("Piloter le réseau", "Mesurer la performance du réseau, accompagner chaque partenaire.", "Deux niveaux de pilotage complémentaires.", cls="ch")}
     <div class="vs">
       <div class="vs-col ch"><span class="label ch">Performance globale du réseau</span><p>Chiffre d’affaires, parts de marché, couverture, croissance : où en est le réseau, et où va-t-il ?</p></div>
       <div class="vs-col"><span class="label">Relation avec chaque partenaire</span><p>Le Partner Performance Index (PPI) structure le dialogue avec chaque partenaire, sur six axes : business, compétences, engagement, adoption et transformation, poids, concurrence. Un outil de progrès, pas un classement.</p></div>
@@ -831,7 +831,7 @@ CLIENT = f'''
   <div class="wrap">
     {head("Vos enjeux", "Écouter, fidéliser, développer : trois enjeux liés.", cls="cl")}
     {issues([("Une expérience client insuffisamment maîtrisée","Les enquêtes ne disent pas toujours ce que vivent réellement les clients, ni quels irritants persistent."),
-             ("Une fidélité que l’on mesure trop tard","Un client satisfait en apparence n’est pas forcément un client qui renouvelle. Mieux vaut repérer les signaux de fragilité avant le départ."),
+             ("Une fidélité que l’on mesure trop tard","Un client satisfait en apparence n’est pas forcément un client qui renouvelle. Les signaux de fragilité se repèrent bien avant l’échéance."),
              ("Un potentiel client sous-exploité","La croissance ne repose pas que sur l’acquisition : votre base installée recèle des opportunités de développement.")])}
   </div>
 </section>
