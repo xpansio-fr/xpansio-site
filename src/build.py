@@ -485,7 +485,7 @@ HOME_CASES = [
     ("dossier", R2, "cl", "Customer Performance", "Connaissez-vous réellement la valeur de vos clients ?",
      "Identifiez les risques, les potentiels et les priorités pour fidéliser et développer durablement votre capital client."),
     ("casque", R4, "cl", "Customer Performance", "Vos clients achètent-ils tout ce qu’ils pourraient vous acheter ?",
-     "Dépassez une relation centrée sur les équipements pour mieux connaître les besoins et développer la valeur de vos comptes."),
+     "Dépassez une relation limitée à votre offre historique pour mieux connaître les besoins et développer la valeur de vos comptes."),
 ]
 
 # Vignette de chaque réalisation : la photo et la question de sa carte en page d'accueil
@@ -935,7 +935,7 @@ HOME = f'''
         <span class="label cl">02 — Customer Performance</span>
         <h3>Développez la valeur de votre portefeuille clients.</h3>
         <p>Écouter vos clients, réduire l’attrition et développer les comptes existants.</p>
-        <p class="for">Pour les <b>revendeurs</b>, <b>intégrateurs</b>, <b>ESN</b> et <b>entreprises B2B</b>.</p>
+        <p class="for">Pour les <b>éditeurs</b>, <b>revendeurs</b>, <b>intégrateurs</b>, <b>ESN</b> et <b>entreprises B2B</b>.</p>
         <span class="link">Découvrir l’expertise Customer {ARR}</span>
       </a>
     </div>
@@ -1000,14 +1000,14 @@ CHANNEL = f'''
 CLIENT = f'''
 {tinted(page_hero([("index.html","Accueil"),(None,"Customer Performance")], "Votre capital client est votre premier actif. Encore faut-il en prendre toute la mesure.",
   ["Xpansio vous aide à mieux écouter vos clients, à renforcer leur fidélité et à développer la valeur de votre portefeuille.",
-   "Pour les revendeurs, intégrateurs, ESN et entreprises B2B disposant d’une base clients récurrente."],
+   "Pour les éditeurs, revendeurs, intégrateurs, ESN et entreprises B2B disposant de revenus récurrents."],
   f'<span class="pill cl"><span class="ico cl">{I_USER}</span>Expertise 02 · Customer Performance</span>', cta_btn="Prendre rendez-vous", h1cls=" h1-long", cta2=("Faire l’auto-diagnostic client", "auto-diagnostic.html"), tiles=HERO_SHOT_CL), "cl")}
 <section class="band alt">
   <div class="wrap">
     {head("Vos enjeux", "Écouter, fidéliser, développer : trois enjeux liés.", cls="cl")}
     {issues([("Une expérience client insuffisamment maîtrisée","Les enquêtes ne disent pas toujours ce que vivent réellement les clients, ni quels irritants persistent."),
              ("Une fidélité que l’on mesure trop tard","Un client satisfait en apparence n’est pas forcément un client qui renouvelle. Les signaux de fragilité se repèrent bien avant l’échéance."),
-             ("Un potentiel client sous-exploité","La croissance ne repose pas que sur l’acquisition : votre base installée recèle des opportunités de développement.")])}
+             ("Un potentiel client sous-exploité","La croissance ne repose pas que sur l’acquisition : vos clients existants, sous contrat ou sous abonnement, recèlent des opportunités de développement.")])}
   </div>
 </section>
 {OFFRES_CL}
