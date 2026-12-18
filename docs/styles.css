@@ -920,3 +920,37 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .cq-photo img{width:100%;aspect-ratio:4/3;object-fit:cover;object-position:58% 50%;border-radius:14px;border:5px solid #fff;box-shadow:0 18px 36px -18px rgba(11,16,23,.5);transform:rotate(-2deg)}
 .cq-photo figcaption{font-size:.82rem;line-height:1.5;color:var(--muted);text-align:center;max-width:270px}
 @media (max-width:760px){.cquote-row{grid-template-columns:1fr}.cq-photo{max-width:300px;margin-inline:auto}}
+/* ===== Expertises et auto-diagnostics sans encadrés arrondis (style éditorial) ===== */
+/* Accueil : deux colonnes ouvertes, filet de couleur en haut, angles droits */
+.duo:has(.xcard){gap:0 clamp(32px,5vw,72px)}
+.xcard{background:none!important;border-radius:0;border-top:3px solid var(--channel);text-align:left;justify-items:start;padding:30px 0 6px;gap:16px}
+.xcard.cl{border-top-color:var(--client)}
+.xcard .ico{display:none}
+.xcard .label{font-size:.78rem}
+.xcard h3{transition:color .2s}
+.xcard:hover,.xcard:hover:hover{transform:none!important;box-shadow:none}
+.xcard.ch:hover h3{color:var(--channel-text)}
+.xcard.cl:hover h3{color:var(--client-text)}
+.xcard .link svg{transition:transform .2s}
+.xcard:hover .link svg{transform:translateX(4px)}
+@media (max-width:860px){.duo:has(.xcard){gap:44px}}
+/* Accueil : « Testez la démarche » dans le même esprit */
+.tools-duo{gap:0 clamp(32px,5vw,72px)}
+.tools-duo .ask{background:none!important;border-radius:0;border-top:3px solid var(--channel);padding:28px 0 0;text-align:left;justify-items:start}
+.tools-duo .ask.cl{border-top-color:var(--client)}
+@media (max-width:860px){.tools-duo{gap:44px}}
+/* Menu : expertises en colonnes à filet, auto-diagnostics en lignes comme la liste « Pages » */
+.drop-exp{gap:0 28px}
+.drop-exp a{background:none!important;border-radius:0;border-top:2px solid var(--channel);padding:16px 0 4px;gap:8px}
+.drop-exp a.cl{border-top-color:var(--client)}
+.drop-exp a:hover{transform:none}
+.drop-exp .ico{display:none}
+.drop-exp a.ch:hover strong{color:var(--channel-text)}
+.drop-exp a.cl:hover strong{color:var(--client-text)}
+.drop-tools{gap:0 28px}
+.drop-tools a{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px}
+.drop-tools a.ch:hover,.drop-tools a.cl:hover{background:none;border-color:var(--line)}
+.drop-tools a svg{transition:transform .2s}
+.drop-tools a:hover svg{transform:translateX(4px)}
+@media (max-width:520px){.drop-exp{gap:18px}}
+
