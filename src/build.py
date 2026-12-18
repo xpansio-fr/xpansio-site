@@ -733,6 +733,28 @@ HOME = f'''
   {HOME_COLLAGE}
 </section>
 
+<section class="proof-band" id="fondatrice" aria-label="La fondatrice">
+  <div class="wrap proof">
+    <div class="proof-who">
+      <span class="proof-face"><img src="assets/agnes.jpg?v={ver("assets/agnes.jpg")}" alt="Agnès Chabrier" width="800" height="800" loading="lazy" decoding="async"></span>
+      <div>
+        <p class="proof-name">Agnès Chabrier</p>
+        <p class="proof-role">Fondatrice d’Xpansio. Marketing, stratégie channel, programmes partenaires et expérience client, côté constructeur comme côté réseau.</p>
+        <p class="proof-conv"><b>Ma conviction :</b> clients ou partenaires, une relation B2B dure quand l’expérience vécue sert à la fois leurs enjeux et les vôtres. Mon métier : décrypter cette expérience pour faire converger les deux.</p>
+        <a class="link" href="https://www.linkedin.com/in/agnes-chabrier-7186971/" target="_blank" rel="noopener">LinkedIn {ARR}</a>
+      </div>
+    </div>
+    <div class="proof-side">
+      <div class="proof-stats">
+        <div class="st"><b>30 ans</b><span>dans l’IT B2B, chez des distributeurs et des constructeurs</span></div>
+        <div class="st ch"><b>120</b><span>revendeurs accrédités au lancement d’un programme partenaires</span></div>
+        <div class="st ch"><b>100&nbsp;%</b><span>des dirigeants du club partenaires très satisfaits</span></div>
+      </div>
+      <blockquote class="proof-quote"><p>« Avec Agnès, nous avons repensé notre stratégie de réseau pour en faire un véritable levier de croissance, aussi bien pour nos partenaires que pour nous. »</p><span>— Directeur des ventes indirectes, constructeur international</span></blockquote>
+    </div>
+  </div>
+</section>
+
 <section class="band alt" id="expertises">
   <div class="wrap">
     {head("Expertises", "Deux expertises, deux leviers de croissance.")}
@@ -763,24 +785,6 @@ HOME = f'''
     <div class="tools-duo">{tool_box("ch", "")}{tool_box("cl", "")}</div>
   </div>
 </section>
-
-<section class="band alt" id="fondatrice">
-  <div class="wrap">
-    {head("La fondatrice", "Une expérience de toute la chaîne de valeur IT")}
-    <div class="about">
-      <div class="portrait scene"><img src="assets/terrain-scene.jpg?v={ver("assets/terrain-scene.jpg")}" alt="Agnès Chabrier sur scène" width="505" height="644"></div>
-      <div class="sign"><b>Agnès Chabrier</b><span>Fondatrice d’Xpansio</span></div>
-      <div class="bio">
-        <p>Plus de 30 ans d’expérience dans l’écosystème IT et bureautique, auprès de distributeurs et de constructeurs internationaux.</p>
-        <p>Des responsabilités en marketing, stratégie Channel, développement de programmes partenaires et expérience client, complétées aujourd’hui par des missions de conseil indépendantes.</p>
-        <p>Avoir été des deux côtés, constructeur et partenaires, permet de concevoir des programmes que le terrain s’approprie.</p>
-        <p class="conviction"><b>Ma conviction :</b> un réseau ne suit durablement un constructeur que s’il y trouve aussi son intérêt.</p>
-      </div>
-      <div class="ctas"><a class="link" href="realisations.html">Découvrir mes réalisations {ARR}</a><a class="link" href="https://www.linkedin.com/in/agnes-chabrier-7186971/" target="_blank" rel="noopener">LinkedIn {ARR}</a></div>
-    </div>
-  </div>
-</section>
-
 {cta()}
 '''
 

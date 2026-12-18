@@ -953,4 +953,28 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .drop-tools a svg{transition:transform .2s}
 .drop-tools a:hover svg{transform:translateX(4px)}
 @media (max-width:520px){.drop-exp{gap:18px}}
+/* ===== Accueil : bandeau de réassurance (qui intervient, preuves) ===== */
+.proof-band{background:#fff}
+.proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;padding-block:clamp(40px,5vw,64px)}
+.proof-who{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start;text-align:left}
+.proof-face{display:block;width:120px;height:120px;overflow:hidden}
+.proof-face img{width:100%;height:100%;object-fit:cover}
+.proof-name{font-weight:600;font-size:1.15rem;letter-spacing:-.01em}
+.proof-role{color:var(--muted);font-size:.92rem;line-height:1.6;margin-top:4px}
+.proof-quote{margin:28px 0 0}
+.proof-side{display:grid}
+.proof-conv{margin-top:14px;font-size:.95rem;line-height:1.6;color:var(--ink)}
+.proof-conv b{font-weight:600}
+.proof-who .link{margin-top:14px;display:inline-flex}
+.proof-quote p{font-size:.98rem;line-height:1.65;color:var(--ink)}
+.proof-quote span{display:block;margin-top:6px;font-size:.82rem;color:var(--muted)}
+.proof-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;text-align:center}
+.proof-stats .st{justify-items:center}
+.proof-stats .st{display:grid;gap:6px;align-content:start}
+.proof-stats b{font-size:clamp(1.9rem,3vw,2.5rem);font-weight:600;letter-spacing:-.02em;line-height:1.1}
+.proof-stats b{color:var(--channel)}
+.proof-stats .st.cl b{color:var(--client)}
+.proof-stats span{font-size:.84rem;line-height:1.5;color:var(--ink-2)}
+@media (max-width:960px){.proof{grid-template-columns:1fr}}
+@media (max-width:520px){.proof-who{grid-template-columns:84px minmax(0,1fr);gap:16px}.proof-face{width:84px;height:84px}.proof-stats{grid-template-columns:1fr;gap:18px;text-align:left}.proof-stats .st{justify-items:start}}
 
