@@ -429,7 +429,7 @@ REAL = [
     result="Tous les clients doivent bénéficier d’une bonne expérience. Tous ne justifient pas le même niveau d’investissement.",
     xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international d’équipements et de solutions IT, avant la création d’Xpansio."),
   dict(slug="realisation-au-dela-du-nps.html", cls="cl", kind="a", boucle=True, rlabel="L’enseignement",
-    title="Et si mesurer le NPS ne suffisait plus à fidéliser les clients ?",
+    title="Comment transformer l’écoute client en améliorations concrètes ?",
     ctx="Des mesures de satisfaction existent, mais elles n’expliquent pas l’insatisfaction et ne déclenchent pas d’améliorations.",
     ans="Passer de la mesure à une démarche structurée d’amélioration de l’expérience client.",
     defi="Les enquêtes NPS font émerger le ressenti des clients, mais pas forcément les causes profondes de leur insatisfaction. L’écoute ne se traduit donc pas en améliorations concrètes. Comment transformer l’écoute client en actions qui améliorent réellement l’expérience ?",
