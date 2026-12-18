@@ -1049,4 +1049,23 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
   .vp-arrow.ch::before{border-left-color:var(--channel)}
   .vp-arrow.ch::after{border-top-color:var(--channel)}
 }
+/* Réalisation : défi + réponse empilés à gauche, « ce qui a été réalisé » à droite (pas de creux) */
+@media (min-width:861px){
+  .case-cols.stack2{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(32px,5vw,72px)}
+  .case-cols.stack2>.case-col:nth-child(1){grid-column:1;grid-row:1}
+  .case-cols.stack2>.case-col:nth-child(2){grid-column:1;grid-row:2}
+  .case-cols.stack2>.case-col:nth-child(3){grid-column:2;grid-row:1/span 2}
+}
+/* Les éléments du programme en tuiles numérotées (architecture du programme) */
+.bricks-wrap{margin-top:clamp(48px,6vw,72px);display:grid;gap:18px}
+.bricks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.brick{background:#fff;border-top:3px solid var(--channel);padding:16px 16px 18px;display:grid;gap:8px;align-content:start}
+.bricks.cl .brick{border-top-color:var(--client)}
+.brick .bn{font-family:var(--mono);font-size:.72rem;letter-spacing:.1em;color:var(--channel)}
+.bricks.cl .brick .bn{color:var(--client)}
+.brick p{font-size:.86rem;line-height:1.55;color:var(--ink-2)}
+.brick p b{color:var(--ink);font-weight:600}
+.brick .link{display:inline-flex;margin-top:4px;font-size:.82rem}
+@media (max-width:1000px){.bricks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:520px){.bricks{grid-template-columns:1fr}}
 

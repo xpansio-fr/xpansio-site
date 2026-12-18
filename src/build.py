@@ -309,6 +309,7 @@ REAL = [
           "Enquête de satisfaction à chaque point de contact, et même démarche auprès des responsables régionaux",
           "Atelier d’amélioration avec les équipes, puis stratégie de réseau et de programme avec la direction",
           "Nouveaux niveaux et critères de progression au-delà du chiffre d’affaires : services, plan de développement, certifications, engagements RSE"],
+    cols_stack=True,
     briques=["Une <b>proposition de valeur réseau</b>, socle de tout le programme. <a class=\"link ch\" href=\"realisation-valeur-marque.html\">Voir la réalisation</a>",
              "Un <b>nom et une vidéo</b> qui expriment le sens du programme : se rencontrer, s’engager et progresser ensemble.",
              "Une <b>certification qualité de service</b> qui valorise les meilleurs partenaires. <a class=\"link ch\" href=\"realisation-certification-qualite-service.html\">Voir la réalisation</a>",
@@ -687,7 +688,8 @@ def real_page(r):
     elif "livrables" in r:
         extra += f'<div class="deliv-box"><span class="label {c}">Les livrables</span><ul>' + ''.join(f'<li>{x}</li>' for x in r["livrables"]) + '</ul></div>'
     if "briques" in r:
-        extra += f'<div class="deliv-box"><span class="label {c}">Les éléments du programme</span><ul>' + ''.join(f'<li>{x}</li>' for x in r["briques"]) + '</ul></div>'
+        extra += (f'<div class="bricks-wrap"><span class="label {c}">Les éléments du programme</span><div class="bricks {c}">'
+                  + ''.join(f'<div class="brick"><span class="bn">{i:02d}</span><p>{x}</p></div>' for i, x in enumerate(r["briques"], 1)) + '</div></div>')
     res = ""
     if any(k in r for k in ("resultats", "res_html")):
         kpi = ""
@@ -702,7 +704,7 @@ def real_page(r):
 {case_hero(r, exp, ico)}
 <section class="band alt">
   <div class="wrap">
-    <div class="case-cols{" has-deliv" if r.get("deliv_in_cols") else ""}">
+    <div class="case-cols{" has-deliv" if r.get("deliv_in_cols") else ""}{" stack2" if r.get("cols_stack") else ""}">
       {cols}
     </div>
     {extra}
