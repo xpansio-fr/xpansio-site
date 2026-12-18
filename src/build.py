@@ -343,6 +343,8 @@ REAL = [
         "Dans la distribution indirecte, la valeur d’une offre pour le client final ne suffit pas à convaincre un partenaire de développer la marque. Les deux propositions se travaillent distinctement, tout en restant cohérentes.",
         "Pour le partenaire", "Pourquoi investir dans cette relation plutôt qu’une autre ? Elle motive son engagement : rentabilité, développement, accompagnement, compétences.",
         "Pour le client final", "Pourquoi choisir cette solution plutôt qu’une autre ? Elle permet au partenaire de convaincre ses clients : besoins métiers, performance, coût, service."),
+    vs_schema=(("Proposition de valeur partenaire", "Pourquoi investir dans cette relation plutôt qu’une autre ?", "Rentabilité · développement · accompagnement · compétences"),
+               ("Proposition de valeur client final", "Pourquoi choisir cette solution plutôt qu’une autre ?", "Besoins métiers · performance · coût · service")),
     done=["Consultation des partenaires, des équipes internes et des responsables du réseau : attentes, critères de choix, conditions de création de valeur",
           "Définition d’une proposition de valeur réseau différenciante, cohérente avec le positionnement du constructeur",
           "Analyses, données chiffrées et argumentaires pour permettre aux équipes commerciales de défendre la valeur plutôt que le prix",
@@ -620,6 +622,16 @@ def vs_block(r):
     """Encadré facultatif : deux colonnes comparées (ex. valeur pour le partenaire / pour le client final)."""
     if "vs" not in r: return ""
     t, lead, a, pa, b, pb = r["vs"]; c = r["cls"]
+    if r.get("vs_schema"):   # schéma : constructeur → partenaire → client final
+        (ka, qa, kwa), (kb, qb, kwb) = r["vs_schema"]
+        return f'''{head(r.get("vs_label", "Le principe"), t, lead, cls=c)}
+    <div class="vp" role="img" aria-label="Schéma : le constructeur apporte une proposition de valeur au partenaire, qui porte une proposition de valeur au client final.">
+      <div class="vp-node">Constructeur</div>
+      <div class="vp-arrow {c}"><span class="vp-tag {c}">Formalisée par la mission</span><span class="vp-line"></span><b>{ka}</b><p>{qa}</p><span class="vp-kw">{kwa}</span></div>
+      <div class="vp-node">Partenaire</div>
+      <div class="vp-arrow"><span class="vp-tag">Portée par le partenaire</span><span class="vp-line"></span><b>{kb}</b><p>{qb}</p><span class="vp-kw">{kwb}</span></div>
+      <div class="vp-node">Client final</div>
+    </div>'''
     return f'''{head(r.get("vs_label", "Le principe"), t, lead, cls=c)}
     <div class="vs" style="margin:0 auto clamp(56px,7vw,80px)"><div class="vs-col {c}"><span class="label {c}">{a}</span><p>{pa}</p></div><div class="vs-col"><span class="label">{b}</span><p>{pb}</p></div></div>'''
 
