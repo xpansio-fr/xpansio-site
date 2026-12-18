@@ -1012,7 +1012,7 @@ CONTACT = f'''
 {page_hero([("index.html","Accueil"),(None,"Contact")], CTA_T, [CTA_P, CTA_NOTE + " Réponse sous 48 heures ouvrées."])}
 <section class="band alt">
   <div class="wrap">
-    <div class="who-talk"><img src="assets/agnes.jpg?v={ver("assets/agnes.jpg")}" alt="Agnès Chabrier" width="800" height="800" loading="lazy" decoding="async"><p>Vous échangez directement avec <b>Agnès Chabrier</b>, fondatrice d’Xpansio, qui conduit elle-même chaque mission.</p></div>
+    <div class="who-talk"><img src="assets/agnes.jpg?v={ver("assets/agnes.jpg")}" alt="Agnès Chabrier" width="800" height="800" loading="lazy" decoding="async"><p>Vous vous reconnaissez dans l’une de mes <a href="realisations.html">réalisations</a> ? Parlons de votre situation.</p></div>
     <dl class="coords" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:560px">
       <div><dt>Téléphone</dt><dd><a class="btn btn-primary btn-sm on-touch" href="tel:+33689894119" aria-label="Appeler Xpansio">Appeler</a><a class="btn btn-primary btn-sm on-desk" href="#f-tel" id="rappel">Être rappelé</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/agnes-chabrier-7186971/" target="_blank" rel="noopener">Voir le profil</a></dd></div>
