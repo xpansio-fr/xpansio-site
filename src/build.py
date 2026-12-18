@@ -418,6 +418,9 @@ REAL = [
           "Conception d’une segmentation des clients prioritaires",
           "Proposition de modalités d’accompagnement différenciées",
           "Identification des conditions nécessaires à la mise en œuvre"],
+    prio_matrix=True,
+    award=("Coup de cœur du jury, CX\u00a0Awards\u00a02023",
+           "Décerné au constructeur pour sa gestion de la crise et la préservation de ses clients. Candidature portée par Agnès Chabrier."),
     result="Validée par la direction, la segmentation a ensuite été intégrée aux outils : les clients prioritaires y sont identifiés pour une prise en charge dédiée. L’enseignement : en période de crise, on ne peut prioriser que si l’on sait déjà ce que vaut chaque client.",
     xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international d’équipements et de solutions IT, avant la création d’Xpansio."),
   dict(slug="realisation-au-dela-du-nps.html", cls="cl", kind="a", boucle=True, rlabel="L’enseignement",
@@ -447,6 +450,7 @@ REAL = [
         "Revendeur bureautique", "Votre parc de copieurs et vos contrats de maintenance vous donnent un accès régulier à vos clients. Comment en faire le point de départ d’une offre IT : postes de travail, réseau, cybersécurité, cloud ?",
         "ESN ou intégrateur", "Vos contrats d’infogérance, de maintenance ou de licences installent la relation. Comment proposer à ces mêmes clients la cybersécurité, le cloud ou les services managés qu’ils achètent aujourd’hui ailleurs ?"),
     reponse="Concevoir et expérimenter une approche Customer Success : mieux connaître les besoins des clients, mieux les accompagner et faire émerger de nouvelles opportunités.",
+    cs_visuals=True,
     done=["Identification des comptes et segments pertinents",
           "Définition du rôle et des missions des Customer Success Managers",
           "Structuration des interactions avec les équipes commerciales et techniques",
@@ -670,6 +674,56 @@ def side_figure(r, block):
             f'<img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async"></a>'
             f'<figcaption>{cap}</figcaption></figure>{block}</div>')
 
+
+I_TROPHY = '''<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5.5a1 1 0 0 0-1 1.1A3.5 3.5 0 0 0 8 10.5"/><path d="M16 6h2.5a1 1 0 0 1 1 1.1A3.5 3.5 0 0 1 16 10.5"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5v3h-5z"/></svg>'''
+
+def prio_matrix(c):
+    """Crise : qui protéger en premier ? Équilibre entre l'impact de la crise chez le client et son importance pour vous."""
+    return (f'''<div class="prio-row">
+  <div class="prio-txt"><span class="label {c}">Qui protéger en premier ?</span>
+    <p class="prio-lead">Un équilibre entre le besoin du client et son importance pour vous.</p>
+    <p>Plus la crise touche un client, plus l’action va vers l’accompagnement et le support. Plus le client compte pour vous, par son poids, son potentiel ou son influence, plus l’action doit être forte.</p></div>
+  <div class="prio" role="img" aria-label="Matrice : impact de la crise chez le client en vertical, importance du client pour vous en horizontal. Fort impact et client majeur : accompagnement renforcé. Fort impact, client moins stratégique : support. Faible impact, client majeur : attention. Faible impact, client moins stratégique : information.">
+    <div class="prio-y"><span>Impact chez le client</span></div>
+    <span class="prio-e ye1">fort</span><span class="prio-e ye2">faible</span>
+    <div class="prio-q q1"><b>Support</b><span>besoins critiques couverts, engagements tenus</span></div>
+    <div class="prio-q q2"><b>Accompagnement renforcé</b><span>interlocuteur dédié, suivi rapproché</span></div>
+    <div class="prio-q q3"><b>Information</b><span>claire, régulière, équitable</span></div>
+    <div class="prio-q q4"><b>Attention</b><span>contact direct, information anticipée</span></div>
+    <div class="prio-x"><span class="xe">secondaire</span><span>Importance pour vous</span><span class="xe">majeur</span></div>
+    <div class="prio-leg"><span>Intensité de l’action</span><i></i></div>
+  </div>
+</div>''')
+
+def award_block(r):
+    """Encart « Distinction » (texte seul, sans logo ni photo)."""
+    if "award" not in r: return ""
+    t, txt = r["award"]; c = r["cls"]
+    return f'<div class="award {c}"><span class="award-ico">{I_TROPHY}</span><div><span class="label {c}">Distinction</span><p class="award-t">{t}</p><p>{txt}</p></div></div>'
+
+def cs_visuals(c):
+    """Customer Success : rythme de la démarche + exemple de fiche de suivi client (données fictives)."""
+    steps = [("Démarrage", "objectifs du client, interlocuteurs, premiers usages"),
+             ("Adoption", "suivi de l’utilisation, accompagnement des équipes"),
+             ("QBR trimestrielle", "bilan, satisfaction, priorités du trimestre suivant"),
+             ("Développement", "nouveaux besoins, opportunités partagées avec les commerciaux"),
+             ("Renouvellement", "préparé bien avant l’échéance")]
+    ol = "".join(f'<li><span class="n">{i}</span><div><b>{a}</b><span>{b}</span></div></li>' for i, (a, b) in enumerate(steps, 1))
+    rows = [("Utilisation des services", "78 %", "ok"), ("Satisfaction (dernière enquête)", "6/10", "warn"),
+            ("Incidents ouverts", "3, dont 1 critique", "bad"), ("Échéance du contrat", "7 mois", "warn"), ("Potentiel IT", "Élevé", "ok")]
+    tr = "".join(f'<div class="hr"><span>{a}</span><b>{b}</b><i class="{k}"></i></div>' for a, b, k in rows)
+    return f'''<div class="cs-vis">
+  <div class="cs-cycle"><span class="label {c}">Le rythme Customer Success</span><ol>{ol}</ol><p class="cs-loop">↻ Puis le cycle recommence.</p></div>
+  <div class="cs-card-wrap"><span class="label {c}">Exemple de fiche de suivi client</span>
+    <div class="cs-card" aria-label="Exemple de fiche de suivi client, données fictives">
+      <div class="cs-head"><div><b>Client A</b><span>Contrat de services · échéance dans 7 mois</span></div><span class="cs-flag">Données fictives</span></div>
+      <div class="cs-score"><div class="v">64<small>/100</small></div><div class="cs-bar"><span style="width:64%"></span></div><span class="cs-status">À surveiller</span></div>
+      <div class="cs-rows">{tr}</div>
+      <div class="cs-two"><div><span class="t">Signaux d’alerte</span><ul><li>Satisfaction en baisse depuis l’incident critique</li><li>Nouvel interlocuteur côté client</li></ul></div>
+      <div><span class="t">Prochaines actions</span><ul><li>Planifier la QBR</li><li>Point technique sur l’incident</li><li>Présenter l’offre cybersécurité</li></ul></div></div>
+    </div></div>
+</div>'''
+
 def real_page(r):
     c = r["cls"]; exp, href = EXP[c]; ico = I_NET if c == "ch" else I_USER
     if "cols" in r:
@@ -680,6 +734,8 @@ def real_page(r):
                 f'<div class="case-col {c}"><span class="label {c}">La réponse apportée</span><p>{r["reponse"]}</p></div>'
                 f'<div class="case-col {c}"><span class="label {c}">Ce qui a été réalisé</span><ul>{done}</ul></div>')
     extra = ""
+    if r.get("prio_matrix"): extra += prio_matrix(c)
+    if r.get("cs_visuals"): extra += cs_visuals(c)
     if r.get("deliv_in_cols"):
         src, w, h, alt, cap = r["figure"]; full = src.split("?")[0]
         cols += (f'<div class="case-deliv {c}"><span class="label {c}">Les livrables</span><div class="case-deliv-in">'
@@ -720,6 +776,7 @@ def real_page(r):
     {res}
     {(lambda b: b if r.get("deliv_in_cols") else side_figure(r, b))(f'''<div class="xp {c}"><span class="label {c}">{r.get("rlabel", "Résultats et enseignements")}</span><p>{r["result"]}</p>
       <p class="from"><b>L’expérience mobilisée :</b> {r["xp"]}</p></div>''')}
+    {award_block(r)}
     <div class="below"><a class="link {c}" href="{href}">Voir l’expertise {exp} {ARR}</a></div>
     {PARENT_LINE if r["slug"] in PARENT_CH else ""}
     {tool_box(c, "Et chez vous ? · ")}

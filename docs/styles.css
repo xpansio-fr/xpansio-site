@@ -1068,4 +1068,74 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .brick .link{display:inline-flex;margin-top:4px;font-size:.82rem}
 @media (max-width:1000px){.bricks{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.bricks{grid-template-columns:1fr}}
+/* ===== Crise : matrice « Qui protéger en premier ? » ===== */
+.prio-row{max-width:1000px;margin:clamp(48px,6vw,72px) auto 0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:clamp(28px,4vw,56px);align-items:center;text-align:left}
+.prio-txt{display:grid;gap:12px;align-content:center}
+.prio-lead{font-weight:600;font-size:1.12rem;line-height:1.45;color:var(--ink);margin:0}
+.prio-txt p:not(.prio-lead){font-size:.94rem;line-height:1.65;color:var(--ink-2);margin:0}
+.prio{display:grid;grid-template-columns:22px 34px minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto auto auto auto;gap:6px;grid-template-areas:"y ye1 q1 q2" "y ye2 q3 q4" ". . x x" ". . lg lg"}
+.prio-y{grid-area:y;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.76rem;color:var(--ink);border-right:2px solid var(--ink-2);position:relative;padding-right:6px}
+.prio-y::after{content:"";position:absolute;right:-7px;bottom:-4px;border:6px solid transparent;border-bottom:0;border-top:9px solid var(--ink-2)}
+.prio-e{font-size:.7rem;color:var(--muted);align-self:start;padding-top:8px}
+.prio-e.ye1{grid-area:ye1}.prio-e.ye2{grid-area:ye2;align-self:end;padding:0 0 8px}
+.prio-q{min-height:92px;padding:12px 14px;display:grid;gap:4px;align-content:start;background:#fff;border:1px solid var(--line)}
+.prio-q b{font-size:.9rem;font-weight:600;line-height:1.3}
+.prio-q span{font-size:.76rem;line-height:1.45;color:var(--ink-2)}
+.prio-q.q1{grid-area:q1;background:#FBD3C6;border-color:#FBD3C6}
+.prio-q.q2{grid-area:q2;background:var(--client);border-color:var(--client)}
+.prio-q.q2 b,.prio-q.q2 span{color:#fff}
+.prio-q.q3{grid-area:q3}
+.prio-q.q4{grid-area:q4;background:#FBD3C6;border-color:#FBD3C6}
+.prio-x{grid-area:x;display:flex;justify-content:space-between;align-items:baseline;gap:8px;font-weight:600;font-size:.76rem;color:var(--ink);padding-top:7px;border-top:2px solid var(--ink-2);position:relative}
+.prio-x::after{content:"";position:absolute;right:-4px;top:-7px;border:6px solid transparent;border-right:0;border-left:9px solid var(--ink-2)}
+.prio-x .xe{font-weight:400;font-size:.7rem;color:var(--muted)}
+.prio-leg{grid-area:lg;display:flex;align-items:center;gap:10px;font-size:.7rem;color:var(--muted);padding-top:6px}
+.prio-leg i{flex:1;height:6px;background:linear-gradient(90deg,#fff,#FBD3C6 50%,var(--client));border:1px solid var(--line)}
+@media (max-width:820px){.prio-row{grid-template-columns:1fr}.prio{max-width:440px}}
+@media (max-width:520px){.prio{grid-template-columns:18px 30px minmax(0,1fr) minmax(0,1fr);gap:5px}.prio-q{padding:10px 10px;min-height:104px}.prio-q b{font-size:.8rem}.prio-q span{font-size:.72rem}.prio-x{font-size:.7rem}.prio-x .xe,.prio-e{font-size:.66rem}}
+.award{max-width:760px;margin:clamp(28px,4vw,40px) auto clamp(40px,5vw,56px);display:grid;grid-template-columns:64px minmax(0,1fr);gap:20px;align-items:start;background:#fff;border-top:3px solid var(--client);padding:24px 26px;text-align:left}
+.award.ch{border-top-color:var(--channel)}
+.award-ico{width:56px;height:56px;display:grid;place-items:center;background:var(--client-soft);color:var(--client-text)}
+.award.ch .award-ico{background:var(--channel-soft);color:var(--channel-text)}
+.award-ico svg{width:30px;height:30px}
+.award-t{font-weight:600;font-size:1.12rem;margin:6px 0 8px;color:var(--ink)}
+.award p:not(.award-t){font-size:.92rem;line-height:1.65;color:var(--ink-2)}
+@media (max-width:520px){.award{grid-template-columns:1fr;gap:12px;padding:20px}}
+/* ===== Customer Success : rythme + exemple de fiche ===== */
+.cs-vis{margin-top:clamp(48px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(32px,5vw,64px);align-items:start;text-align:left}
+.cs-cycle,.cs-card-wrap{display:grid;gap:16px}
+.cs-cycle ol{list-style:none;padding:0;margin:0;display:grid;gap:0;position:relative}
+.cs-cycle ol::before{content:"";position:absolute;left:15px;top:16px;bottom:16px;border-left:2px solid var(--client-soft)}
+.cs-cycle li{position:relative;display:grid;grid-template-columns:32px minmax(0,1fr);gap:14px;padding:8px 0}
+.cs-cycle .n{width:32px;height:32px;display:grid;place-items:center;background:var(--client);color:#fff;font-weight:600;font-size:.86rem;position:relative}
+.cs-cycle li b{display:block;font-weight:600;font-size:.96rem}
+.cs-cycle li span:not(.n){font-size:.86rem;color:var(--ink-2);line-height:1.5}
+.cs-loop{font-size:.86rem;color:var(--client-text);font-weight:600;margin-top:4px}
+.cs-card{background:#fff;border:1px solid var(--line);padding:20px 22px;display:grid;gap:16px;box-shadow:0 24px 48px -32px rgba(11,16,23,.35)}
+.cs-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.cs-head b{display:block;font-size:1rem}
+.cs-head span{font-size:.8rem;color:var(--muted)}
+.cs-flag{font-family:var(--mono);font-size:.62rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1px solid var(--line);padding:4px 8px;white-space:nowrap}
+.cs-score{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center}
+.cs-score .v{font-size:2rem;font-weight:600;line-height:1;color:var(--ink)}
+.cs-score .v small{font-size:.85rem;color:var(--muted);font-weight:500}
+.cs-bar{height:8px;background:var(--line)}
+.cs-bar span{display:block;height:100%;background:#D9932B}
+.cs-status{font-size:.74rem;font-weight:600;color:#8A5A12;background:#FBEBD2;padding:4px 10px;white-space:nowrap}
+.cs-rows{display:grid}
+.cs-rows .hr{display:grid;grid-template-columns:minmax(0,1fr) auto 10px;gap:12px;align-items:center;padding:8px 0;border-top:1px solid var(--line);font-size:.84rem}
+.cs-rows .hr span{color:var(--ink-2)}
+.cs-rows .hr b{font-weight:600;color:var(--ink)}
+.cs-rows i{width:10px;height:10px;border-radius:50%}
+.cs-rows i.ok{background:#2E8B57}.cs-rows i.warn{background:#D9932B}.cs-rows i.bad{background:#C0392B}
+.cs-two{display:grid;grid-template-columns:1fr 1fr;gap:16px;border-top:1px solid var(--line);padding-top:12px}
+.cs-two .t{font-family:var(--mono);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase;color:var(--client-text)}
+.cs-two ul{margin:8px 0 0;padding-left:1.1em;display:grid;gap:4px;list-style:disc}
+.cs-two li{font-size:.8rem;line-height:1.45;color:var(--ink-2)}
+@media (max-width:860px){.cs-vis{grid-template-columns:1fr}}
+@media (max-width:420px){.cs-two{grid-template-columns:1fr}}
+/* « Et pour vous ? » : colonnes ouvertes à filet, sans encadrés */
+.vs-col{background:none!important;border:0!important;border-top:3px solid var(--ink-2)!important;border-radius:0!important;padding:22px 0 0!important;text-align:left;justify-items:start}
+.vs-col.ch{border-top-color:var(--channel)!important}
+.vs:has(.vs-col.cl) .vs-col{border-top-color:var(--client)!important}
 
