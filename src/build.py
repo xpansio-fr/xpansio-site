@@ -1143,7 +1143,7 @@ def typo(html):
             part = re.sub(r' ([?!:;»])', '\u00a0\\1', part)
             part = part.replace('« ', '«\u00a0')
             if not plain and not svg:  # « fera-t-il », « achètent-ils »… ne se coupent jamais au trait d'union
-                part = _INVERSION.sub(r'<span class="nw">\1</span>', part)
+                part = _INVERSION.sub(lambda m: m.group(1) if m.group(1).lower() == 'rendez-vous' else f'<span class="nw">{m.group(1)}</span>', part)
             out.append(part)
     return ''.join(out)
 _INVERSION = re.compile(r'(?<![\w-])(\w+(?:-t)?-(?:il|ils|elle|elles|on|vous|nous|ce))(?![\w-])')
