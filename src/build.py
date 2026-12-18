@@ -344,6 +344,7 @@ REAL = [
         "Dans la distribution indirecte, la valeur d’une offre pour le client final ne suffit pas à convaincre un partenaire de développer la marque. Les deux propositions se travaillent distinctement, tout en restant cohérentes.",
         "Pour le partenaire", "Pourquoi investir dans cette relation plutôt qu’une autre ? Elle motive son engagement : rentabilité, développement, accompagnement, compétences.",
         "Pour le client final", "Pourquoi choisir cette solution plutôt qu’une autre ? Elle permet au partenaire de convaincre ses clients : besoins métiers, performance, coût, service."),
+    cols_stack=True,
     vs_schema=(("Proposition de valeur partenaire", "Pourquoi investir dans cette relation plutôt qu’une autre ?", "Rentabilité · développement · accompagnement · compétences"),
                ("Proposition de valeur client final", "Pourquoi choisir cette solution plutôt qu’une autre ?", "Besoins métiers · performance · coût · service")),
     done=["Consultation des partenaires, des équipes internes et des responsables du réseau : attentes, critères de choix, conditions de création de valeur",
