@@ -992,6 +992,9 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .case-hero-txt .crumbs{justify-content:flex-start}
 .case-hero-txt .h1{text-align:left;margin:0}
 .case-hero-txt .lead{text-align:left;margin:0;max-width:52ch}
+.parent-hint{display:grid;gap:6px;justify-items:start;max-width:52ch;margin:4px 0 0;padding:14px 18px;background:#fff;border-left:3px solid var(--channel);text-align:left}
+.parent-hint span:not(.label){font-size:.92rem;line-height:1.55;color:var(--ink-2)}
+.parent-hint .link{font-size:.9rem}
 .case-hero-vis{position:relative;margin:0;justify-self:center;width:100%;max-width:400px;aspect-ratio:4/3;overflow:hidden;border:6px solid #fff;box-shadow:0 30px 60px -30px rgba(11,16,23,.45);transform:rotate(2deg)}
 .case-hero.tint-cl .case-hero-vis{transform:rotate(-2deg)}
 .case-hero-vis img{width:100%;height:100%;object-fit:cover}

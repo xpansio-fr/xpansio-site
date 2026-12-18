@@ -299,6 +299,7 @@ EXP = {"ch": ("Channel Performance", "experience-channel.html"), "cl": ("Custome
 
 REAL = [
   dict(slug="realisation-programme-partenaires.html", cls="ch", kind="x",
+    hero_img="terrain-atelier-equipe.jpg",   # la photo de la carte (atelier échanges) est déjà en bas, à côté de la citation
     title="Comment construire un programme partenaires qui crée de la valeur dans la durée ?",
     ctx="Un programme partenaires ancien et un marché en pleine mutation : il fallait donner au réseau un nouvel élan.",
     ans="Partir du vécu des partenaires, définir une stratégie de réseau, puis un programme dont chaque élément sert la même proposition de valeur.",
@@ -335,6 +336,7 @@ REAL = [
     quote=("Notre Programme Partenaires ne répondait plus pleinement à nos objectifs. Avec Agnès, nous avons repensé notre stratégie de réseau pour en faire un véritable levier de croissance, aussi bien pour nos partenaires que pour nous. En mettant l’accent sur la rentabilité des services de nos partenaires, nous avons réussi à promouvoir une vision à plus long terme, fondée sur la fiabilité de nos équipements et la récurrence des revenus qu’ils génèrent.",
            "Directeur des ventes indirectes d’un constructeur international d’équipements et de solutions IT")),
   dict(slug="realisation-valeur-marque.html", cls="ch", kind="x",
+    parent_txt="La proposition de valeur est l’une des premières priorités à définir quand on construit un programme partenaires.",
     title="Comment redonner de la valeur à une marque lorsque les discussions se concentrent sur le prix ?",
     ctx="Un constructeur sur un marché mature, des offres premium mais de plus en plus difficiles à différencier et une forte pression sur les prix.",
     ans="Définir une proposition de valeur réseau différenciante, donner aux équipes les moyens de la défendre et aligner les dispositifs.",
@@ -360,6 +362,7 @@ REAL = [
     result="Une proposition de valeur différenciante n’a d’impact que lorsqu’elle est comprise, démontrée et incarnée par toute l’organisation. Définir la promesse est une première étape : donner aux équipes les moyens de la défendre et aligner les dispositifs sur cette promesse constitue le véritable travail de transformation.",
     xp="Mission de conseil Xpansio auprès d’un constructeur. Le client n’est pas nommé, par confidentialité."),
   dict(slug="realisation-clubs-partenaires.html", cls="ch", kind="x",
+    parent_txt="L’engagement des partenaires est l’un des grands enjeux d’un programme partenaires.",
     title="Comment rétablir la confiance d’un réseau de partenaires fragilisé ?",
     ctx="Après une période de changements, l’implication des partenaires devait être relancée.",
     ans="Créer et animer des clubs partenaires : un dialogue régulier, des experts, une implication dans la vie du réseau.",
@@ -380,6 +383,7 @@ REAL = [
     result="Bien animé, un club partenaires devient un outil de pilotage : il aide le constructeur à comprendre son réseau, et les partenaires à peser sur son évolution.",
     xp="Mission de conseil Xpansio. Le client n’est pas nommé, par confidentialité."),
   dict(slug="realisation-certification-qualite-service.html", cls="ch", kind="x",
+    parent_txt="Dans le B2B high-tech, garantir la qualité de service est l’un des principaux objectifs d’un programme partenaires.",
     title="La qualité de service de vos partenaires est-elle à la hauteur de votre marque ?",
     ctx="Un constructeur IT dont l’offre est vendue et maintenue par un réseau de partenaires.",
     ans="Concevoir un programme de certification qui fait progresser le réseau et valorise les meilleurs partenaires auprès de leurs clients.",
@@ -657,15 +661,22 @@ def quote_block(r):
     return (f'<div class="cquote-row"><figure class="cq-photo"><img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">'
             f'<figcaption>{cap}</figcaption></figure>{q}</div>')
 
+def parent_hint(r):
+    """Réalisations Channel qui sont un volet du programme partenaires : lien bien visible vers la démarche globale."""
+    if "parent_txt" not in r: return ""
+    return (f'<p class="parent-hint"><span class="label ch">Programme partenaires</span><span>{r["parent_txt"]}</span>'
+            f'<a class="link ch" href="realisation-programme-partenaires.html">Voir la démarche globale {ARR}</a></p>')
+
 def case_hero(r, exp, ico):
     """Haut de page d'une réalisation : teinté, texte à gauche, visuel de la carte d'accueil (photo + question) à droite."""
-    c = r["cls"]; img, q = CASE_VIS[r["slug"]]
+    c = r["cls"]; img, q = CASE_VIS[r["slug"]]; img = r.get("hero_img", img)
     return f'''<section class="page-hero case-hero tint-{c}"><div class="wrap">
   <div class="case-hero-txt">
     <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span>/</span><a href="realisations.html">Réalisations</a><span>/</span><span>{exp}</span></nav>
     <span class="pill {c}"><span class="ico {c}">{ico}</span>{KIND[r["kind"]]} · {exp}</span>
     <h1 class="h1 h1-long">{r["title"]}</h1>
     <p class="lead">{r["ctx"]}</p>
+    {parent_hint(r)}
   </div>
   <figure class="case-hero-vis" aria-hidden="true"><img src="assets/{img}?v={ver("assets/" + img)}" alt="" decoding="async"><figcaption>{q}</figcaption></figure>
 </div></section>'''
@@ -801,7 +812,6 @@ def real_page(r):
       <p class="from"><b>L’expérience mobilisée :</b> {r["xp"]}</p></div>''')}
     {prio_matrix(r) if r.get("prio_matrix") else award_block(r)}
     <div class="below"><a class="link {c}" href="{href}">Voir l’expertise {exp} {ARR}</a></div>
-    {PARENT_LINE if r["slug"] in PARENT_CH else ""}
     {tool_box(c, "Et chez vous ? · ")}
   </div>
 </section>
