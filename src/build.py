@@ -966,6 +966,7 @@ CHANNEL = f'''
     {issues([("L’engagement ne s’achète plus avec des remises","Les partenaires privilégient les fournisseurs qui contribuent réellement à leur croissance et à leur rentabilité."),
              ("Des partenaires référencés, mais pas toujours engagés","Un réseau étendu ne garantit ni son dynamisme ni sa performance : l’enjeu est l’engagement dans la durée."),
              ("De la technologie à la valeur métier","Cloud, cybersécurité, IA : la valeur dépend de la capacité des partenaires à démontrer des bénéfices concrets à leurs clients.")])}
+    <p class="bridge-hint"><span class="label cl">Vos clients finaux</span><span>Vos partenaires tiennent la relation avec vos clients finaux. Aidez les plus importants à mieux les fidéliser et à sécuriser les renouvellements, dans votre programme et avec vos fonds marketing.</span><a class="link cl" href="clients-finaux-partenaires.html">Voir l’approche {ARR}</a></p>
   </div>
 </section>
 {OFFRES_CH}
