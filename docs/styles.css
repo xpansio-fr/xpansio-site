@@ -911,3 +911,4 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 /* Cartes numérotées (étapes qui s'enchaînent) */
 .card .ico.num{font:600 1.1rem/1 var(--font);color:var(--channel-text)}
 .card.cl .ico.num{color:var(--client-text)}
+.hero-shot.duo.ch figure:first-child img{object-position:left top}

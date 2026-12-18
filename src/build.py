@@ -546,9 +546,13 @@ DOMAINES_CH = ('<div class="wk-dom"><span class="label ch">Domaines d’interven
   + targets(["Stratégie et pilotage du réseau", "Proposition de valeur et programme partenaires",
              "Parcours et engagement des partenaires", "Compétences et performance commerciale"], "c-ch") + '</div>')
 # Haut des pages d'expertise : fond teinté à la couleur du métier et livrable en vitrine sous le titre.
-HERO_SHOT_CH = ('<div class="hero-shot ch"><a class="frame" href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener" title="Ouvrir l’image en grand">'
+HERO_SHOT_CH = ('<div class="hero-shot duo ch">'
+  '<figure><a class="frame" href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener" title="Ouvrir l’image en grand">'
   '<img src="assets/parcours-partenaire.webp" width="1600" height="900" alt="Exemple de livrable de diagnostic réseau : courbe d’expérience des partenaires sur 12 étapes, carte de chaleur par partenaire et principaux enseignements. Données fictives." decoding="async"></a>'
-  '<p class="hero-shot-cap">Exemple de livrable : la cartographie du parcours partenaire, consolidée à l’échelle du réseau (données fictives). <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener">Agrandir</a></p></div>')
+  '<figcaption class="hero-shot-cap">Le parcours vécu par vos partenaires, consolidé à l’échelle du réseau (données fictives). <a href="assets/parcours-partenaire-grand.webp" target="_blank" rel="noopener">Agrandir</a></figcaption></figure>'
+  # Photo publiée avec l'accord des deux personnes visibles (déc. 2026)
+  f'<figure><span class="frame photo"><img src="assets/terrain-atelier-equipe.jpg?v={ver("assets/terrain-atelier-equipe.jpg")}" width="1011" height="758" alt="Deux participants devant les étapes du parcours partenaires affichées au mur, en atelier." decoding="async"></span>'
+  '<figcaption class="hero-shot-cap">Atelier parcours partenaires avec les équipes internes.</figcaption></figure></div>')
 HERO_SHOT_CL = ('<div class="hero-shot duo cl">'
   '<figure><a class="frame" href="#parcours-client" title="Voir le parcours en détail">'
   '<img src="assets/parcours-client-extrait.svg" width="736" height="552" alt="Extrait d’un parcours client B2B : premières étapes vécues par le client, courbe de ressenti et points de contact. Exemple illustratif." decoding="async"></a>'
@@ -772,8 +776,9 @@ HOME = f'''
 '''
 
 # ---------- EXPERTISES ----------
-# Bandeau « En action » (page Channel) : deux photos d'atelier interne à ajouter quand les personnes visibles
-# auront donné leur accord (bandeau à 3 photos comme sur la page Customer, en retirant la classe « solo »).
+# Photos d'atelier interne : « terrain-atelier-equipe » est en haut de la page Channel (accords obtenus).
+# « terrain-atelier-echanges » (3 personnes) attend encore un accord : prévue en petite vignette à côté de
+# « La parole du client » sur la réalisation Programme partenaires (aperçu sur la branche locale apercu-atelier).
 CHANNEL = f'''
 {tinted(page_hero([("index.html","Accueil"),(None,"Channel Performance")], "Faire de votre réseau un avantage concurrentiel durable.",
   ["Xpansio vous aide à développer la performance et l’engagement de vos partenaires, à partir d’une stratégie et d’une proposition de valeur adaptées.",
