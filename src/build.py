@@ -818,25 +818,56 @@ def real_page(r):
 {cta()}
 '''
 
+def rtile(r):
+    """Page Réalisations : carte à photo pleine largeur (photo + question de la carte d'accueil), coins carrés."""
+    c = r["cls"]; img, q = CASE_VIS[r["slug"]]
+    return (f'<a class="rtile {c}" href="{r["slug"]}"><span class="rtile-vis"><img src="assets/{img}?v={ver("assets/" + img)}" alt="" loading="lazy" decoding="async">'
+            f'<span class="rq">{q}</span></span><span class="rtile-txt"><span class="who">{KIND[r["kind"]]}</span><h3>{r["title"]}</h3><p>{r["ctx"]}</p>'
+            f'<span class="link {c}">Découvrir la réalisation {ARR}</span></span></a>')
+
+def rfeat(r, tag):
+    """Page Réalisations : réalisation mise en avant (le programme partenaires, démarche globale des trois autres)."""
+    c = r["cls"]; img, q = CASE_VIS[r["slug"]]
+    return (f'<a class="rfeat {c}" href="{r["slug"]}"><span class="rtile-vis"><img src="assets/{img}?v={ver("assets/" + img)}" alt="" loading="lazy" decoding="async">'
+            f'<span class="rq">{q}</span></span><span class="rtile-txt"><span class="label {c}">{tag}</span><span class="who">{KIND[r["kind"]]}</span>'
+            f'<h3>{r["title"]}</h3><p>{r["ctx"]}</p><p class="ans">{r["ans"]}</p><span class="link {c}">Découvrir la réalisation {ARR}</span></span></a>')
+
+def tool_strip(c):
+    lab, q, p, href = TOOLS[c]
+    return (f'<div class="tstrip {c}"><div><span class="label {c}">Outil · {lab}</span><p class="q-t">{q}</p><p>{p}</p></div>'
+            f'<a class="btn btn-{c}" href="{href}">Faire l’auto-diagnostic {ARR}</a></div>')
+
 REALISATIONS_PAGE = f'''
-{page_hero([("index.html","Accueil"),(None,"Réalisations")], "Réalisations", "Sept réalisations, côté réseau et côté clients.").replace('class="page-hero"', 'class="page-hero compact"', 1)}
-<section class="band alt tight rsec">
+<section class="page-hero rhero"><div class="wrap">
+  <div class="rhero-txt">
+    <nav class="crumbs" aria-label="Fil d’Ariane"><a href="index.html">Accueil</a><span>/</span><span>Réalisations</span></nav>
+    <h1 class="h1">Réalisations</h1>
+    <p class="lead">Sept réalisations, côté réseau et côté clients.</p>
+    <p class="rkinds"><b>Mission Xpansio</b> : intervention de conseil réalisée par Xpansio.<br><b>Expérience antérieure</b> : démarche conduite par Agnès Chabrier avant la création d’Xpansio.</p>
+  </div>
+  <nav class="rjump" aria-label="Aller aux réalisations">
+    <a class="ch" href="#channel"><span class="label ch">Channel Performance</span><b>Réseaux de partenaires</b><span class="go">{sum(r["cls"]=="ch" for r in REAL)} réalisations {ARR}</span></a>
+    <a class="cl" href="#customer"><span class="label cl">Customer Performance</span><b>Portefeuille clients</b><span class="go">{sum(r["cls"]=="cl" for r in REAL)} réalisations {ARR}</span></a>
+  </nav>
+</div></section>
+<section class="band alt rsec2" id="channel">
   <div class="wrap">
-    <div class="rsec-head"><span class="label ch">Channel Performance</span><h2 class="h2">Réseaux de partenaires</h2>
-      <p class="lead">Développer la performance et l’engagement de vos partenaires, à partir d’une stratégie et d’une proposition de valeur adaptées.</p>
-      <a class="link ch" href="experience-channel.html">Découvrir l’expertise Channel {ARR}</a></div>
-    {rgrid([r for r in REAL if r["cls"]=="ch"])}
-    {tool_box("ch")}
+    <div class="rhead ch"><div><span class="label ch">Channel Performance</span><h2 class="h2">Réseaux de partenaires</h2></div>
+      <div><p>Développer la performance et l’engagement de vos partenaires, à partir d’une stratégie et d’une proposition de valeur adaptées.</p>
+      <a class="link ch" href="experience-channel.html">Découvrir l’expertise Channel {ARR}</a></div></div>
+    {rfeat(R[R0], "La démarche globale")}
+    <span class="label ch rsub">Trois volets du programme</span>
+    <div class="rtiles">{''.join(rtile(R[x]) for x in (R5, R1, R6))}</div>
+    {tool_strip("ch")}
   </div>
 </section>
-<section class="band rsec">
+<section class="band rsec2" id="customer">
   <div class="wrap">
-    <div class="rsec-head"><span class="label cl">Customer Performance</span><h2 class="h2">Portefeuille clients</h2>
-      <p class="lead">Écouter vos clients, réduire l’attrition et développer les comptes existants.</p>
-      <a class="link cl" href="experience-client.html">Découvrir l’expertise Customer {ARR}</a></div>
-    {rgrid([r for r in REAL if r["cls"]=="cl"])}
-    {tool_box("cl")}
-    {KINDS_NOTE}
+    <div class="rhead cl"><div><span class="label cl">Customer Performance</span><h2 class="h2">Portefeuille clients</h2></div>
+      <div><p>Écouter vos clients, réduire l’attrition et développer les comptes existants.</p>
+      <a class="link cl" href="experience-client.html">Découvrir l’expertise Customer {ARR}</a></div></div>
+    <div class="rtiles">{''.join(rtile(R[x]) for x in (R3, R2, R4))}</div>
+    {tool_strip("cl")}
   </div>
 </section>
 {cta()}
