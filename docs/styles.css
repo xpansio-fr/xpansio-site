@@ -1254,3 +1254,12 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .cfp .autodiag-line{text-align:left}
 .cfp .duo2{margin-left:0}
 @media (max-width:900px){.cf-hero .wrap{grid-template-columns:1fr}.cf-chain{justify-self:start}}
+
+/* Accueil : mot qui alterne dans le titre (vos / leurs clients), en fondu enchaîné sur place */
+.hero h1 .swap{display:inline-block;position:relative;white-space:nowrap;color:var(--client);-webkit-text-fill-color:var(--client)}
+.hero h1 .swap .w{display:inline}
+.hero h1 .swap .w:not(.on){display:none}
+.hero h1 .swap.live{transition:width .9s ease-in-out}
+.hero h1 .swap.live .w{display:inline-block;position:absolute;left:50%;top:0;transform:translateX(-50%);opacity:0;transition:opacity .9s ease-in-out}
+.hero h1 .swap.live .w.on{opacity:1}
+.hero h1 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}

@@ -97,6 +97,12 @@ SCRIPT = '''<script>
       el.classList.add('rv');io.observe(el);
     });
   }
+  /* Accueil : « vos clients » / « leurs clients » (les clients de vos partenaires) alternent dans le titre */
+  var sw=document.querySelector('.swap');
+  if(sw&&!reduce){var ws=sw.querySelectorAll('.w'),wi=0;
+    function ww(el){return el.getBoundingClientRect().width+'px';}
+    sw.style.width=ww(ws[0]);sw.classList.add('live');
+    setInterval(function(){var a=ws[wi];wi=(wi+1)%ws.length;var b=ws[wi];sw.style.width=ww(b);a.classList.remove('on');b.classList.add('on');},3600);}
   /* Collage de l'accueil : léger effet de profondeur qui suit la souris */
   var st=document.querySelector('.stack.links'),hero=document.querySelector('.hero');
   if(st&&hero&&!reduce&&window.matchMedia('(hover:hover) and (pointer:fine)').matches){
@@ -888,7 +894,7 @@ HOME = f'''
 <section class="hero">
   <div class="wrap">
     <span class="label">Conseil en performance Channel &amp; Customer · B2B Tech</span>
-    <h1 class="h1"><span>Accélérer la performance <em>de vos partenaires.</em></span><span>Révéler la valeur <em>de vos clients.</em></span></h1>
+    <h1 class="h1"><span>Accélérer la performance <em>de vos partenaires.</em></span><span>Révéler la valeur <em>de</em> <span class="swap" aria-hidden="true"><span class="w on">vos</span><span class="w">leurs</span>&#8203;</span><span class="sr">vos</span> <em>clients.</em></span></h1>
     <p class="lead">Xpansio accompagne les constructeurs, éditeurs, distributeurs et revendeurs IT sur deux leviers de croissance : leurs réseaux de partenaires et leur portefeuille clients.</p>
     <div class="ctas"><a class="btn btn-ch" href="experience-channel.html">Channel Performance {ARR}</a><a class="btn btn-cl" href="experience-client.html">Customer Performance {ARR}</a></div>
     <p class="hero-tools">Ou testez la démarche en 2 minutes : <a href="#auto-diagnostics">les auto-diagnostics</a></p>
