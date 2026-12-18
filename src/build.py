@@ -329,8 +329,12 @@ REAL = [
     rlabel="L’enseignement",
     result="Un programme partenaires ne se limite pas à classer les partenaires par niveaux pour mieux récompenser les plus gros. Son ambition est plus large : répondre aux enjeux métier, d’image, de compétences et de développement d’activité, tout en construisant un réseau harmonieux, où les partenaires se complètent et couvrent le marché. C’est quand chaque élément, des niveaux aux certifications, des communautés aux rencontres, sert cette ambition que le programme prend tout son sens pour les partenaires.",
     xp="Mission de conseil Xpansio auprès d’un constructeur. Le client n’est pas nommé, par confidentialité.",
+    # Photo publiée avec l'accord des trois personnes visibles (déc. 2026)
+    quote_photo=(f"assets/terrain-atelier-echanges.jpg?v={ver('assets/terrain-atelier-echanges.jpg')}", 1200, 703,
+                 "Trois participants échangent devant les étapes du parcours partenaire affichées au mur, en atelier.",
+                 "Atelier parcours partenaire : repérer les irritants et les moments réussis."),
     # Citation reçue du client (déc. 2026). Nom de l'entreprise non autorisé par le marketing : signature anonyme.
-    quote=("Notre Programme Partenaires ne répondait plus pleinement à nos objectifs. Avec Agnès, nous avons repensé notre stratégie de réseau pour en faire un véritable levier de croissance, aussi bien pour nos partenaires que pour nous. En mettant l’accent sur la rentabilité des services de nos partenaires, nous avons réussi, dans l’ensemble, à promouvoir une vision à plus long terme, fondée sur la fiabilité de nos équipements et la récurrence des revenus qu’ils génèrent.",
+    quote=("Notre Programme Partenaires ne répondait plus pleinement à nos objectifs. Avec Agnès, nous avons repensé notre stratégie de réseau pour en faire un véritable levier de croissance, aussi bien pour nos partenaires que pour nous. En mettant l’accent sur la rentabilité des services de nos partenaires, nous avons réussi à promouvoir une vision à plus long terme, fondée sur la fiabilité de nos équipements et la récurrence des revenus qu’ils génèrent.",
            "Directeur des ventes indirectes d’un constructeur international d’équipements et de solutions IT")),
   dict(slug="realisation-valeur-marque.html", cls="ch", kind="x",
     title="Comment redonner de la valeur à une marque lorsque les discussions se concentrent sur le prix ?",
@@ -471,7 +475,7 @@ HOME_CASES = [
 # Vignette de chaque réalisation : la photo et la question de sa carte en page d'accueil
 # (le programme partenaires n'a pas de carte d'accueil : extrait de son livrable et question tirée de son titre).
 CASE_VIS = {h: (PHOTOS[k], t) for (k, h, c, tag, t, a) in HOME_CASES}
-CASE_VIS[R0] = ("vignette-programme.jpg", "Vos partenaires savent-ils pourquoi travailler avec vous ?")
+CASE_VIS[R0] = ("terrain-atelier-echanges.jpg", "Vos partenaires savent-ils pourquoi travailler avec vous ?")
 CASE_VIS[R6] = (CASE_VIS[R6][0], "Vos clients sont-ils bien servis par vos partenaires ?")  # le titre de la carte reprend déjà la question de l'accueil
 
 def rvis(r):
@@ -624,8 +628,12 @@ def quote_block(r):
     """Citation du client, mise en avant en ouverture des résultats."""
     if "quote" not in r: return ""
     text, by = r["quote"]; c = r["cls"]
-    return (f'<figure class="cquote {c}"><span class="label {c}">La parole du client</span>'
-            f'<blockquote><p>« {text} »</p></blockquote><figcaption>{by}</figcaption></figure>')
+    q = (f'<figure class="cquote {c}"><span class="label {c}">La parole du client</span>'
+         f'<blockquote><p>« {text} »</p></blockquote><figcaption>{by}</figcaption></figure>')
+    if "quote_photo" not in r: return q
+    src, w, h, alt, cap = r["quote_photo"]   # petite vignette à côté de la citation
+    return (f'<div class="cquote-row"><figure class="cq-photo"><img src="{src}" width="{w}" height="{h}" alt="{alt}" loading="lazy" decoding="async">'
+            f'<figcaption>{cap}</figcaption></figure>{q}</div>')
 
 def real_page(r):
     c = r["cls"]; exp, href = EXP[c]; ico = I_NET if c == "ch" else I_USER
@@ -778,8 +786,8 @@ HOME = f'''
 
 # ---------- EXPERTISES ----------
 # Photos d'atelier interne : « terrain-atelier-equipe » est en haut de la page Channel (accords obtenus).
-# « terrain-atelier-echanges » (3 personnes) attend encore un accord : prévue en petite vignette à côté de
-# « La parole du client » sur la réalisation Programme partenaires (aperçu sur la branche locale apercu-atelier).
+# « terrain-atelier-echanges » (3 personnes, accords obtenus) : petite vignette à côté de « La parole du client »
+# sur la réalisation Programme partenaires, et pastille de cette carte.
 CHANNEL = f'''
 {tinted(page_hero([("index.html","Accueil"),(None,"Channel Performance")], "Faire de votre réseau un avantage concurrentiel durable.",
   ["Xpansio vous aide à développer la performance et l’engagement de vos partenaires, à partir d’une stratégie et d’une proposition de valeur adaptées.",
