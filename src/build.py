@@ -600,7 +600,7 @@ OFFRES_CL = offres("cl", "Chaque mission peut être menée seule. En général, 
   ("Parcours client",
    "Une analyse qualitative et détaillée : avec vos équipes puis un panel de clients, comprendre les irritants, leur poids et leur impact.",
    ["Ateliers avec vos équipes pour identifier le parcours et ses points de contact, puis évaluation par un panel de clients représentatifs : quels irritants, quel poids pour vos clients, quel impact.",
-    "Souvent après l’enquête de satisfaction, lorsque ses résultats révèlent des problèmes : ils servent alors de point de départ.",
+    "Souvent réalisé après une enquête de satisfaction : les problèmes qu’elle a révélés servent alors de point de départ.",
     "<b>En option, coordination des chantiers d’amélioration</b> : pilotage, avec vos équipes, des chantiers issus du parcours (priorités, plans d’action, suivi et communication des progrès aux clients). Plan de chantiers, tableau de suivi et points d’étape ; durée selon le nombre de chantiers."],
    "Cartographie du parcours avec irritants et moments réussis, poids et impact des irritants, préconisations et chantiers d’amélioration, document d’analyse complet.", "4 à 6 semaines"),
   ("Segmentation du portefeuille clients",
@@ -838,7 +838,7 @@ CLIENT = f'''
 {OFFRES_CL}
 <section class="band" id="cci">
   <div class="wrap">
-    {head("Analyse du portefeuille", "Customer Capital Index (CCI)", "Un modèle d’analyse qui croise plusieurs dimensions de la relation client, pour éclairer les priorités et les plans d’action.", cls="cl")}
+    {head("Analyse du portefeuille", "Customer Capital Index (CCI)", "Un modèle qui croise cinq dimensions de la relation client pour savoir quels clients protéger et lesquels développer. Le risque se lit en regard des autres dimensions : il devient décisif chez vos clients les plus importants, à fort potentiel ou les plus influents.", cls="cl")}
     <div class="dims n5"><div class="dim">Contribution économique</div><div class="dim">Potentiel de développement</div><div class="dim">Risque</div><div class="dim">Fidélité</div><div class="dim">Influence</div></div>
     <p class="note">La satisfaction est prise en compte dans le risque et la fidélité. Critères définis avec vous, selon vos enjeux, vos données et votre modèle économique.</p>
     <div class="ask cl">
