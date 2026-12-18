@@ -412,7 +412,7 @@ REAL = [
           "Identification des conditions nécessaires à la mise en œuvre"],
     result="La démarche et la segmentation ont été conçues. Les clients les plus importants ont été identifiés dans les outils pour une prise en charge dédiée.",
     xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international d’équipements et de solutions IT, avant la création d’Xpansio."),
-  dict(slug="realisation-au-dela-du-nps.html", cls="cl", kind="a", boucle=True,
+  dict(slug="realisation-au-dela-du-nps.html", cls="cl", kind="a", boucle=True, rlabel="L’enseignement",
     title="Et si mesurer le NPS ne suffisait plus à fidéliser les clients ?",
     ctx="Des mesures de satisfaction existent, mais elles n’expliquent pas l’insatisfaction et ne déclenchent pas d’améliorations.",
     ans="Passer de la mesure à une démarche structurée d’amélioration de l’expérience client.",
@@ -459,9 +459,9 @@ HOME_CASES = [
      "Définissez une proposition de valeur réseau différenciante et traduisez-la en un programme partenaires cohérent."),
     ("analyse", R6, "ch", "Channel Performance", "La qualité de service de vos partenaires est-elle à la hauteur de votre marque ?",
      "Mesurez la qualité de service de votre réseau, aidez chaque partenaire à progresser et valorisez les meilleurs."),
-    ("carnet", R3, "cl", "Customer Performance", "Vos clients sont-ils vraiment satisfaits ?",
+    ("carnet", R3, "cl", "Customer Performance", "Savez-vous si vos clients sont satisfaits, ou pourquoi ils sont mécontents ?",
      "Écoutez vos clients, impliquez-les dans l’amélioration de leur parcours et transformez leurs irritants en actions concrètes."),
-    ("dossier", R2, "cl", "Customer Performance", "Connaissez-vous vraiment la valeur de vos clients ?",
+    ("dossier", R2, "cl", "Customer Performance", "Connaissez-vous réellement la valeur de vos clients ?",
      "Identifiez les risques, les potentiels et les priorités pour fidéliser et développer durablement votre capital client."),
     ("casque", R4, "cl", "Customer Performance", "Vos clients achètent-ils tout ce qu’ils pourraient vous acheter ?",
      "Dépassez une relation centrée sur les équipements pour mieux connaître les besoins et développer la valeur de vos comptes."),
@@ -495,7 +495,7 @@ KINDS_NOTE = ('<p class="note"><b>Mission Xpansio</b> : intervention de conseil 
 
 # Encadré « auto-diagnostic » (accueil, page Réalisations, bas de chaque réalisation)
 TOOLS = {
-  "ch": ("Auto-diagnostic partenaire", "Ce partenaire est-il vraiment un partenaire performant pour votre réseau ?",
+  "ch": ("Auto-diagnostic partenaire", "Ce partenaire est performant aujourd’hui, mais fera-t-il votre croissance demain ?",
          "10 questions, 2 minutes : un score, vos signaux d’alerte et 3 pistes d’action.", "auto-diagnostic-channel.html"),
   "cl": ("Auto-diagnostic client", "Êtes-vous certain que vos clients vont renouveler ?",
          "10 questions, 2 minutes : un score de solidité, vos signaux d’alerte et 3 pistes d’action.", "auto-diagnostic.html"),
@@ -815,7 +815,7 @@ CHANNEL = f'''
   <div class="wrap">
     {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Ces missions ont été conduites pour un constructeur dont le réseau compte plus d’une centaine de partenaires.", cls="ch")}
     {rgrid([R[R0], R[R5], R[R1], R[R6]], short=True)}
-    <p class="autodiag-line">Ce partenaire est-il vraiment un partenaire performant pour votre réseau ? <a class="link ch" href="auto-diagnostic-channel.html">Faire l’auto-diagnostic {ARR}</a></p>
+    <p class="autodiag-line">Ce partenaire est performant aujourd’hui, mais fera-t-il votre croissance demain ? <a class="link ch" href="auto-diagnostic-channel.html">Faire l’auto-diagnostic {ARR}</a></p>
   </div>
 </section>
 {cta()}
@@ -1000,8 +1000,8 @@ AUTODIAG_CH = (AUTODIAG
   .replace(page_hero([("index.html","Accueil"),("experience-client.html","Customer Performance"),(None,"Auto-diagnostic")], "Êtes-vous certain que ce client va renouveler ?",
   "Un client satisfait en apparence n’est pas forcément un client qui renouvelle. Cet auto-diagnostic vous aide à repérer les signaux faibles avant l’échéance du contrat.",
   f'<span class="pill cl"><span class="ico cl">{I_USER}</span>Auto-diagnostic · Customer Performance</span>').replace('class="page-hero"', 'class="page-hero compact"', 1),
-   page_hero([("index.html","Accueil"),("experience-channel.html","Channel Performance"),(None,"Auto-diagnostic")], "Ce partenaire est-il vraiment un partenaire performant pour votre réseau ?",
-  "Un partenaire qui vend aujourd’hui n’est pas forcément celui qui fera votre croissance demain. Cet auto-diagnostic évalue ses résultats, ses compétences, sa qualité de service, son engagement et sa capacité à faire évoluer son modèle.",
+   page_hero([("index.html","Accueil"),("experience-channel.html","Channel Performance"),(None,"Auto-diagnostic")], "Ce partenaire est performant aujourd’hui, mais fera-t-il votre croissance demain ?",
+  "Cet auto-diagnostic évalue ses résultats, ses compétences, sa qualité de service, son engagement et sa capacité à faire évoluer son modèle.",
   f'<span class="pill ch"><span class="ico ch">{I_NET}</span>Auto-diagnostic · Channel Performance</span>').replace('class="page-hero"', 'class="page-hero compact"', 1))
   .replace("Pensez à <b>un client important</b> de votre portefeuille.", "Pensez à <b>un partenaire</b> de votre réseau.")
   .replace("Répondez à <b>10 questions</b> (2 minutes)", "Répondez à <b>10 questions</b> (2 minutes)")
@@ -1023,9 +1023,9 @@ assert AUTODIAG_CH.count("Channel Performance") >= 2 and "10 questions" in AUTOD
 FAQ_PROG = [
   # Textes validés par Agnès
   ('Quand faut-il faire évoluer un programme partenaires ?',
-   'Quand le programme n’a pas changé depuis plusieurs années alors que vos offres et votre marché ont évolué ; quand les niveaux reposent surtout sur le chiffre d’affaires et les remises ; quand une partie du réseau est référencée mais peu active ; ou quand vous lancez de nouvelles offres (services, cloud, solutions logicielles) que les partenaires doivent savoir vendre. Et surtout, lorsque vous vous apercevez que les différents leviers du programme sont sans effet sur votre stratégie ou vos objectifs. Car ce sont bien vos objectifs qui doivent être sous-jacents derrière les règles du programme. Un programme qui ne sert plus vos objectifs est un programme devenu caduc.'),
+   'Quand le programme n’a pas changé depuis plusieurs années alors que vos offres et votre marché ont évolué ; quand les niveaux reposent surtout sur le chiffre d’affaires et les remises ; quand une partie du réseau est référencée mais peu active ; ou quand vous lancez de nouvelles offres (services, cloud, solutions logicielles) que les partenaires doivent savoir vendre. Et surtout, quand les leviers du programme n’ont plus d’effet sur vos objectifs : ce sont eux qui doivent dicter les règles du programme. Un programme qui ne les sert plus est devenu caduc.'),
   ('Combien de temps dure une refonte de programme partenaires ?',
-   'Environ 6 mois selon la taille du réseau, de l’écoute des partenaires au programme complet. Le parcours partenaires (3 à 4 semaines) et l’audit de performance du réseau (4 semaines) peuvent être menés seuls, en première étape. Mais en réalité, c’est très variable et totalement dépendant de votre réalité. Si votre stratégie de distribution différenciatrice est claire, si les objectifs du programme sont déjà établis, le temps nécessaire à la refonte sera plus faible. En revanche, s’il faut travailler en amont une stratégie de différenciation et des objectifs liés, alors ce travail, basé sur des ateliers avec la direction des ventes, voire le Comex, prendra un temps indispensable et nécessaire avant toute refonte.'),
+   'Environ 6 mois selon la taille du réseau, de l’écoute des partenaires au programme complet. La durée dépend surtout de votre point de départ : si votre stratégie de distribution et les objectifs du programme sont clairs, la refonte va plus vite ; s’il faut d’abord les définir, en ateliers avec la direction des ventes, voire le comité de direction, cette étape vient en premier. Le parcours partenaires (3 à 4 semaines) et l’audit de performance du réseau (4 semaines) peuvent aussi être menés seuls, en première étape.'),
   ('Faut-il repartir de zéro ?',
    'Non. Selon la situation, on adapte le programme existant ou l’on construit une nouvelle proposition de valeur et un nouveau programme : niveaux, devoirs et bénéfices, accréditations et certifications.'),
   ('Cabinet de conseil, agence channel marketing ou grand cabinet : que choisir ?',
@@ -1108,7 +1108,7 @@ PAGES = [
     ("realisations.html", "realisations", "Réalisations · Xpansio", "Des situations réelles en Channel et Customer Performance : contexte, démarche, réalisations et enseignements.", REALISATIONS_PAGE),
 ] + [(r["slug"], "realisations", r["title"] + " · Xpansio", r["ctx"], real_page(r)) for r in REAL] + [
     ("auto-diagnostic.html", "autodiag", "Auto-diagnostic : êtes-vous certain que ce client va renouveler ? · Xpansio", "10 questions, 2 minutes : évaluez la solidité de la relation avec l’un de vos clients clés et repérez les signaux de risque avant l’échéance du contrat.", AUTODIAG),
-    ("auto-diagnostic-channel.html", "autodiag-ch", "Auto-diagnostic : ce partenaire est-il vraiment un partenaire performant pour votre réseau ? · Xpansio", "10 questions, 2 minutes : évaluez la performance de l’un de vos partenaires (résultats, compétences, qualité de service, engagement, transformation) et repérez les signaux d’alerte.", AUTODIAG_CH),
+    ("auto-diagnostic-channel.html", "autodiag-ch", "Auto-diagnostic partenaire : performant aujourd’hui, fera-t-il votre croissance demain ? · Xpansio", "10 questions, 2 minutes : évaluez la performance de l’un de vos partenaires (résultats, compétences, qualité de service, engagement, transformation) et repérez les signaux d’alerte.", AUTODIAG_CH),
     ("contact.html", "contact", "Contact · Xpansio", "Contacter Xpansio pour un premier échange.", CONTACT),
     ("mentions-legales.html", "legal", "Mentions légales · Xpansio", "Mentions légales du site Xpansio.", LEGAL),
 ]
@@ -1117,19 +1117,25 @@ _TYPO_SPLIT = re.compile(r'(<[^>]+>)')
 def typo(html):
     """Typographie française : espace insécable avant ? ! : ; » et après «, dans le texte visible seulement
     (jamais dans les balises, les scripts ni les styles). Un signe ne se retrouve ainsi jamais seul en début de ligne."""
-    out, skip = [], False
+    out, skip, plain = [], False, False
     for part in _TYPO_SPLIT.split(html):
         if part.startswith('<'):
             m = re.match(r'<\s*(/?)([a-zA-Z]+)', part)
             if m and m.group(2).lower() in ('script', 'style'):
                 skip = not m.group(1)
+            if m and m.group(2).lower() in ('title', 'option', 'textarea'):
+                plain = not m.group(1)
             out.append(part)
         elif skip or not part:
             out.append(part)
         else:
             part = re.sub(r' ([?!:;»])', '\u00a0\\1', part)
-            out.append(part.replace('« ', '«\u00a0'))
+            part = part.replace('« ', '«\u00a0')
+            if not plain:  # « fera-t-il », « achètent-ils »… ne se coupent jamais au trait d'union
+                part = _INVERSION.sub(r'<span class="nw">\1</span>', part)
+            out.append(part)
     return ''.join(out)
+_INVERSION = re.compile(r'(?<![\w-])(\w+(?:-t)?-(?:il|ils|elle|elles|on|vous|nous|ce))(?![\w-])')
 
 _JS_STR = re.compile(r'"(?:[^"\\\n]|\\.)*"|\'(?:[^\'\\\n]|\\.)*\'')
 def typo_js(js):
