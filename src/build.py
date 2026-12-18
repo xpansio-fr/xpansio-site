@@ -408,20 +408,25 @@ REAL = [
     xp="Mission de conseil Xpansio auprès d’un constructeur. Le client n’est pas nommé, par confidentialité.",
     og_image=("assets/og-audit-qualite-services.jpg", 1200, 645)),
   dict(slug="realisation-crise-clients-prioritaires.html", cls="cl", kind="a",
-    title="Comment préserver la satisfaction client lorsque la crise impose des arbitrages ?",
-    ctx="Une crise d’approvisionnement majeure : l’entreprise ne peut plus répondre normalement à toutes les demandes.",
-    ans="Mieux connaître le portefeuille pour identifier les clients prioritaires et orienter la fidélisation.",
-    defi="Une crise majeure d’approvisionnement dégrade la qualité de service et la satisfaction des clients. Comment préserver les relations stratégiques lorsque les ressources sont contraintes et qu’il faut arbitrer ?",
-    reponse="Améliorer la connaissance du portefeuille clients pour identifier les situations prioritaires, en combinant plusieurs dimensions de la valeur client au-delà du seul chiffre d’affaires. Prioriser ne signifie pas abandonner : engagements contractuels, équité et besoins critiques restent pris en compte.",
-    done=["Analyse du portefeuille clients",
-          "Définition de critères de valeur stratégique adaptés au contexte : économiques, relationnels, fidélité",
-          "Conception d’une segmentation des clients prioritaires",
-          "Proposition de modalités d’accompagnement différenciées",
-          "Identification des conditions nécessaires à la mise en œuvre"],
+    title="Quand les ressources manquent, comment les concentrer sur les clients qui créent le plus de valeur ?",
+    ctx="Période Covid : ruptures de pièces, retards de livraison, organisation sous tension. L’entreprise ne parvient plus à répondre à toutes les demandes de ses clients.",
+    ans="Mieux connaître le portefeuille pour identifier les clients VIP et adapter l’accompagnement de chacun.",
+    defi="En période Covid, comme dans tout le secteur, les ruptures de pièces et les retards de livraison s’ajoutent à une organisation interne sous tension. Les équipes ne parviennent plus à répondre à toutes les demandes : l’insatisfaction monte, la rentabilité baisse, les équipes se démotivent. Comment préserver les relations stratégiques lorsque les ressources sont contraintes et qu’il faut arbitrer ?",
+    reponse="Améliorer la connaissance du portefeuille clients pour définir les actions prioritaires selon la criticité de chaque client, mesurée sur sa valeur réelle et pas seulement sur son chiffre d’affaires : rentabilité, potentiel, fidélité, influence, risque. Prioriser ne signifie pas abandonner : engagements contractuels, équité et besoins critiques restent pris en compte.",
+    done=["Analyse de la base clients et de la rentabilité de chaque client, avec le contrôle de gestion",
+          "Enrichissement par des critères de potentiel, de fidélité et d’influence",
+          "Segmentation du portefeuille et identification des clients VIP",
+          "Règles d’accompagnement propres à chaque segment",
+          "Plan d’actions pour les clients non rentables"],
+    segments=True,
     prio_matrix=True,
     award=("Coup de cœur du jury, CX\u00a0Awards\u00a02023",
-           "Décerné au constructeur pour sa gestion de la crise et la préservation de ses clients. Candidature portée par Agnès Chabrier."),
-    result="Validée par la direction, la segmentation a ensuite été intégrée aux outils : les clients prioritaires y sont identifiés pour une prise en charge dédiée. L’enseignement : en période de crise, on ne peut prioriser que si l’on sait déjà ce que vaut chaque client.",
+           "Dans la même période, le constructeur a traversé une crise d’approvisionnement sévère. Sa gestion de la crise et la préservation de ses clients ont été distinguées. Candidature portée par Agnès Chabrier."),
+    res_kpi=("80", "clients VIP identifiés par région",
+             "Validée par la direction, la segmentation a ensuite été intégrée aux outils : les clients VIP y sont identifiés pour des plans d’action spécifiques."),
+    res_html="",
+    rlabel="L’enseignement",
+    result="Tous les clients doivent bénéficier d’une bonne expérience. Tous ne justifient pas le même niveau d’investissement.",
     xp="Expérience professionnelle antérieure de la fondatrice, chez un constructeur international d’équipements et de solutions IT, avant la création d’Xpansio."),
   dict(slug="realisation-au-dela-du-nps.html", cls="cl", kind="a", boucle=True, rlabel="L’enseignement",
     title="Et si mesurer le NPS ne suffisait plus à fidéliser les clients ?",
@@ -677,12 +682,18 @@ def side_figure(r, block):
 
 I_TROPHY = '''<svg viewBox="0 0 24 24" fill="none" aria-hidden="true" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 4h8v5a4 4 0 0 1-8 0V4Z"/><path d="M8 6H5.5a1 1 0 0 0-1 1.1A3.5 3.5 0 0 0 8 10.5"/><path d="M16 6h2.5a1 1 0 0 1 1 1.1A3.5 3.5 0 0 1 16 10.5"/><path d="M12 13v4"/><path d="M8.5 20h7"/><path d="M9.5 17h5v3h-5z"/></svg>'''
 
-def prio_matrix(c):
-    """Crise : qui protéger en premier ? Équilibre entre l'impact de la crise chez le client et son importance pour vous."""
-    return (f'''<div class="prio-row">
-  <div class="prio-txt"><span class="label {c}">Qui protéger en premier ?</span>
-    <p class="prio-lead">Un équilibre entre le besoin du client et son importance pour vous.</p>
-    <p>Plus la crise touche un client, plus l’action va vers l’accompagnement et le support. Plus le client compte pour vous, par son poids, son potentiel ou son influence, plus l’action doit être forte.</p></div>
+def prio_matrix(r):
+    """Encart « Pour aller plus loin » : en cas de crise sévère, qui protéger en premier ? Matrice + distinction CX Awards."""
+    c = r["cls"]
+    aw = ""
+    if "award" in r:
+        t, txt = r["award"]
+        aw = f'<div class="aw-line {c}"><span class="award-ico">{I_TROPHY}</span><div><b>{t}</b><span>{txt}</span></div></div>'
+    return (f'''<div class="prio-row crisis {c}">
+  <div class="prio-txt"><span class="label {c}">Pour aller plus loin</span>
+    <p class="prio-lead">En cas de crise sévère, qui protéger en premier ?</p>
+    <p>Quand on ne peut plus servir tout le monde, c’est un équilibre entre le besoin du client et son importance pour vous. Plus la crise touche un client, plus l’action va vers l’accompagnement et le support. Plus le client compte pour vous, plus l’action doit être forte.</p></div>
+  {aw}
   <div class="prio" role="img" aria-label="Matrice : impact de la crise chez le client en vertical, importance du client pour vous en horizontal. Fort impact et client majeur : accompagnement renforcé. Fort impact, client moins stratégique : support. Faible impact, client majeur : attention. Faible impact, client moins stratégique : information.">
     <div class="prio-y"><span>Impact chez le client</span></div>
     <span class="prio-e ye1">fort</span><span class="prio-e ye2">faible</span>
@@ -694,6 +705,18 @@ def prio_matrix(c):
     <div class="prio-leg"><span>Intensité de l’action</span><i></i></div>
   </div>
 </div>''')
+
+def segments(c):
+    """Segmentation : règles d'accompagnement par segment (d'après la gouvernance du Customer Capital Index)."""
+    segs = [("VIP+", "Rentables, à fort potentiel", "Protéger et développer", "Customer Success", "s1"),
+            ("VIP", "Rentables, sans potentiel de développement", "Sécuriser", "Service +", "s2"),
+            ("Low Touch+", "Non rentables, à fort potentiel", "Retour à la rentabilité", "Activer", "s3"),
+            ("Low Touch", "Non rentables, sans potentiel", "Rationaliser", "", "s4")]
+    tiles = "".join(f'<div class="seg {k}"><span class="seg-n">{n}</span><span class="seg-c">{crit}</span><b>{act}</b>'
+                    + (f'<span class="seg-a">{sub}</span>' if sub else "") + '</div>' for n, crit, act, sub, k in segs)
+    return (f'<div class="segs-wrap"><span class="label {c}">Une règle d’accompagnement par segment</span>'
+            f'<div class="segs">{tiles}</div>'
+            '<p class="segs-note"><b>Client influent</b>, quel que soit son segment : ambassadeur. <b>Risque</b> : surveillé en priorité chez les VIP.</p></div>')
 
 def award_block(r):
     """Encart « Distinction » (texte seul, sans logo ni photo)."""
@@ -734,8 +757,8 @@ def real_page(r):
                 f'<div class="case-col {c}"><span class="label {c}">La réponse apportée</span><p>{r["reponse"]}</p></div>'
                 f'<div class="case-col {c}"><span class="label {c}">Ce qui a été réalisé</span><ul>{done}</ul></div>')
     extra = ""
-    if r.get("prio_matrix"): extra += prio_matrix(c)
     if r.get("cs_visuals"): extra += cs_visuals(c)
+    if r.get("segments"): extra += segments(c)
     if r.get("deliv_in_cols"):
         src, w, h, alt, cap = r["figure"]; full = src.split("?")[0]
         cols += (f'<div class="case-deliv {c}"><span class="label {c}">Les livrables</span><div class="case-deliv-in">'
@@ -776,7 +799,7 @@ def real_page(r):
     {res}
     {(lambda b: b if r.get("deliv_in_cols") else side_figure(r, b))(f'''<div class="xp {c}"><span class="label {c}">{r.get("rlabel", "Résultats et enseignements")}</span><p>{r["result"]}</p>
       <p class="from"><b>L’expérience mobilisée :</b> {r["xp"]}</p></div>''')}
-    {award_block(r)}
+    {prio_matrix(r) if r.get("prio_matrix") else award_block(r)}
     <div class="below"><a class="link {c}" href="{href}">Voir l’expertise {exp} {ARR}</a></div>
     {PARENT_LINE if r["slug"] in PARENT_CH else ""}
     {tool_box(c, "Et chez vous ? · ")}
@@ -962,7 +985,7 @@ CLIENT = f'''
 <section class="band alt">
   <div class="wrap">
     {head("Réalisations associées", "Ce que cela donne sur le terrain.", "Conduites chez un constructeur, au contact de son réseau de revendeurs, ces démarches s’adaptent à la taille d’un revendeur, d’un intégrateur ou d’une ESN.", cls="cl")}
-    {rgrid([R[R2], R[R3], R[R4]], short=True)}
+    {rgrid([R[R3], R[R2], R[R4]], short=True)}
   </div>
 </section>
 {cta()}
