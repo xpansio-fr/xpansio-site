@@ -49,13 +49,10 @@ def header(cur):
       <div class="drop-col"><span class="label">Pages</span><div class="drop-pages">{pages}</div></div>
       <div class="drop-col"><span class="label">Expertises</span>
         <div class="drop-exp">
-          <a class="ch" href="experience-channel.html"><span class="ico ch">{I_NET}</span><strong>Channel Performance</strong><span class="d">Parcours partenaires, programmes partenaires, stratégie de réseau, gestion de clubs de partenaires.</span></a>
-          <a class="cl" href="experience-client.html"><span class="ico cl">{I_USER}</span><strong>Customer Performance</strong><span class="d">Parcours client, satisfaction, segmentation, rétention.</span></a>
-        </div>
-        <span class="label">Auto-diagnostics · 2 minutes</span>
-        <div class="drop-tools">
-          <a class="ch" href="auto-diagnostic-channel.html">Auto-diagnostic partenaire{ARR}</a>
-          <a class="cl" href="auto-diagnostic.html">Auto-diagnostic client{ARR}</a>
+          <div class="ch"><a class="t" href="experience-channel.html"><strong>Channel Performance</strong><span class="d">Parcours partenaires, programmes partenaires, stratégie de réseau, gestion de clubs de partenaires.</span></a>
+            <a class="tool" href="auto-diagnostic-channel.html">Auto-diagnostic partenaire{ARR}</a></div>
+          <div class="cl"><a class="t" href="experience-client.html"><strong>Customer Performance</strong><span class="d">Parcours client, satisfaction, segmentation, rétention.</span></a>
+            <a class="tool" href="auto-diagnostic.html">Auto-diagnostic client{ARR}</a></div>
         </div>
       </div>
     </div>
@@ -736,7 +733,7 @@ HOME = f'''
 <section class="proof-band" id="fondatrice" aria-label="La fondatrice">
   <div class="wrap proof">
     <div class="proof-who">
-      <span class="proof-face"><img src="assets/agnes.jpg?v={ver("assets/agnes.jpg")}" alt="Agnès Chabrier" width="800" height="800" loading="lazy" decoding="async"></span>
+      <span class="proof-face"><img src="assets/terrain-scene.jpg?v={ver("assets/terrain-scene.jpg")}" alt="Agnès Chabrier sur scène" width="505" height="644" loading="lazy" decoding="async"></span>
       <div>
         <p class="proof-name">Agnès Chabrier</p>
         <p class="proof-role">Fondatrice d’Xpansio. Marketing, stratégie channel, programmes partenaires et expérience client, côté constructeur comme côté réseau.</p>
@@ -890,6 +887,7 @@ CONTACT = f'''
 {page_hero([("index.html","Accueil"),(None,"Contact")], CTA_T, [CTA_P, CTA_NOTE + " Réponse sous 48 heures ouvrées."])}
 <section class="band alt">
   <div class="wrap">
+    <div class="who-talk"><img src="assets/agnes.jpg?v={ver("assets/agnes.jpg")}" alt="Agnès Chabrier" width="800" height="800" loading="lazy" decoding="async"><p>Vous échangez directement avec <b>Agnès Chabrier</b>, fondatrice d’Xpansio, qui conduit elle-même chaque mission.</p></div>
     <dl class="coords" style="grid-template-columns:repeat(auto-fit,minmax(220px,1fr));max-width:560px">
       <div><dt>Téléphone</dt><dd><a class="btn btn-primary btn-sm on-touch" href="tel:+33689894119" aria-label="Appeler Xpansio">Appeler</a><a class="btn btn-primary btn-sm on-desk" href="#f-tel" id="rappel">Être rappelé</a></dd></div>
       <div><dt>LinkedIn</dt><dd><a class="btn btn-ghost btn-sm" href="https://www.linkedin.com/in/agnes-chabrier-7186971/" target="_blank" rel="noopener">Voir le profil</a></dd></div>

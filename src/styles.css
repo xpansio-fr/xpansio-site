@@ -93,16 +93,12 @@ ul,dl{margin:0;padding:0;list-style:none}
 .drop .wrap{padding-block:36px 40px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px 48px}
 @media (max-width:760px){.drop .wrap{grid-template-columns:1fr;padding-block:20px 28px}}
 .drop-col{display:grid;gap:14px;align-content:start}
-.drop-pages a{display:flex;justify-content:space-between;align-items:center;padding:14px 2px;border-bottom:1px solid var(--line);text-decoration:none;font-size:1.2rem;font-weight:500;letter-spacing:-.01em;line-height:1.3}
+.drop-pages a{display:flex;justify-content:space-between;align-items:center;padding:10px 2px;text-decoration:none;font-size:1.2rem;font-weight:500;letter-spacing:-.01em;line-height:1.3}
 .drop-pages a svg{width:18px;height:18px;opacity:.3;transition:transform .2s,opacity .2s}
 .drop-pages a:hover svg{opacity:1;transform:translateX(4px)}
 .drop-pages a[aria-current="page"]{color:var(--channel)}
 .drop-exp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media (max-width:520px){.drop-exp{grid-template-columns:1fr}}
-.drop-exp a{display:grid;gap:10px;align-content:start;padding:22px;border-radius:var(--radius);text-decoration:none;transition:transform .2s}
-.drop-exp a:hover{transform:translateY(-2px)}
-.drop-exp a.ch{background:var(--channel-soft)}
-.drop-exp a.cl{background:var(--client-soft)}
 .drop-exp .ico{width:40px;height:40px;border-radius:12px}
 .drop-exp .ico svg{width:18px;height:18px}
 .drop-exp strong{font-size:1.02rem;font-weight:600;line-height:1.3}
@@ -939,26 +935,26 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .tools-duo .ask{background:none!important;border-radius:0;border-top:3px solid var(--channel);padding:28px 0 0;text-align:left;justify-items:start}
 .tools-duo .ask.cl{border-top-color:var(--client)}
 @media (max-width:860px){.tools-duo{gap:44px}}
-/* Menu : expertises en colonnes à filet, auto-diagnostics en lignes comme la liste « Pages » */
-.drop-exp{gap:0 28px}
-.drop-exp a{background:none!important;border-radius:0;border-top:2px solid var(--channel);padding:16px 0 4px;gap:8px}
-.drop-exp a.cl{border-top-color:var(--client)}
-.drop-exp a:hover{transform:none}
-.drop-exp .ico{display:none}
-.drop-exp a.ch:hover strong{color:var(--channel-text)}
-.drop-exp a.cl:hover strong{color:var(--client-text)}
-.drop-tools{gap:0 28px}
-.drop-tools a{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:12px 2px}
-.drop-tools a.ch:hover,.drop-tools a.cl:hover{background:none;border-color:var(--line)}
-.drop-tools a svg{transition:transform .2s}
-.drop-tools a:hover svg{transform:translateX(4px)}
-@media (max-width:520px){.drop-exp{gap:18px}}
+/* Menu : deux colonnes à filet de couleur, chacune avec son auto-diagnostic ; pas d'autres traits */
+.drop-exp{gap:0 32px}
+.drop-exp>div{border-top:2px solid var(--channel);padding-top:18px;display:grid;gap:14px;grid-template-rows:1fr auto}
+.drop-exp>div.cl{border-top-color:var(--client)}
+.drop-exp a.t{display:grid;gap:8px;align-content:start;text-decoration:none}
+.drop-exp a.t strong{transition:color .2s}
+.drop-exp .ch a.t:hover strong{color:var(--channel-text)}
+.drop-exp .cl a.t:hover strong{color:var(--client-text)}
+.drop-exp a.tool{justify-self:start;white-space:nowrap;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.88rem;text-decoration:none}
+.drop-exp .ch a.tool{color:var(--channel-text)}
+.drop-exp .cl a.tool{color:var(--client-text)}
+.drop-exp a.tool svg{width:16px;height:16px;transition:transform .2s}
+.drop-exp a.tool:hover svg{transform:translateX(4px)}
+@media (max-width:520px){.drop-exp{gap:24px}}
 /* ===== Accueil : bandeau de réassurance (qui intervient, preuves) ===== */
 .proof-band{background:#fff}
 .proof{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,5vw,72px);align-items:start;padding-block:clamp(40px,5vw,64px)}
-.proof-who{display:grid;grid-template-columns:120px minmax(0,1fr);gap:24px;align-items:start;text-align:left}
-.proof-face{display:block;width:120px;height:120px;overflow:hidden}
-.proof-face img{width:100%;height:100%;object-fit:cover}
+.proof-who{display:grid;grid-template-columns:180px minmax(0,1fr);gap:24px;align-items:start;text-align:left}
+.proof-face{display:block;width:180px;aspect-ratio:4/5;overflow:hidden}
+.proof-face img{width:100%;height:100%;object-fit:cover;object-position:50% 30%}
 .proof-name{font-weight:600;font-size:1.15rem;letter-spacing:-.01em}
 .proof-role{color:var(--muted);font-size:.92rem;line-height:1.6;margin-top:4px}
 .proof-quote{margin:28px 0 0}
@@ -976,5 +972,17 @@ footer .identity{max-width:620px;font-size:.78rem;line-height:1.7;color:var(--on
 .proof-stats .st.cl b{color:var(--client)}
 .proof-stats span{font-size:.84rem;line-height:1.5;color:var(--ink-2)}
 @media (max-width:960px){.proof{grid-template-columns:1fr}}
-@media (max-width:520px){.proof-who{grid-template-columns:84px minmax(0,1fr);gap:16px}.proof-face{width:84px;height:84px}.proof-stats{grid-template-columns:1fr;gap:18px;text-align:left}.proof-stats .st{justify-items:start}}
+@media (max-width:520px){.proof-who{grid-template-columns:110px minmax(0,1fr);gap:16px}.proof-face{width:110px}.proof-stats{grid-template-columns:1fr;gap:18px;text-align:left}.proof-stats .st{justify-items:start}}
+/* Menu : pas de flèches sur la liste des pages */
+.drop-pages a svg{display:none}
+/* Menu : colonne « Pages » plus étroite ; au survol le mot glisse et se souligne ; la page en cours reste soulignée */
+@media (min-width:761px){.drop .wrap{grid-template-columns:minmax(0,.7fr) minmax(0,1.6fr)}}
+.drop-pages{display:grid;justify-items:start;gap:2px}
+.drop-pages a{display:inline-block;padding:8px 0 10px;background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:transform .25s cubic-bezier(.2,.7,.2,1),background-size .25s cubic-bezier(.2,.7,.2,1),color .2s}
+.drop-pages a:hover{transform:translateX(6px);background-size:100% 2px}
+.drop-pages a[aria-current="page"]{background-size:100% 2px}
+/* Contact : qui vous répond */
+.who-talk{display:flex;align-items:center;gap:18px;max-width:560px;margin:0 auto 32px;text-align:left}
+.who-talk img{width:72px;height:72px;object-fit:cover;flex:none}
+.who-talk p{font-size:.95rem;line-height:1.6;color:var(--ink-2)}
 
