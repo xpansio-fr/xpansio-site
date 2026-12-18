@@ -312,7 +312,7 @@ REAL = [
           "Nouveaux niveaux et critères de progression au-delà du chiffre d’affaires : services, plan de développement, certifications, engagements RSE"],
     cols_stack=True,
     briques=["Une <b>proposition de valeur réseau</b>, socle de tout le programme. <a class=\"link ch\" href=\"realisation-valeur-marque.html\">Voir la réalisation</a>",
-             "Un <b>nom et une vidéo</b> qui expriment le sens du programme : se rencontrer, s’engager et progresser ensemble.",
+             "Un <b>nom et une vidéo</b> qui portent la vision du réseau. Le nom évoque la co-construction, la rencontre et un engagement réciproque et durable ; la vidéo explique la stratégie, pour que partenaires et équipes s’y reconnaissent.",
              "Une <b>certification qualité de service</b> qui valorise les meilleurs partenaires. <a class=\"link ch\" href=\"realisation-certification-qualite-service.html\">Voir la réalisation</a>",
              "Un <b>score RSE des partenaires</b>, construit avec la responsable RSE : charte, brochure, et visite d’usine pour montrer l’exigence de qualité des produits du constructeur.",
              "Des <b>clubs de dirigeants et des communautés</b> pour dialoguer avec la direction et entre partenaires. <a class=\"link ch\" href=\"realisation-clubs-partenaires.html\">Voir la réalisation</a>",
