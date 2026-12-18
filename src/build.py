@@ -1118,7 +1118,7 @@ _TYPO_SPLIT = re.compile(r'(<[^>]+>)')
 def typo(html):
     """Typographie française : espace insécable avant ? ! : ; » et après «, dans le texte visible seulement
     (jamais dans les balises, les scripts ni les styles). Un signe ne se retrouve ainsi jamais seul en début de ligne."""
-    out, skip, plain = [], False, False
+    out, skip, plain, svg = [], False, False, 0
     for part in _TYPO_SPLIT.split(html):
         if part.startswith('<'):
             m = re.match(r'<\s*(/?)([a-zA-Z]+)', part)
@@ -1126,13 +1126,15 @@ def typo(html):
                 skip = not m.group(1)
             if m and m.group(2).lower() in ('title', 'option', 'textarea'):
                 plain = not m.group(1)
+            if m and m.group(2).lower() == 'svg' and not part.rstrip().endswith('/>'):
+                svg += -1 if m.group(1) else 1   # jamais de balise HTML dans un dessin SVG
             out.append(part)
         elif skip or not part:
             out.append(part)
         else:
             part = re.sub(r' ([?!:;»])', '\u00a0\\1', part)
             part = part.replace('« ', '«\u00a0')
-            if not plain:  # « fera-t-il », « achètent-ils »… ne se coupent jamais au trait d'union
+            if not plain and not svg:  # « fera-t-il », « achètent-ils »… ne se coupent jamais au trait d'union
                 part = _INVERSION.sub(r'<span class="nw">\1</span>', part)
             out.append(part)
     return ''.join(out)
